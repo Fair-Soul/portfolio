@@ -2,7 +2,7 @@
 <html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
-<script>(function(h){h.classList.remove('no-js');h.classList.add('js');try{if(localStorage.getItem('hmWorkView')==='grid')h.classList.add('hm-grid')}catch(e){}})(document.documentElement)</script>
+<script>(function(h){h.classList.remove('no-js');h.classList.add('js');})(document.documentElement)</script>
 <script>try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zhanadil Zhumakan — Design Lead</title>
@@ -30,9 +30,14 @@
 @font-face{font-family:"Silkscreen";unicode-range:U+0400-04FF;src:url("fonts/pixelify-sans-cyrillic-700-normal.woff2?v=3") format("woff2");font-weight:551 1000;font-display:swap}
 @font-face{font-family:"Doto";unicode-range:U+0400-04FF;src:url("fonts/pixelify-sans-cyrillic-400-normal.woff2?v=3") format("woff2");font-weight:100 550;font-display:swap}
 @font-face{font-family:"Doto";unicode-range:U+0400-04FF;src:url("fonts/pixelify-sans-cyrillic-700-normal.woff2?v=3") format("woff2");font-weight:551 1000;font-display:swap}
-@font-face{font-family:"Archivo";unicode-range:U+0000-03FF,U+1E00-1FFF,U+2000-2BFF;src:url("fonts/archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Archivo";unicode-range:U+0000-03FF,U+1E00-1FFF,U+2000-2BFF;src:url("fonts/archivo.woff2") format("woff2");font-weight:100 450;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Archivo";unicode-range:U+0000-03FF,U+1E00-1FFF,U+2000-2BFF;src:url("fonts/archivo.woff2") format("woff2");font-weight:451 650;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Archivo";unicode-range:U+0000-03FF,U+1E00-1FFF,U+2000-2BFF;src:url("fonts/archivo.woff2") format("woff2");font-weight:651 850;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Archivo";unicode-range:U+0000-03FF,U+1E00-1FFF,U+2000-2BFF;src:url("fonts/archivo.woff2") format("woff2");font-weight:851 1000;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:"Martian Mono";src:url("fonts/martian-mono.woff2") format("woff2");font-weight:100 800;font-display:swap}
-@font-face{font-family:"Doto";unicode-range:U+0000-03FF,U+1E00-1FFF,U+2000-2BFF;src:url("fonts/doto.woff2") format("woff2");font-weight:100 900;font-display:swap}
+/* Doto latin uses the same weight ranges as its Cyrillic fallback faces: with a different range Chrome picked the Cyrillic set and Latin fell back to Martian Mono */
+@font-face{font-family:"Doto";unicode-range:U+0000-03FF,U+1E00-1FFF,U+2000-2BFF;src:url("fonts/doto.woff2") format("woff2");font-weight:100 550;font-display:swap}
+@font-face{font-family:"Doto";unicode-range:U+0000-03FF,U+1E00-1FFF,U+2000-2BFF;src:url("fonts/doto.woff2") format("woff2");font-weight:551 1000;font-display:swap}
 :root{
   --ink:#0A0B0D;
   --ink-2:#14161A;
@@ -1941,13 +1946,13 @@ html.is-home .nav .wrap>*{pointer-events:auto}
 #home h1,#home h2,#home h3{font-family:Archivo,"Golos Text",sans-serif;font-weight:600;letter-spacing:-.035em;line-height:1;margin:0;color:inherit}
 .hx-wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
 
-/* ---------- intro: small and calm, so the first case is already in the first screen ---------- */
+/* ---------- intro: one big line with room around it; the cases drift in right under it ---------- */
 #hm-hero{position:relative}
-.hm-hero-txt{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:14px clamp(32px,5vw,80px);align-items:end;padding-top:calc(var(--nav-h) + clamp(24px,5vh,56px))}
+.hm-hero-txt{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 clamp(32px,5vw,80px);align-items:end;padding-top:calc(var(--nav-h) + clamp(40px,10vh,120px))}
 .hm-hero-txt .hm-mono{grid-column:1/-1}
-#home .hm-hero-txt h1{font-size:clamp(34px,3.5vw,52px);line-height:1.04;letter-spacing:-.04em;max-width:14em}
-html[lang=ru] #home .hm-hero-txt h1{font-size:clamp(28px,2.75vw,40px);max-width:none}
-.hm-hero-txt p{margin:0;max-width:30em;font-size:clamp(16px,1.2vw,18px);line-height:1.5;color:var(--hm-tx);padding-bottom:.25em}
+#home .hm-hero-txt h1{grid-column:1/-1;margin-top:clamp(20px,3vh,32px);font-size:clamp(42px,5.6vw,88px);line-height:.98;letter-spacing:-.045em;max-width:12.5em}
+html[lang=ru] #home .hm-hero-txt h1{font-size:clamp(34px,4vw,64px);max-width:16em}
+.hm-hero-txt p{grid-column:2;margin:clamp(28px,4.5vh,48px) 0 0;max-width:26em;font-size:clamp(17px,1.3vw,20px);line-height:1.5;color:var(--hm-tx)}
 /* motion on home: one easing (--hm-ease), 300–700 ms, transform and opacity only, each thing plays once per page load */
 .js .hm-hero-txt>*{opacity:0;transform:translateY(16px);transition:opacity .7s var(--hm-ease),transform .7s var(--hm-ease)}
 .js .hm-hero-txt>:nth-child(2){transition-delay:.07s} .js .hm-hero-txt>:nth-child(3){transition-delay:.14s}
@@ -1957,12 +1962,13 @@ html[lang=ru] #home .hm-hero-txt h1{font-size:clamp(28px,2.75vw,40px);max-width:
 #home.hm-ready .hm-hero-txt>*{opacity:1;transform:none}
 #home.hm-instant .hm-hero-txt>*{transition:none}
 @media (max-width:860px){
-  .hm-hero-txt{grid-template-columns:minmax(0,1fr);align-items:start}
-  #home .hm-hero-txt h1,html[lang=ru] #home .hm-hero-txt h1{font-size:clamp(30px,7.6vw,46px)}
+  .hm-hero-txt{grid-template-columns:minmax(0,1fr);align-items:start;padding-top:calc(var(--nav-h) + clamp(40px,8vh,72px))}
+  .hm-hero-txt p{grid-column:1}
+  #home .hm-hero-txt h1,html[lang=ru] #home .hm-hero-txt h1{font-size:clamp(34px,9.4vw,52px)}
 }
 
 /* ---------- section basics ---------- */
-.hx-sec{padding-top:clamp(96px,11vw,160px)}
+.hx-sec{padding-top:clamp(120px,14vw,220px)}
 .hx-head h2{font-size:clamp(36px,4.4vw,64px);margin-top:14px;max-width:15em}
 .hx-head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap}
 .hx-head-row p{font-size:18px;line-height:1.45;color:var(--hm-tx);max-width:24em}
@@ -1982,7 +1988,7 @@ html[lang=ru] #home .hm-hero-txt h1{font-size:clamp(28px,2.75vw,40px);max-width:
 .rz-tag{display:inline-flex;align-items:center;align-self:flex-start;height:24px;padding:0 10px;border-radius:99px;background:var(--hm-ink);color:#F6F5F1;font:500 11px/1 "Martian Mono",monospace;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
 .rz-tag.mine{background:transparent;color:var(--hm-ink);box-shadow:inset 0 0 0 1px #0A0B0D59}
 
-.rz-ch{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(24px,4vw,72px);padding:clamp(48px,5.5vw,88px) 0;border-top:1px solid var(--hm-line)}
+.rz-ch{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(24px,4vw,72px);padding:clamp(72px,8vw,128px) 0;border-top:1px solid var(--hm-line)}
 .rz-head+.rz-ch{margin-top:clamp(40px,5vw,72px)}
 .rz-ch:last-child{padding-bottom:0}
 .rz-side{align-self:start}
@@ -2039,10 +2045,12 @@ html[lang=ru] #home .hm-hero-txt h1{font-size:clamp(28px,2.75vw,40px);max-width:
 .rz-tick.on{color:var(--hm-ink)}
 .rz-tick::before{content:"";position:absolute;left:50%;bottom:calc(100% + 4px);width:1px;height:8px;background:currentColor;opacity:.5}
 
-.rz-minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(40px,4.5vw,64px);border-top:1px solid var(--hm-line)}
-.rz-mini{padding:32px 32px 4px 0}
-.rz-mini:nth-child(2n){padding:32px 0 4px 32px;border-left:1px solid var(--hm-line)}
-.rz-mini:nth-child(n+3){border-top:1px solid var(--hm-line);margin-top:28px}
+.rz-minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,56px) clamp(32px,4vw,64px);margin-top:clamp(56px,6vw,88px)}
+/* the small results stay quiet: a tag, a number and one line; the charts are kept for the three main numbers */
+.rz-mini>.rz-dots,.rz-mini>.rz-bars,.rz-mini>.rz-meter{display:none}
+.rz-mini .rz-num{font-size:clamp(34px,2.8vw,44px)}
+.rz-mini .rz-lab{font-size:16px;color:var(--hm-mu)}
+.rz-mini{padding:0}
 .rz-link{align-self:flex-start;margin-top:22px;font-size:15px;font-weight:600;color:var(--hm-ink);text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:1px}
 .rz-link:hover{opacity:.7}
 
@@ -2077,9 +2085,7 @@ html.no-js .rz-ch *{transform:none!important;opacity:1!important}
 }
 @media (max-width:760px){
   .rz-hero{grid-template-columns:minmax(0,1fr);gap:28px}
-  .rz-minis{grid-template-columns:minmax(0,1fr);margin-top:36px}
-  .rz-mini,.rz-mini:nth-child(2n){padding:28px 0 4px;border-left:0}
-  .rz-mini+.rz-mini{border-top:1px solid var(--hm-line);margin-top:28px}
+  .rz-minis{grid-template-columns:minmax(0,1fr);margin-top:48px;gap:36px}
   .rz-num.big{font-size:clamp(64px,19vw,96px)}
   .rz-dots{--s:18px}
   .rz-dots.tl{--s:18px}
@@ -2087,106 +2093,57 @@ html.no-js .rz-ch *{transform:none!important;opacity:1!important}
   .rz-sq{gap:5px}
   .rz-sq i{width:16px;height:16px}
   .rz-bar,.rz-bars.lg .rz-bar{grid-template-columns:6.2em minmax(0,1fr) 3em;gap:10px}
-  .rz-ch{padding:48px 0}
+  .rz-ch{padding:72px 0}
   .rz-fig .rz-lab,.rz-lab{font-size:16px}
 }
 
-/* ---------- work: one case per screen in a native slider, or all five at once in a grid ----------
-   The slider is a plain horizontal scroller with scroll-snap: trackpad, touch and keys work natively, JS only adds buttons,
-   the counter and mouse drag. The grid flag lives on <html> (hm-grid) so a saved choice applies before first paint. */
-.hx-works{--g:clamp(20px,4vw,48px);--pl:max(var(--g),calc((100% - 1280px)/2 + var(--g)));--sw:min(calc(1280px - 2*var(--g)),calc(100vw - 2*var(--g) - 96px));
-  --gap:clamp(12px,1.8vw,24px);--mh:clamp(300px,calc(100svh - 490px),620px);--pt:clamp(28px,4.4vh,48px);padding-top:var(--pt);scroll-margin-top:max(0px,calc(var(--nav-h) + 12px - var(--pt)))}
+/* ---------- work: every case on one belt that drifts sideways by itself ----------
+   No arrows and no manual scrolling: JS moves the belt (a second copy of the cards makes the loop seamless),
+   hovering or focusing a card slows the belt to a stop, so a case is easy to click. Reduced motion: a plain scroller. */
+.hx-works{--g:clamp(20px,4vw,48px);--sw:clamp(300px,34vw,520px);--gap:clamp(16px,2vw,28px);
+  padding-top:clamp(48px,8vh,96px);scroll-margin-top:calc(var(--nav-h) + 12px)}
 .hx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-.hx-wbar{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
-.hx-wbar-l{display:flex;align-items:baseline;gap:16px}
+.hx-wbar{display:flex;align-items:baseline;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
 #home .hx-wbar h2{font-size:clamp(20px,1.6vw,24px);letter-spacing:-.02em}
-#home .hx-count{font-variant-numeric:tabular-nums}
-/* accent: the current case number, lime on ink */
-#home .hx-count b{display:inline-block;min-width:2.6em;text-align:center;font-weight:500;color:var(--lime);background:var(--hm-ink);border-radius:99px;padding:4px 0 3px;margin-right:.2em;transition:opacity .3s var(--hm-ease),transform .3s var(--hm-ease)}
-#home .hx-count b.flip{opacity:0;transform:translateY(-4px)}
-.hx-wbar-r{display:flex;align-items:center;gap:12px}
-.hx-seg{display:inline-flex;padding:3px;border-radius:99px;background:#0A0B0D0D}
-.hx-seg button{appearance:none;border:0;margin:0;background:transparent;color:var(--hm-mu);font:500 14px/1 "Golos Text","Helvetica Neue",Arial,sans-serif;padding:9px 16px;border-radius:99px;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
-.hx-seg button[aria-pressed=true]{background:#fff;color:var(--hm-ink);box-shadow:0 1px 3px #0A0B0D1F}
-.hx-seg button:hover{color:var(--hm-ink)}
-.hx-arrows{display:flex;gap:8px}
-.hx-arr{appearance:none;border:0;margin:0;width:42px;height:42px;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 1px #0A0B0D2E;color:var(--hm-ink);display:grid;place-items:center;cursor:pointer;transition:background .25s,opacity .25s}
-.hx-arr svg{width:13px;height:10px;fill:currentColor;shape-rendering:crispEdges}
-.hx-arr:hover:not(:disabled){background:#0A0B0D0D}
-.hx-arr:disabled{opacity:.3;cursor:default}
-:is(.hx-seg button,.hx-arr):focus-visible{outline:2px solid var(--hm-ink);outline-offset:2px}
+.hx-all{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:600;color:var(--hm-ink);text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+.hx-all svg{width:12px;height:9px;fill:currentColor;shape-rendering:crispEdges;transition:transform .35s var(--hm-ease)}
+.hx-all:hover svg{transform:translateX(4px)}
+.hx-all:focus-visible{outline:2px solid var(--hm-ink);outline-offset:4px}
 
-.hx-track{position:relative;display:flex;gap:var(--gap);margin-top:clamp(14px,2vh,22px);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
-  scroll-snap-type:x mandatory;scroll-padding-inline:var(--pl);padding:4px calc(100% - var(--pl) - var(--sw)) 8px var(--pl);scrollbar-width:none;-webkit-user-select:none;user-select:none}
-.hx-track::-webkit-scrollbar{display:none}
-.hx-track:focus-visible{outline:none}
-.hx-track.drag{scroll-snap-type:none;cursor:grabbing}
-.hx-track.tw{scroll-snap-type:none}
-/* Slider / Grid switch: the cases fade out, the layout changes while they are invisible, then they fade back in */
-.js #home .hx-track[data-rv].in{transition:opacity .45s var(--hm-ease),transform .45s var(--hm-ease)}
-.js #home .hx-track[data-rv].hx-out{opacity:0;transform:translateY(10px);transition-duration:.2s}
-.hx-track.drag .hx-sl{pointer-events:none}
-.hx-sl{flex:none;width:var(--sw);scroll-snap-align:start;scroll-snap-stop:always;display:block;color:var(--hm-ink);text-decoration:none;outline:0}
-.hx-sl-media{position:relative;display:block;height:var(--mh);border-radius:clamp(18px,2vw,28px);background:var(--bg);overflow:hidden;container-type:size;isolation:isolate;transition:box-shadow .25s}
+.hx-track{position:relative;margin-top:clamp(24px,3.4vh,40px);overflow:hidden;padding:4px 0 8px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.hx-belt{display:flex;gap:var(--gap);width:max-content;padding-left:var(--gap);will-change:transform;backface-visibility:hidden}
+.hx-sl{flex:none;width:var(--sw);display:block;color:var(--hm-ink);text-decoration:none;outline:0}
+.hx-sl-media{position:relative;display:block;aspect-ratio:4/3;border-radius:clamp(18px,2vw,26px);background:var(--bg);overflow:hidden;container-type:size;isolation:isolate;transition:box-shadow .25s}
 .hx-sl:focus-visible .hx-sl-media{box-shadow:inset 0 0 0 3px var(--hm-ink),inset 0 0 0 5px var(--hm-bg)}
-.hx-sl img{-webkit-user-drag:none}
-/* imagery inside a slide is sized from the slide box (cq units), so the same markup works in the slider and in the grid */
-/* previews: one product shot per case, rendered at 2x in three crops; the container's shape picks the crop (wide slider, 4:3 grid, tall phone) */
+.hx-sl img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+/* previews: one product shot per case, rendered at 2x in three crops; the card's shape picks the crop */
 .hx-pv{position:absolute;inset:0;display:none;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 55%;transform:scale(1.001);transition:transform .7s var(--hm-ease)}
 @container (min-aspect-ratio:19/10){.hx-pv.w{display:block;object-position:50% 15%}}
 @container (min-aspect-ratio:1/1) and (max-aspect-ratio:19/10){.hx-pv.c{display:block}}
 @container (max-aspect-ratio:1/1){.hx-pv.t{display:block}}
-/* accent: a small dark chip with a lime arrow appears on hover */
-.hx-go{position:absolute;right:clamp(12px,2cqw,24px);top:clamp(12px,2cqw,24px);width:44px;height:44px;border-radius:50%;background:#0A0B0D;display:grid;place-items:center;opacity:0;transform:translateY(6px) scale(.92);transition:opacity .4s var(--hm-ease),transform .4s var(--hm-ease);pointer-events:none}
+.hx-go{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;background:#0A0B0D;display:grid;place-items:center;opacity:0;transform:translateY(6px) scale(.92);transition:opacity .4s var(--hm-ease),transform .4s var(--hm-ease)}
 .hx-go svg{width:14px;height:11px;fill:var(--lime);shape-rendering:crispEdges}
 .hx-sl.dk .hx-go{background:#F6F5F1}
 @media (hover:hover){
-  .hx-sl:hover .hx-pv{transform:scale(1.025)}
+  .hx-sl:hover .hx-pv{transform:scale(1.03)}
   .hx-sl:hover .hx-go{opacity:1;transform:none}
   .hx-sl:hover .hx-sl-t{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.16em}
 }
 .hx-sl:focus-visible .hx-go{opacity:1;transform:none}
-.hx-sl-cap{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 48px;padding:18px 2px 0}
+.hx-sl-cap{display:block;padding:20px 2px 0}
 .hx-sl-l{display:block;min-width:0}
-.hx-sl-top{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
-.hx-sl-t{font:600 clamp(22px,1.9vw,28px)/1.1 Archivo,"Golos Text",sans-serif;letter-spacing:-.03em}
-.hx-sl-d{display:block;margin-top:6px;font-size:16px;line-height:1.45;color:var(--hm-tx);max-width:74ch}
-.hx-sl-r{display:flex;align-items:baseline;gap:12px;flex:none;width:min(22em,30%)}
-.hx-sl-r b{font:600 clamp(28px,2.4vw,36px)/1 Archivo,"Golos Text",sans-serif;letter-spacing:-.04em;white-space:nowrap}
-.hx-sl-r>span{font-size:14px;line-height:1.38;color:var(--hm-tx)}
-
-/* grid: all five at once. Healthify and AezakmiSO take the wider first row */
-html.hm-grid .hx-arrows,html.hm-grid .hx-count{display:none}
-html.hm-grid .hx-track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(32px,3vw,44px) var(--gap);max-width:1280px;margin-inline:auto;padding:4px var(--g) 0;overflow:visible;scroll-snap-type:none;-webkit-user-select:auto;user-select:auto}
-html.hm-grid .hx-sl{width:auto;grid-column:span 2}
-html.hm-grid .hx-sl:nth-child(-n+2){grid-column:span 3}
-html.hm-grid .hx-sl-media{height:auto;aspect-ratio:4/3}
-html.hm-grid .hx-sl:nth-child(-n+2) .hx-sl-media{aspect-ratio:16/10}
-html.hm-grid .hx-sl-cap{flex-direction:column;gap:12px;padding-top:14px}
-html.hm-grid .hx-sl-t{font-size:clamp(20px,1.6vw,22px)}
-html.hm-grid .hx-sl-d{font-size:15px}
-html.hm-grid .hx-sl-r{width:auto}
-html.hm-grid .hx-sl-r b{font-size:clamp(22px,1.9vw,26px)}
-@media (max-width:1080px){
-  html.hm-grid .hx-track{grid-template-columns:repeat(2,minmax(0,1fr))}
-  html.hm-grid .hx-sl,html.hm-grid .hx-sl:nth-child(-n+2){grid-column:auto}
-  html.hm-grid .hx-sl:first-child{grid-column:1/-1}
-  html.hm-grid .hx-sl:nth-child(-n+2) .hx-sl-media{aspect-ratio:4/3}
-  html.hm-grid .hx-sl:first-child .hx-sl-media{aspect-ratio:16/8}
-}
-@media (max-width:860px){
-  .hx-sl-cap{flex-direction:column;gap:12px}
-  .hx-sl-r{width:auto}
-}
+.hx-sl-top{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
+.hx-sl-t{font:600 clamp(20px,1.6vw,24px)/1.1 Archivo,"Golos Text",sans-serif;letter-spacing:-.03em}
+.hx-sl-d{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:8px;font-size:15px;line-height:1.45;color:var(--hm-mu);max-width:40ch}
+.hx-sl-r{display:none}
 @media (max-width:640px){
-  .hx-works{--sw:calc(100vw - 2*var(--g) - 28px);--gap:12px;--mh:min(108vw,430px)}
-  .hx-arrows{display:none}
-  .hx-sl-d{font-size:15px}
-  html.hm-grid .hx-track{grid-template-columns:minmax(0,1fr)}
-  html.hm-grid .hx-sl:first-child{grid-column:auto}
-  html.hm-grid .hx-sl:nth-child(n) .hx-sl-media{aspect-ratio:auto;width:100%;height:var(--mh)}
+  .hx-works{--sw:78vw;--gap:14px}
 }
-html.no-js .hx-wbar-r,html.no-js .hx-count{display:none}
+/* reduced motion: the belt stands still and scrolls by hand; the second copy is not added */
+html.hx-still .hx-track{overflow-x:auto;scrollbar-width:none;-webkit-mask-image:none;mask-image:none}
+html.hx-still .hx-track::-webkit-scrollbar{display:none}
+html.hx-still .hx-belt{padding-right:var(--gap)}
 
 /* ---------- experience ---------- */
 .hx-about-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:start}
@@ -2233,7 +2190,74 @@ html.no-js .hx-wbar-r,html.no-js .hx-count{display:none}
 html.no-js .hm-ic,html.no-js .hm-drag{display:none}
 @media (prefers-reduced-motion:reduce){
   .js .hm-hero-txt>*,.js #home [data-rv]{opacity:1;transform:none;transition:none}
-  .hx-pv,.hx-go,.hx-seg button,.hx-arr,.hx-track,.hx-count b,.hm-btn{transition:none!important}
+  .hx-pv,.hx-go,.hm-btn{transition:none!important}
+}
+
+
+/* ================= Cases page: every case as a short breakdown (context → problem → goal → solution → result), each opens the full case ================= */
+html.is-cases,html.is-cases body{background:#F6F5F1}
+html.is-cases .contact,html.is-cases .foot{display:none}
+html.is-cases .nav{position:fixed;left:0;right:0;background:transparent;border-bottom:0;pointer-events:none}
+html.is-cases .nav .wrap{height:68px}
+html.is-cases .nav .wrap>*{pointer-events:auto}
+#cases{--e:cubic-bezier(.2,.7,.2,1);--ink:#0A0B0D;--tx:#26282C;--mu:#6B6D72;--line:#0A0B0D1A;background:#F6F5F1;color:var(--ink);font-family:"Golos Text","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.csx-wrap{max-width:1280px;margin:0 auto;padding:calc(var(--nav-h) + clamp(48px,10vh,120px)) clamp(20px,4vw,48px) clamp(80px,10vw,140px)}
+.csx-mono{font-family:"Martian Mono",monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);font-weight:450}
+#cases h1,#cases h2{font-family:Archivo,"Golos Text",sans-serif;font-weight:600;letter-spacing:-.04em;line-height:1;margin:0;color:inherit;text-wrap:balance}
+.csx-back{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.csx-back svg{width:12px;height:9px;fill:currentColor;shape-rendering:crispEdges}
+.csx-back:hover{opacity:.65}
+.csx-k{margin-top:clamp(40px,6vh,64px);display:flex;align-items:center;gap:10px}
+.csx-k::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 1px #0A0B0D26}
+#cases h1{margin-top:20px;font-size:clamp(40px,5.2vw,84px);max-width:12em}
+html[lang=ru] #cases h1{font-size:clamp(34px,4.4vw,70px)}
+.csx-head p{margin:28px 0 0;max-width:34em;font-size:clamp(17px,1.3vw,20px);line-height:1.5;color:var(--tx)}
+.csx-idx{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(36px,5vh,56px)}
+.csx-idx button{appearance:none;border:0;margin:0;display:inline-flex;align-items:baseline;gap:8px;padding:11px 16px 10px;border-radius:99px;background:#0A0B0D0A;color:var(--ink);font:500 15px/1 "Golos Text",Arial,sans-serif;cursor:pointer;transition:background .25s}
+.csx-idx button i{font:500 11px/1 "Martian Mono",monospace;font-style:normal;color:var(--mu)}
+.csx-idx button:hover{background:#0A0B0D14}
+.csx-idx button:focus-visible,.csx-btn:focus-visible,.csx-cta:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+.csx-case{margin-top:clamp(96px,12vw,180px);scroll-margin-top:calc(var(--nav-h) + 24px)}
+.csx-top{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 18px;padding-bottom:22px}
+.csx-top h2{font-size:clamp(34px,3.6vw,56px)}
+.csx-n{color:var(--ink)}
+.csx-media{display:block;position:relative;aspect-ratio:12/5;border-radius:clamp(18px,2vw,28px);background:var(--bg);overflow:hidden}
+.csx-media img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 15%;transition:transform .8s var(--e)}
+@media (hover:hover){.csx-media:hover img{transform:scale(1.025)}}
+.csx-body{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px clamp(32px,5vw,80px);align-items:end;margin-top:clamp(36px,4vw,56px)}
+.csx-dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3vw,40px) clamp(32px,4vw,64px)}
+.csx-row{border-top:1px solid var(--line);padding-top:16px}
+.csx-row dt{margin:0 0 10px}
+.csx-row dd{margin:0;font-size:17px;line-height:1.5;color:var(--tx);text-wrap:pretty}
+.csx-row.csx-res{grid-column:1/-1;border-top:1.5px solid var(--ink)}
+.csx-row.csx-res dt{color:var(--ink)}
+.csx-row.csx-res dd{font-family:Archivo,"Golos Text",sans-serif;font-weight:600;font-size:clamp(20px,1.7vw,26px);line-height:1.3;letter-spacing:-.02em;color:var(--ink);max-width:40em}
+.csx-btn{display:inline-flex;align-items:center;gap:12px;white-space:nowrap;background:var(--ink);color:#F6F5F1;text-decoration:none;border-radius:99px;padding:16px 24px;font-size:15px;font-weight:600;transition:transform .35s var(--e)}
+.csx-btn svg{width:13px;height:10px;fill:var(--lime);shape-rendering:crispEdges;transition:transform .35s var(--e)}
+.csx-btn:hover{transform:translateY(-2px)}
+.csx-btn:hover svg{transform:translateX(3px)}
+.csx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.csx-end{margin-top:clamp(120px,14vw,200px);padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.csx-end h2{font-size:clamp(30px,3.4vw,52px)}
+.csx-cta{display:inline-block;border-radius:99px;padding:16px 24px;font-size:15px;font-weight:600;text-decoration:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);transition:background .3s,color .3s}
+.csx-cta:hover{background:var(--ink);color:#F6F5F1}
+
+.js [data-csx-rv]{opacity:0;transform:translateY(24px);transition:opacity .8s var(--e),transform .8s var(--e)}
+.js [data-csx-rv].in{opacity:1;transform:none}
+@media (max-width:900px){
+  .csx-body{grid-template-columns:minmax(0,1fr);align-items:start}
+  .csx-btn{justify-self:start}
+}
+@media (max-width:700px){
+  .csx-media{aspect-ratio:4/3}
+  .csx-dl{grid-template-columns:minmax(0,1fr)}
+  .csx-row dd{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js [data-csx-rv]{opacity:1;transform:none;transition:none}
+  .csx-media img,.csx-btn,.csx-btn svg{transition:none}
 }
 
 /* ================= Global contact block (end of every case and the CV): same calm look as the home contact ================= */
@@ -2367,7 +2391,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
       <span>Zhanadil Zhumakan</span>
     </a>
     <ul class="mono">
-      <li><a class="link" href="#work" data-i="navWork">Cases</a></li>
+      <li><a class="link" href="#cases" data-i="navWork">Cases</a></li>
       <li class="hide-s"><a class="link" href="#about" data-i="navAbout">Experience</a></li>
       <li><a class="link" href="#cv" data-i="navCv">CV</a></li>
       <li><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ru">RU</button></div></li>
@@ -2388,14 +2412,10 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
 
   <section id="work" class="hx-works" aria-labelledby="hx-ct-h">
     <div class="hx-wrap hx-wbar" data-rv>
-      <div class="hx-wbar-l"><h2 id="hx-ct-h" data-i="hxCtK">Selected work</h2><span class="hm-mono hx-count" aria-hidden="true"><b>01</b> / 05</span></div>
-      <div class="hx-wbar-r">
-        <span class="hx-sr" id="hx-vl" data-i="hxViewL">Case view</span>
-        <div class="hx-seg" role="group" aria-labelledby="hx-vl"><button type="button" data-v="slider" aria-pressed="true" data-i="hxVSlider">Slider</button><button type="button" data-v="grid" aria-pressed="false" data-i="hxVGrid">Grid</button></div>
-        <div class="hx-arrows"><button class="hx-arr" type="button" data-dir="-1"><span class="hx-sr" data-i="hxPrev">Previous case</span><svg viewBox="0 0 9 7" aria-hidden="true" style="transform:scaleX(-1)"><use href="#arr"/></svg></button><button class="hx-arr" type="button" data-dir="1"><span class="hx-sr" data-i="hxNext">Next case</span><svg viewBox="0 0 9 7" aria-hidden="true"><use href="#arr"/></svg></button></div>
-      </div>
+      <h2 id="hx-ct-h" data-i="hxCtK">Selected work</h2>
+      <a class="hx-all" href="#cases"><span data-i="hxAll">Every case in detail</span> <svg viewBox="0 0 9 7" aria-hidden="true"><use href="#arr"/></svg></a>
     </div>
-    <div class="hx-track" role="region" aria-labelledby="hx-ct-h" data-rv>
+    <div class="hx-track" role="region" aria-labelledby="hx-ct-h" data-rv><div class="hx-belt">
       <a class="hx-sl" href="#healthify" style="--bg:#ECE9F5">
         <span class="hx-sl-media"><img class="hx-pv w" src="img/home/pv/hf-w.webp" width="2400" height="1000" alt="" loading="lazy" decoding="async" draggable="false"><img class="hx-pv c" src="img/home/pv/hf-c.webp" width="1600" height="1200" alt="" loading="lazy" decoding="async" draggable="false"><img class="hx-pv t" src="img/home/pv/hf-t.webp" width="1000" height="1250" alt="" loading="lazy" decoding="async" draggable="false"><span class="hx-go" aria-hidden="true"><svg viewBox="0 0 9 7"><use href="#arr"/></svg></span></span>
         <span class="hx-sl-cap">
@@ -2430,7 +2450,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
           <span class="hx-sl-l"><span class="hx-sl-top"><span class="hm-mono">05</span><b class="hx-sl-t">Kolesa.kz</b><span class="hm-mono" data-i="hxC5m">Mobile app · UX case · 2026</span></span><span class="hx-sl-d" data-i="hxC5d">Buyer trust on a car marketplace: the chat becomes the deal itself, from first message to review.</span></span>
           <span class="hx-sl-r"><b>4</b><span data-i="hxC5r">steps of a typical car scam, each one answered inside the app</span></span>
         </span>
-      </a>
+      </a></div>
     </div>
   </section>
 
@@ -2518,11 +2538,63 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
 </main>
 
 <!-- ================= CASE ================= -->
+<main id="cases" class="view csx" aria-labelledby="csx-h">
+  <div class="csx-wrap">
+    <header class="csx-head" data-csx-rv>
+      <a class="csx-back csx-mono" href="#work"><svg viewBox="0 0 9 7" aria-hidden="true" style="transform:scaleX(-1)"><use href="#arr"/></svg><span data-i="csxBack">Home</span></a>
+      <div class="csx-mono csx-k" data-i="csxK">Cases</div>
+      <h1 id="csx-h" data-i="csxH">Five projects, from context to result</h1>
+      <p data-i="csxP">Each case in short: what was going on, what I set out to do and what came of it. The full story opens from each one.</p>
+      <nav class="csx-idx" aria-label="Cases"><button type="button" data-go="csx-healthify"><i>01</i>Healthify AI</button><button type="button" data-go="csx-aezakmiso"><i>02</i>AezakmiSO</button><button type="button" data-go="csx-jks"><i>03</i>JKS</button><button type="button" data-go="csx-indiedive"><i>04</i>Indie Dive</button><button type="button" data-go="csx-kolesa"><i>05</i>Kolesa.kz</button></nav>
+    </header>
+    <article class="csx-case" id="csx-healthify" style="--bg:#ECE9F5" data-csx-rv>
+      <header class="csx-top"><span class="csx-mono csx-n">01</span><h2>Healthify AI</h2><span class="csx-mono" data-i="csx_hf_m">Mobile app · client project · 2026</span></header>
+      <a class="csx-media" href="#healthify" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/home/pv/hf-c.webp"><img src="img/home/pv/hf-w.webp" width="2400" height="1000" alt="" loading="lazy" decoding="async"></picture></a>
+      <div class="csx-body">
+        <dl class="csx-dl"><div class="csx-row"><dt class="csx-mono" data-i="csxL_ctx">Context</dt><dd data-i="csx_hf_ctx">A health tracker for a client. Its first version showed band data as numbers and nothing else. I designed the new one solo: product logic, rules for the AI, UI and the design system.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_prob">Problem</dt><dd data-i="csx_hf_prob">The numbers never answered the main question: what is my body telling me, and what should I do? Every number looked equally important, the same sleep tip sat in four categories, and some values were simply wrong.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_goal">Goal</dt><dd data-i="csx_hf_goal">Turn a dashboard into an answer: what changed, why, and one thing to try. If a signal is dangerous, stop and point to a person.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_sol">Solution</dt><dd data-i="csx_hf_sol">Every insight shows why the app thinks so. A chat answers from your own data and names its source. A 10-second check-in with a body map, notifications only when there is a reason, one line and one button on the watch. Five safety rules: no diagnoses, the source is always visible.</dd></div><div class="csx-row csx-res"><dt class="csx-mono" data-i="csxL_res">Result</dt><dd data-i="csx_hf_res">Phone, AI chat, lock screen and watch, all on one design system. The app is in design, before launch, so the success metrics are planned, not measured yet.</dd></div></dl>
+        <a class="csx-btn" href="#healthify"><span data-i="csxOpen">Read the full case</span><span class="csx-sr"> — Healthify AI</span> <svg viewBox="0 0 9 7" aria-hidden="true"><use href="#arr"/></svg></a>
+      </div>
+    </article>
+    <article class="csx-case" id="csx-aezakmiso" style="--bg:#FF4D29" data-csx-rv>
+      <header class="csx-top"><span class="csx-mono csx-n">02</span><h2>AezakmiSO</h2><span class="csx-mono" data-i="csx_aso_m">Internal tool · live · 2026</span></header>
+      <a class="csx-media" href="#aezakmiso" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/home/pv/aso-c.webp"><img src="img/home/pv/aso-w.webp" width="2400" height="1000" alt="" loading="lazy" decoding="async"></picture></a>
+      <div class="csx-body">
+        <dl class="csx-dl"><div class="csx-row"><dt class="csx-mono" data-i="csxL_ctx">Context</dt><dd data-i="csx_aso_ctx">Aezakmi Group publishes a large portfolio of apps on Google Play and the App Store, in many countries. Where an app ranks for its keywords decides whether it pays off.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_prob">Problem</dt><dd data-i="csx_aso_prob">“Where is our app for each keyword, in each country?” People answered it by hand every day: 30–60 minutes per person, with no history. Paid ASO services cost money and showed weaker data for our markets.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_goal">Goal</dt><dd data-i="csx_aso_goal">See in one glance which of our apps need action, without manual checks and without paid tools.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_sol">Solution</dt><dd data-i="csx_aso_sol">Nobody asked for it: I designed and built the tool on my own initiative. Store checks run on a schedule, our apps come first, colour marks only what needs action, and any app opens the same card with its full history. 12 screens.</dd></div><div class="csx-row csx-res"><dt class="csx-mono" data-i="csxL_res">Result</dt><dd data-i="csx_aso_res">30+ people use it every day, across my department and the neighbouring iOS and Android ones. 30–60 minutes a day saved per person, and everyday checks no longer go through paid ASO services.</dd></div></dl>
+        <a class="csx-btn" href="#aezakmiso"><span data-i="csxOpen">Read the full case</span><span class="csx-sr"> — AezakmiSO</span> <svg viewBox="0 0 9 7" aria-hidden="true"><use href="#arr"/></svg></a>
+      </div>
+    </article>
+    <article class="csx-case" id="csx-jks" style="--bg:#0C0C0D" data-csx-rv>
+      <header class="csx-top"><span class="csx-mono csx-n">03</span><h2>JKS</h2><span class="csx-mono" data-i="csx_jks_m">Website · Elefanto · 2022</span></header>
+      <a class="csx-media dk" href="#jks" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/home/pv/jks-c.webp"><img src="img/home/pv/jks-w.webp" width="2400" height="1000" alt="" loading="lazy" decoding="async"></picture></a>
+      <div class="csx-body">
+        <dl class="csx-dl"><div class="csx-row"><dt class="csx-mono" data-i="csxL_ctx">Context</dt><dd data-i="csx_jks_ctx">One of Kazakhstan’s largest media agencies. Brands come to jks.kz to order a campaign, so the site’s job is to get a request. I was the Middle UX/UI designer on the redesign at Elefanto.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_prob">Problem</dt><dd data-i="csx_jks_prob">The site had to turn more visits into requests. Four years later the work was hidden again: 13 blocks from one template, and 28 cases as a list of brand names.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_goal">Goal</dt><dd data-i="csx_jks_goal">Turn more visits into requests. In 2026: show the work first and keep requests growing.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_sol">Solution</dt><dd data-i="csx_jks_sol">20+ iterations, each one from user data and A/B tests, with the Elefanto team. In 2026 I made my own redesign: three directions, 28 cases as pictures, services that open in place.</dd></div><div class="csx-row csx-res"><dt class="csx-mono" data-i="csxL_res">Result</dt><dd data-i="csx_jks_res">+30% lead conversion after the 2022 redesign. The 2026 version is not measured yet.</dd></div></dl>
+        <a class="csx-btn" href="#jks"><span data-i="csxOpen">Read the full case</span><span class="csx-sr"> — JKS</span> <svg viewBox="0 0 9 7" aria-hidden="true"><use href="#arr"/></svg></a>
+      </div>
+    </article>
+    <article class="csx-case" id="csx-indiedive" style="--bg:#E9E3D6" data-csx-rv>
+      <header class="csx-top"><span class="csx-mono csx-n">04</span><h2>Indie Dive</h2><span class="csx-mono" data-i="csx_idv_m">Website · freelance client · 2025</span></header>
+      <a class="csx-media" href="#indiedive" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/home/pv/idv-c.webp"><img src="img/home/pv/idv-w.webp" width="2400" height="1000" alt="" loading="lazy" decoding="async"></picture></a>
+      <div class="csx-body">
+        <dl class="csx-dl"><div class="csx-row"><dt class="csx-mono" data-i="csxL_ctx">Context</dt><dd data-i="csx_idv_ctx">A freelance client wanted a news site about indie games, with its own community. I designed it alone: the identity, every page and the mobile version.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_prob">Problem</dt><dd data-i="csx_idv_prob">Indie players read news on portals built for blockbusters: banner grids, ads, nothing that feels like the scene.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_goal">Goal</dt><dd data-i="csx_idv_goal">Readers stay for more than one article, come back, and start posting themselves.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_sol">Solution</dt><dd data-i="csx_idv_sol">A pixel identity where the logo wears the reader’s own avatar. Collections that keep everything about one game together. Reader posts right next to the news. A small kit with strict rules, and a tab bar on the phone.</dd></div><div class="csx-row csx-res"><dt class="csx-mono" data-i="csxL_res">Result</dt><dd data-i="csx_idv_res">Home, article and community pages plus a full mobile version, designed solo from the logo to the components. Success is set as articles per session, return visits and sign-ups: goals, not results yet.</dd></div></dl>
+        <a class="csx-btn" href="#indiedive"><span data-i="csxOpen">Read the full case</span><span class="csx-sr"> — Indie Dive</span> <svg viewBox="0 0 9 7" aria-hidden="true"><use href="#arr"/></svg></a>
+      </div>
+    </article>
+    <article class="csx-case" id="csx-kolesa" style="--bg:#E3E8F1" data-csx-rv>
+      <header class="csx-top"><span class="csx-mono csx-n">05</span><h2>Kolesa.kz</h2><span class="csx-mono" data-i="csx_kl_m">Mobile app · UX case · 2026</span></header>
+      <a class="csx-media" href="#kolesa" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/home/pv/kolesa-c.webp"><img src="img/home/pv/kolesa-w.webp" width="2400" height="1000" alt="" loading="lazy" decoding="async"></picture></a>
+      <div class="csx-body">
+        <dl class="csx-dl"><div class="csx-row"><dt class="csx-mono" data-i="csxL_ctx">Context</dt><dd data-i="csx_kl_ctx">Kazakhstan’s car marketplace. Lots of people talk to sellers in its chat, and the usual scam runs through that same chat. I went through the app as a buyer.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_prob">Problem</dt><dd data-i="csx_kl_prob">Four places stopped me: a credit offer louder than the specs, a warning on every chat that nobody reads, a history check hidden below the credit button, and a paid “below average price” filter.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_goal">Goal</dt><dd data-i="csx_kl_goal">Keep the whole deal in the Kolesa chat, and bring each check at the moment it matters, not as one banner for everything.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_sol">Solution</dt><dd data-i="csx_kl_sol">The chat becomes a deal in five steps, with progress at the top. Each step brings its own check, no money moves before the inspection, and only a finished deal can leave a review. 11 screens.</dd></div><div class="csx-row csx-res"><dt class="csx-mono" data-i="csxL_res">Result</dt><dd data-i="csx_kl_res">Each of the 4 steps of a typical car scam is answered inside the app. Not tested yet: the metrics and how I would test them are a plan, not results.</dd></div></dl>
+        <a class="csx-btn" href="#kolesa"><span data-i="csxOpen">Read the full case</span><span class="csx-sr"> — Kolesa.kz</span> <svg viewBox="0 0 9 7" aria-hidden="true"><use href="#arr"/></svg></a>
+      </div>
+    </article>
+    <div class="csx-end" data-csx-rv><h2 data-i="csxEndH">Want to talk about one of them?</h2><a class="csx-cta" href="https://t.me/fairsoul_uxui" target="_blank" rel="noopener" data-i="csxEndB">Write in Telegram</a></div>
+  </div>
+</main>
 <main id="aezakmiso" class="view aso">
   <header class="aso-hero">
     <div class="wrap">
       <div class="top">
-        <a class="aso-back mono" href="#work"><svg class="arr l" aria-hidden="true"><use href="#arr"/></svg>All work</a>
+        <a class="aso-back mono" href="#cases"><svg class="arr l" aria-hidden="true"><use href="#arr"/></svg>All work</a>
         <span class="aso-tag mono"><i></i>Live · internal tool</span>
       </div>
       <div class="aso-hgrid">
@@ -2701,7 +2773,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
       </div>
       <div class="aso-end">
         <p class="fine">Screens show demo data with invented app names. AezakmiSO is an internal tool, so the case shows the design, not the company’s data.</p>
-        <div class="aso-btns"><a class="aso-btn ghost" href="#work">All work</a><a class="aso-btn" href="#jks">Next case: JKS <svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a></div>
+        <div class="aso-btns"><a class="aso-btn ghost" href="#cases">All work</a><a class="aso-btn" href="#jks">Next case: JKS <svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a></div>
       </div>
     </div>
   </section>
@@ -2713,7 +2785,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
   <header class="hf-hero">
     <div class="wrap">
       <div class="top">
-        <a class="hf-back mono" href="#work"><svg class="arr l" aria-hidden="true"><use href="#arr"/></svg>All work</a>
+        <a class="hf-back mono" href="#cases"><svg class="arr l" aria-hidden="true"><use href="#arr"/></svg>All work</a>
         <span class="hf-tag mono"><i></i>Client project · 2026</span>
       </div>
       <div class="hf-intro">
@@ -3132,7 +3204,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
   <header class="idv-hero">
     <div class="wrap">
       <div class="top">
-        <a class="idv-back mono" href="#work"><svg class="arr l" aria-hidden="true"><use href="#arr"/></svg>All work</a>
+        <a class="idv-back mono" href="#cases"><svg class="arr l" aria-hidden="true"><use href="#arr"/></svg>All work</a>
         <span class="idv-tag mono"><i></i>Freelance · 2025</span>
       </div>
       <p class="mono idv-kick">Case study · News and community site · Desktop + mobile</p>
@@ -3324,7 +3396,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
         <button type="button" class="idv-start" id="idvStart"><span>Press space or tap to play</span><small class="mono">Jump over ads · grab hearts · don’t sell out</small></button>
       </div>
       <p class="idv-fine">Game titles and cover art are sample content and belong to their owners. Headlines in the mockups are placeholders, not real news.</p>
-      <div class="idv-end"><a class="idv-btn ghost" href="#work">All work</a><a class="idv-btn" href="#healthify">Next case: Healthify AI <svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a></div>
+      <div class="idv-end"><a class="idv-btn ghost" href="#cases">All work</a><a class="idv-btn" href="#healthify">Next case: Healthify AI <svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a></div>
     </div>
   </section>
 </main>
@@ -3334,7 +3406,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
   <header class="jk-hero">
     <div class="wrap">
       <div class="jk-top">
-        <a class="jk-back mono" href="#work"><svg class="arr l" aria-hidden="true"><use href="#arr"/></svg>All work</a>
+        <a class="jk-back mono" href="#cases"><svg class="arr l" aria-hidden="true"><use href="#arr"/></svg>All work</a>
         <span class="jk-tag mono"><i></i>Client project · Elefanto</span>
       </div>
       <div class="jk-hgrid">
@@ -3521,7 +3593,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
         <figure><img src="img/jks/full-3.webp" width="800" height="1449" alt="Home page, part 3: series, about and contact form" loading="lazy" decoding="async"></figure>
       </div>
       <p class="jk-fine">2022: designed at Elefanto, in a team. 2026: my own redesign, not commissioned by JKS. Copy, numbers, logos and photos come from jks.kz and are used with permission. Tiles in the Figma mockups are colour placeholders.</p>
-      <div class="jk-end"><a class="jk-btn ghost" href="#work">All work</a><a class="jk-btn" href="#indiedive">Next case: Indie Dive <svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a></div>
+      <div class="jk-end"><a class="jk-btn ghost" href="#cases">All work</a><a class="jk-btn" href="#indiedive">Next case: Indie Dive <svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a></div>
     </div>
   </section>
 </main>
@@ -3531,7 +3603,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
   <header class="kl-hero">
     <div class="wrap">
       <div class="kl-top">
-        <a class="kl-back mono" href="#work"><svg class="arr l" aria-hidden="true"><use href="#arr"/></svg>All work</a>
+        <a class="kl-back mono" href="#cases"><svg class="arr l" aria-hidden="true"><use href="#arr"/></svg>All work</a>
         <span class="kl-tag mono"><i></i>UX case · 2026</span>
       </div>
       <p class="mono kl-k">Self-initiated UX case · Mobile app · 2026</p>
@@ -4995,9 +5067,10 @@ window.CASE_RU = Object.assign(window.CASE_RU || {}, {
      home keeps the reader's scroll position while a case is open, and views switch with a short cross-fade ---------- */
   var home = document.getElementById('home'), cs = document.getElementById('aezakmiso'), hfv = document.getElementById('healthify'), idvv = document.getElementById('indiedive');
   var jkv = document.getElementById('jks'), klv = document.getElementById('kolesa'), cvv = document.getElementById('cv');
-  var VIEWS = { aezakmiso: cs, healthify: hfv, indiedive: idvv, jks: jkv, kolesa: klv, cv: cvv };
+  var csv = document.getElementById('cases');
+  var VIEWS = { cases: csv, aezakmiso: cs, healthify: hfv, indiedive: idvv, jks: jkv, kolesa: klv, cv: cvv };
   var START = { aezakmiso: function(){ aso.start(); }, healthify: function(){ hf.start(); }, indiedive: function(){ idv.start(); },
-                jks: function(){ jks.start(); }, kolesa: function(){ kl.start(); }, cv: function(){ cvStart(); } };
+                jks: function(){ jks.start(); }, kolesa: function(){ kl.start(); }, cv: function(){ cvStart(); }, cases: function(){ csxStart(); } };
   var ANCHOR = { work: 'work', about: 'about', contact: 'hm-contact', results: 'results' };
   var homeY = null, jumpY = null;
   function jump(y){
@@ -5012,6 +5085,7 @@ window.CASE_RU = Object.assign(window.CASE_RU || {}, {
     Object.keys(VIEWS).forEach(function(k){ if (VIEWS[k]) VIEWS[k].classList.toggle('on', k === view); });
     home.classList.toggle('on', view === 'home');
     document.documentElement.classList.toggle('is-home', view === 'home');
+    document.documentElement.classList.toggle('is-cases', view === 'cases');
     stopPlayer();
     if (view !== 'home'){
       jump(0); START[view]();
@@ -5024,7 +5098,7 @@ window.CASE_RU = Object.assign(window.CASE_RU || {}, {
       jump(y);
       requestAnimationFrame(function(){ var y2 = restore ? homeY : (h && h !== 'top' ? anchorY(h) : 0); if (Math.abs(window.scrollY - y2) > 1) jump(y2); });
     }
-    var ru = document.documentElement.lang === 'ru', TT = { healthify: 'Healthify AI', aezakmiso: 'AezakmiSO', jks: 'JKS', kolesa: 'Kolesa.kz', indiedive: 'Indie Dive', cv: ru ? 'Резюме' : 'CV' };
+    var ru = document.documentElement.lang === 'ru', TT = { healthify: 'Healthify AI', aezakmiso: 'AezakmiSO', jks: 'JKS', kolesa: 'Kolesa.kz', indiedive: 'Indie Dive', cv: ru ? 'Резюме' : 'CV', cases: ru ? 'Кейсы' : 'Cases' };
     document.title = TT[view] ? TT[view] + ' — Zhanadil Zhumakan' : 'Zhanadil Zhumakan — ' + (ru ? 'дизайн-лид' : 'Design Lead');
   }
   /* a deep link to a home section: land there again once fonts and layout settle, unless the reader already scrolled */
@@ -5039,7 +5113,7 @@ window.CASE_RU = Object.assign(window.CASE_RU || {}, {
     if (a === b || reduce || !document.startViewTransition){ route(mode); return; }
     try { document.startViewTransition(function(){ route(mode); }); } catch (e) { route(mode); }
   }
-  var ROUTE_RX = /^#(top|work|about|results|contact|cv|aezakmiso|healthify|indiedive|jks|kolesa)?$/;
+  var ROUTE_RX = /^#(top|work|about|results|contact|cv|cases|aezakmiso|healthify|indiedive|jks|kolesa)?$/;
   document.addEventListener('click', function(e){
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
@@ -5054,6 +5128,23 @@ window.CASE_RU = Object.assign(window.CASE_RU || {}, {
   window.addEventListener('popstate', function(){ go('pop'); });
   window.addEventListener('hashchange', function(){ if ((location.hash.slice(1) || 'top') !== curView) go('pop'); });
 
+  /* cases page: blocks fade up once; the index buttons scroll to a case (no hash change, so the router stays on this page) */
+  var csxBound = false;
+  function csxStart(){
+    var els = [].slice.call(csv.querySelectorAll('[data-csx-rv]'));
+    if (!csxBound){
+      csxBound = true;
+      [].forEach.call(csv.querySelectorAll('.csx-idx button'), function(b){ b.addEventListener('click', function(){
+        var el = document.getElementById(b.dataset.go); if (!el) return;
+        var y = el.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+        var L = window.__lenis; if (L && !reduce){ try { L.scrollTo(y); return; } catch (e) {} }
+        window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+      }); });
+    }
+    if (!('IntersectionObserver' in window) || reduce){ els.forEach(function(el){ el.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .08 });
+    els.forEach(function(el){ el.classList.remove('in'); io.observe(el); });
+  }
   function cvStart(){
     var els = [].slice.call(cvv.querySelectorAll('[data-cv-rv]'));
     if (!('IntersectionObserver' in window) || reduce){ els.forEach(function(el){ el.classList.add('in'); }); return; }
@@ -5519,7 +5610,7 @@ window.CASE_RU = Object.assign(window.CASE_RU || {}, {
   })();
     /* ================= HOME: character creation + language ================= */
   var I18N = {
-    en: { "rzLed": "Led", "rzMine": "Designed myself", "rzKeyLed": "results of teams and processes I ran", "rzKeyMine": "my own hands-on design work", "rz1H": "Team", "rz1P": "Hiring, team leads, mentoring. Aezakmi Group, 2023–2026", "rz1L": "people in each team I led: 12 designers, then the Android department I built from zero", "rz1R1": "Design team, 2023–25", "rz1R2": "Android department, 2026", "rz1Lg": "team lead", "rz1aL": "designers mentored", "rz1bL": "hiring interviews", "rz2H": "Design production", "rz2P": "How many apps the same people ship. Aezakmi Group, 2023–2025", "rz2L": "apps a month per designer after I rebuilt design production", "rzBefore": "Before", "rzAfter": "After", "rz2Lg": "one square = one app a month", "rz2aL": "apps a month from the whole team", "rz2bL": "UI delivery time, once tasks were scored by complexity", "rz3H": "Store and products", "rz3P": "Google Play, store pages, websites and tools. 2022–2026", "rz3L": "Google Play releases a month, reached in 8 months", "rz3Start": "Start", "rz3M8": "Month 8", "rz3aL": "of apps pass Google Play review, up in 9 months", "rz3bL": "install conversion after A/B tests of store icons and screenshots", "rz3Avg": "Average", "rz3New": "New visitors", "rz3cL": "lead conversion on the JKS website after 20+ design iterations", "rz3dL": "people use AezakmiSO every day, the ASO tool I designed and built", "hxRole": "Design Lead", "hxVSlider": "Slider", "hxVGrid": "Grid", "hxViewL": "Case view", "hxPrev": "Previous case", "hxNext": "Next case", "hxH1": "I design products and lead the teams that ship them.", "hxLede": "7 years in web and mobile product design. Right now I head an Android publishing department of 12 people at Aezakmi Group.", "hxHint": "Click a card to open the case", "hxCapAso": "02 · AezakmiSO · internal tool, live", "hxCapJks": "03 · JKS · media agency website", "hxCapIdv": "04 · Indie Dive · website for a client", "hxCapHf": "01 · Healthify AI · mobile app", "hxCapKol": "05 · Kolesa.kz · UX case", "hxLabHf": "Healthify AI · AI health", "hxLabKol": "Kolesa.kz · UX case", "hxResK": "Results", "hxResH": "What changed where I worked", "hxLeadH": "What I lead", "hxLeadP": "Teams and design production at Aezakmi Group, 2023–2026", "hxL1": "people in the Android publishing department I built, 4 of them team leads", "hxL2": "designers mentored, 100+ hiring interviews", "hxL3": "apps a month per designer after I rebuilt design production. The team ships ~120", "hxL4": "UI delivery time, once tasks were scored by complexity", "hxL5": "Google Play releases a month, reached in 8 months", "hxL6": "of apps pass Google Play review, up in 9 months", "hxMineH": "What I design myself", "hxMineP": "Hands-on work with a measured result", "hxM1": "lead conversion on the JKS website after 20+ design iterations", "hxM1a": "JKS case →", "hxM2": "install conversion from A/B tests of store icons and screenshots, +55% for new visitors", "hxM3": "people use AezakmiSO every day, the ASO tool I designed and built", "hxM3a": "AezakmiSO case →", "hxCtK": "Selected work", "hxCtH": "Cases", "hxCtP": "Products I designed and led, 2022–2026.", "hxC1m": "Internal tool · live · 2026", "hxC1d": "ASO analytics for Google Play and the App Store. I designed and built it on my own initiative.", "hxC1r": "people use it every day. It replaced paid ASO services.", "hxC2m": "Website · Elefanto · 2022", "hxC2d": "Website of a large media agency, redesigned through 20+ iterations on user data and A/B tests.", "hxC2r": "lead conversion after the redesign", "hxC3m": "Website · freelance client · 2025", "hxC3d": "News and community for indie games: identity, UI and a full mobile version.", "hxC3r": "page types plus mobile, designed solo from logo to components", "hxC4m": "Mobile app · client project · 2026", "hxC4d": "A health tracker that turns band data and how you feel into one insight and one thing to try.", "hxC4r": "safety rules the AI can’t break, like no diagnoses and a source on every answer", "hxC5m": "Mobile app · UX case · 2026", "hxC5d": "Buyer trust on a car marketplace: the chat becomes the deal itself, from first message to review.", "hxC5r": "steps of a typical car scam, each one answered inside the app", "hxAbK": "Experience", "hxAbH": "From freelance designer to design lead", "hxAbP": "I lead designers and still design myself. When a team needs a tool, I build it.", "hxT1": "Design lead, heading the Android publishing department (12 people)", "hxT2": "Design Team Lead", "hxT3": "Senior UX/UI designer", "hxCK": "Open to design lead roles and freelance · remote", "hxCH1": "Hiring a design lead?", "hxCH2": "Let’s talk.", "hxTg": "Write in Telegram", "hmCtK": "Selected work", "hmCtH": "Cases", "hmCtHf": "An AI companion that turns wearable data into plain answers about your body.", "hmCtHfP": "Product · AI · Mobile", "hmCtHfT": "Mobile app · 2026", "hmCtAso": "Internal analytics tool · 30+ people in my company use it every day", "hmScView": "View case", "hmScHfM": "Mobile app · 2026", "hmScAsoM": "Internal tool · design + build", "hmScAso": "Store analytics that 30+ people in my company use every day.", "hmScJksM": "Website · Elefanto · 2022", "hmScJks": "A media agency site redesigned on data: +30% conversion into requests from foreign clients.", "hmScKolM": "UX case · 2026", "hmScKol": "Buyer trust on a car marketplace, from search to deal.", "hmScIdvM": "Web + mobile · 2025", "hmScIdv": "Bringing the atmosphere of games into a media magazine.", "hmN1": "Made the design team faster", "hmN2": "A redesign that brings clients", "hmN3": "Built a department from zero", "hmN4": "Fixed Google Play review", "hmCtJks": "Elefanto · national media site · +30% conversion into requests from foreign clients", "hmCtKol": "UX case · buyer trust, from search to deal", "hmCtKolP": "UX research", "hmCtIdv": "Editorial web · 2025", "hmFullCv": "Full CV →", "navCv": "CV", "hmBubAso": "@aezakmiso · internal tool", "hmBubJks": "@jks · elefanto", "hmBubIdv": "@indiedive · 2025", "hmBubKol": "@kolesa · ux case", "hmCvBtn": "CV", "hmCvHf": "Your body, explained.", "hmCvJks": "Full-cycle media agency", "hmCvIdv": "INDIE GAMES · NEWS · COMMUNITY", "hmCvKol": "Trust the car before you see it.", "hmCvKolC": "BUYER TRUST · UX CASE", "hmCvKolL": "UX case · 2026", "hmRole": "Design Lead · People Manager", "hmH1a": "I design products", "hmH1b": "and the teams that ship them.", "hmK1": "Since 2019", "hmSay": "From freelance for *100+ businesses to leading *10+ designers.", "hmK2": "How", "hmHow": "A shared design system and an AI screen generator.", "hmK3": "Outcomes", "hmH3": "My achievements", "hmK4": "Selected work", "hmH4": "Cases", "hmHint": "Scroll or open a card", "hmS1": "A shared design system and an AI screen generator: the same team ships more apps.", "hmW1": "Design production", "hmS2": "More requests from foreign clients after a redesign built on data and testing.", "hmW2": "JKS · Elefanto", "hmS3": "Hiring, team leads, processes and Google Play publishing, all set up from scratch.", "hmW3": "Android department", "hmS4": "Rebuilt the publishing workflow, so almost every app passes review and can be promoted.", "hmW4": "Google Play", "hmCapHf": "Mobile app · 2026 · AI health companion", "hmCapAso": "Internal tool · 30+ people in my company use it every day", "hmCapJks": "Elefanto · national media site", "hmCapIdv": "Editorial web · 2025", "hmCapKol": "UX case · buyer trust", "hmBubHf": "@healthify · ai health", "hmAbK": "About", "hmAbH": "From one freelancer to a department of 12.", "hmT1": "Freelance UX/UI", "hmT1s": "100+ businesses", "hmT2s": "Middle UX/UI designer", "hmT3s": "Senior → Design Team Lead", "hmT4s": "Head of Android Department", "hmCK": "Open to freelance and lead roles · remote", "hmFree": "Open to freelance", "hmFree2": "Discuss your project", "hmCtFree": "Have a project? Let’s talk.", "hmCtN": "5 projects · 2022–2026", "hmTg": "Discuss a project in Telegram", "hmCH1": "Have a project?", "hmCH2": "Let’s talk it through.", "hmFoot": "© 2026 Zhanadil Zhumakan · Almaty", "hmDrag": "Drag the icons",
+    en: { "csxK": "Cases", "csxH": "Five projects, from context to result", "csxP": "Each case in short: what was going on, what I set out to do and what came of it. The full story opens from each one.", "csxBack": "Home", "csxOpen": "Read the full case", "csxEndH": "Want to talk about one of them?", "csxEndB": "Write in Telegram", "hxAll": "Every case in detail", "csxL_ctx": "Context", "csxL_prob": "Problem", "csxL_goal": "Goal", "csxL_sol": "Solution", "csxL_res": "Result", "csx_hf_m": "Mobile app · client project · 2026", "csx_hf_ctx": "A health tracker for a client. Its first version showed band data as numbers and nothing else. I designed the new one solo: product logic, rules for the AI, UI and the design system.", "csx_hf_prob": "The numbers never answered the main question: what is my body telling me, and what should I do? Every number looked equally important, the same sleep tip sat in four categories, and some values were simply wrong.", "csx_hf_goal": "Turn a dashboard into an answer: what changed, why, and one thing to try. If a signal is dangerous, stop and point to a person.", "csx_hf_sol": "Every insight shows why the app thinks so. A chat answers from your own data and names its source. A 10-second check-in with a body map, notifications only when there is a reason, one line and one button on the watch. Five safety rules: no diagnoses, the source is always visible.", "csx_hf_res": "Phone, AI chat, lock screen and watch, all on one design system. The app is in design, before launch, so the success metrics are planned, not measured yet.", "csx_aso_m": "Internal tool · live · 2026", "csx_aso_ctx": "Aezakmi Group publishes a large portfolio of apps on Google Play and the App Store, in many countries. Where an app ranks for its keywords decides whether it pays off.", "csx_aso_prob": "“Where is our app for each keyword, in each country?” People answered it by hand every day: 30–60 minutes per person, with no history. Paid ASO services cost money and showed weaker data for our markets.", "csx_aso_goal": "See in one glance which of our apps need action, without manual checks and without paid tools.", "csx_aso_sol": "Nobody asked for it: I designed and built the tool on my own initiative. Store checks run on a schedule, our apps come first, colour marks only what needs action, and any app opens the same card with its full history. 12 screens.", "csx_aso_res": "30+ people use it every day, across my department and the neighbouring iOS and Android ones. 30–60 minutes a day saved per person, and everyday checks no longer go through paid ASO services.", "csx_jks_m": "Website · Elefanto · 2022", "csx_jks_ctx": "One of Kazakhstan’s largest media agencies. Brands come to jks.kz to order a campaign, so the site’s job is to get a request. I was the Middle UX/UI designer on the redesign at Elefanto.", "csx_jks_prob": "The site had to turn more visits into requests. Four years later the work was hidden again: 13 blocks from one template, and 28 cases as a list of brand names.", "csx_jks_goal": "Turn more visits into requests. In 2026: show the work first and keep requests growing.", "csx_jks_sol": "20+ iterations, each one from user data and A/B tests, with the Elefanto team. In 2026 I made my own redesign: three directions, 28 cases as pictures, services that open in place.", "csx_jks_res": "+30% lead conversion after the 2022 redesign. The 2026 version is not measured yet.", "csx_idv_m": "Website · freelance client · 2025", "csx_idv_ctx": "A freelance client wanted a news site about indie games, with its own community. I designed it alone: the identity, every page and the mobile version.", "csx_idv_prob": "Indie players read news on portals built for blockbusters: banner grids, ads, nothing that feels like the scene.", "csx_idv_goal": "Readers stay for more than one article, come back, and start posting themselves.", "csx_idv_sol": "A pixel identity where the logo wears the reader’s own avatar. Collections that keep everything about one game together. Reader posts right next to the news. A small kit with strict rules, and a tab bar on the phone.", "csx_idv_res": "Home, article and community pages plus a full mobile version, designed solo from the logo to the components. Success is set as articles per session, return visits and sign-ups: goals, not results yet.", "csx_kl_m": "Mobile app · UX case · 2026", "csx_kl_ctx": "Kazakhstan’s car marketplace. Lots of people talk to sellers in its chat, and the usual scam runs through that same chat. I went through the app as a buyer.", "csx_kl_prob": "Four places stopped me: a credit offer louder than the specs, a warning on every chat that nobody reads, a history check hidden below the credit button, and a paid “below average price” filter.", "csx_kl_goal": "Keep the whole deal in the Kolesa chat, and bring each check at the moment it matters, not as one banner for everything.", "csx_kl_sol": "The chat becomes a deal in five steps, with progress at the top. Each step brings its own check, no money moves before the inspection, and only a finished deal can leave a review. 11 screens.", "csx_kl_res": "Each of the 4 steps of a typical car scam is answered inside the app. Not tested yet: the metrics and how I would test them are a plan, not results.", "rzLed": "Led", "rzMine": "Designed myself", "rzKeyLed": "results of teams and processes I ran", "rzKeyMine": "my own hands-on design work", "rz1H": "Team", "rz1P": "Hiring, team leads, mentoring. Aezakmi Group, 2023–2026", "rz1L": "people in each team I led: 12 designers, then the Android department I built from zero", "rz1R1": "Design team, 2023–25", "rz1R2": "Android department, 2026", "rz1Lg": "team lead", "rz1aL": "designers mentored", "rz1bL": "hiring interviews", "rz2H": "Design production", "rz2P": "How many apps the same people ship. Aezakmi Group, 2023–2025", "rz2L": "apps a month per designer after I rebuilt design production", "rzBefore": "Before", "rzAfter": "After", "rz2Lg": "one square = one app a month", "rz2aL": "apps a month from the whole team", "rz2bL": "UI delivery time, once tasks were scored by complexity", "rz3H": "Store and products", "rz3P": "Google Play, store pages, websites and tools. 2022–2026", "rz3L": "Google Play releases a month, reached in 8 months", "rz3Start": "Start", "rz3M8": "Month 8", "rz3aL": "of apps pass Google Play review, up in 9 months", "rz3bL": "install conversion after A/B tests of store icons and screenshots", "rz3Avg": "Average", "rz3New": "New visitors", "rz3cL": "lead conversion on the JKS website after 20+ design iterations", "rz3dL": "people use AezakmiSO every day, the ASO tool I designed and built", "hxRole": "Design Lead", "hxVSlider": "Slider", "hxVGrid": "Grid", "hxViewL": "Case view", "hxPrev": "Previous case", "hxNext": "Next case", "hxH1": "I design products and lead the teams that ship them.", "hxLede": "7 years in web and mobile product design. Right now I head an Android publishing department of 12 people at Aezakmi Group.", "hxHint": "Click a card to open the case", "hxCapAso": "02 · AezakmiSO · internal tool, live", "hxCapJks": "03 · JKS · media agency website", "hxCapIdv": "04 · Indie Dive · website for a client", "hxCapHf": "01 · Healthify AI · mobile app", "hxCapKol": "05 · Kolesa.kz · UX case", "hxLabHf": "Healthify AI · AI health", "hxLabKol": "Kolesa.kz · UX case", "hxResK": "Results", "hxResH": "What changed where I worked", "hxLeadH": "What I lead", "hxLeadP": "Teams and design production at Aezakmi Group, 2023–2026", "hxL1": "people in the Android publishing department I built, 4 of them team leads", "hxL2": "designers mentored, 100+ hiring interviews", "hxL3": "apps a month per designer after I rebuilt design production. The team ships ~120", "hxL4": "UI delivery time, once tasks were scored by complexity", "hxL5": "Google Play releases a month, reached in 8 months", "hxL6": "of apps pass Google Play review, up in 9 months", "hxMineH": "What I design myself", "hxMineP": "Hands-on work with a measured result", "hxM1": "lead conversion on the JKS website after 20+ design iterations", "hxM1a": "JKS case →", "hxM2": "install conversion from A/B tests of store icons and screenshots, +55% for new visitors", "hxM3": "people use AezakmiSO every day, the ASO tool I designed and built", "hxM3a": "AezakmiSO case →", "hxCtK": "Selected work", "hxCtH": "Cases", "hxCtP": "Products I designed and led, 2022–2026.", "hxC1m": "Internal tool · live · 2026", "hxC1d": "ASO analytics for Google Play and the App Store. I designed and built it on my own initiative.", "hxC1r": "people use it every day. It replaced paid ASO services.", "hxC2m": "Website · Elefanto · 2022", "hxC2d": "Website of a large media agency, redesigned through 20+ iterations on user data and A/B tests.", "hxC2r": "lead conversion after the redesign", "hxC3m": "Website · freelance client · 2025", "hxC3d": "News and community for indie games: identity, UI and a full mobile version.", "hxC3r": "page types plus mobile, designed solo from logo to components", "hxC4m": "Mobile app · client project · 2026", "hxC4d": "A health tracker that turns band data and how you feel into one insight and one thing to try.", "hxC4r": "safety rules the AI can’t break, like no diagnoses and a source on every answer", "hxC5m": "Mobile app · UX case · 2026", "hxC5d": "Buyer trust on a car marketplace: the chat becomes the deal itself, from first message to review.", "hxC5r": "steps of a typical car scam, each one answered inside the app", "hxAbK": "Experience", "hxAbH": "From freelance designer to design lead", "hxAbP": "I lead designers and still design myself. When a team needs a tool, I build it.", "hxT1": "Design lead, heading the Android publishing department (12 people)", "hxT2": "Design Team Lead", "hxT3": "Senior UX/UI designer", "hxCK": "Open to design lead roles and freelance · remote", "hxCH1": "Hiring a design lead?", "hxCH2": "Let’s talk.", "hxTg": "Write in Telegram", "hmCtK": "Selected work", "hmCtH": "Cases", "hmCtHf": "An AI companion that turns wearable data into plain answers about your body.", "hmCtHfP": "Product · AI · Mobile", "hmCtHfT": "Mobile app · 2026", "hmCtAso": "Internal analytics tool · 30+ people in my company use it every day", "hmScView": "View case", "hmScHfM": "Mobile app · 2026", "hmScAsoM": "Internal tool · design + build", "hmScAso": "Store analytics that 30+ people in my company use every day.", "hmScJksM": "Website · Elefanto · 2022", "hmScJks": "A media agency site redesigned on data: +30% conversion into requests from foreign clients.", "hmScKolM": "UX case · 2026", "hmScKol": "Buyer trust on a car marketplace, from search to deal.", "hmScIdvM": "Web + mobile · 2025", "hmScIdv": "Bringing the atmosphere of games into a media magazine.", "hmN1": "Made the design team faster", "hmN2": "A redesign that brings clients", "hmN3": "Built a department from zero", "hmN4": "Fixed Google Play review", "hmCtJks": "Elefanto · national media site · +30% conversion into requests from foreign clients", "hmCtKol": "UX case · buyer trust, from search to deal", "hmCtKolP": "UX research", "hmCtIdv": "Editorial web · 2025", "hmFullCv": "Full CV →", "navCv": "CV", "hmBubAso": "@aezakmiso · internal tool", "hmBubJks": "@jks · elefanto", "hmBubIdv": "@indiedive · 2025", "hmBubKol": "@kolesa · ux case", "hmCvBtn": "CV", "hmCvHf": "Your body, explained.", "hmCvJks": "Full-cycle media agency", "hmCvIdv": "INDIE GAMES · NEWS · COMMUNITY", "hmCvKol": "Trust the car before you see it.", "hmCvKolC": "BUYER TRUST · UX CASE", "hmCvKolL": "UX case · 2026", "hmRole": "Design Lead · People Manager", "hmH1a": "I design products", "hmH1b": "and the teams that ship them.", "hmK1": "Since 2019", "hmSay": "From freelance for *100+ businesses to leading *10+ designers.", "hmK2": "How", "hmHow": "A shared design system and an AI screen generator.", "hmK3": "Outcomes", "hmH3": "My achievements", "hmK4": "Selected work", "hmH4": "Cases", "hmHint": "Scroll or open a card", "hmS1": "A shared design system and an AI screen generator: the same team ships more apps.", "hmW1": "Design production", "hmS2": "More requests from foreign clients after a redesign built on data and testing.", "hmW2": "JKS · Elefanto", "hmS3": "Hiring, team leads, processes and Google Play publishing, all set up from scratch.", "hmW3": "Android department", "hmS4": "Rebuilt the publishing workflow, so almost every app passes review and can be promoted.", "hmW4": "Google Play", "hmCapHf": "Mobile app · 2026 · AI health companion", "hmCapAso": "Internal tool · 30+ people in my company use it every day", "hmCapJks": "Elefanto · national media site", "hmCapIdv": "Editorial web · 2025", "hmCapKol": "UX case · buyer trust", "hmBubHf": "@healthify · ai health", "hmAbK": "About", "hmAbH": "From one freelancer to a department of 12.", "hmT1": "Freelance UX/UI", "hmT1s": "100+ businesses", "hmT2s": "Middle UX/UI designer", "hmT3s": "Senior → Design Team Lead", "hmT4s": "Head of Android Department", "hmCK": "Open to freelance and lead roles · remote", "hmFree": "Open to freelance", "hmFree2": "Discuss your project", "hmCtFree": "Have a project? Let’s talk.", "hmCtN": "5 projects · 2022–2026", "hmTg": "Discuss a project in Telegram", "hmCH1": "Have a project?", "hmCH2": "Let’s talk it through.", "hmFoot": "© 2026 Zhanadil Zhumakan · Almaty", "hmDrag": "Drag the icons",
       cc: 'Character creation', full: 'Full portfolio →', name: 'Name', 'class': 'Class', origin: 'Origin', originV: 'Almaty, Kazakhstan · UTC+5',
       skills: 'Skill points', inv: 'Inventory', scroll: 'Scroll to create', skip: 'Skip to the result', itsme: 'It’s me.',
       endP: 'Zhanadil Zhumakan · design lead who builds teams, systems and the tools they need.', viewAll: 'View full portfolio', invite: 'Invite to the party',
@@ -5538,7 +5629,7 @@ window.CASE_RU = Object.assign(window.CASE_RU || {}, {
       r1: 'Head of Android Department', r2: 'Design Team Lead', r3: 'Senior UX/UI Designer', r4: 'Middle UX/UI Designer', r5: 'UX/UI Designer', r5s: 'Freelance · 100+ businesses',
       navWork: 'Cases', navAbout: 'Experience', navContact: 'Contact', cK: 'Contact', cH: 'Hiring a design lead? Let’s talk.',
       newGame: 'New game', chapter: 'Chapter', complete: 'Character complete', choosing: 'Choosing…', quest: 'Quest complete', underNda: 'Under NDA', soonTag: 'Case coming soon' },
-    ru: { "rzLed": "Руководил", "rzMine": "Сделал сам", "rzKeyLed": "результаты команд и процессов, которыми я руководил", "rzKeyMine": "мой собственный дизайн", "rz1H": "Команда", "rz1P": "Найм, тимлиды, менторство. Aezakmi Group, 2023–2026", "rz1L": "человек в каждой команде, которой я руководил: 12 дизайнеров, затем Android-отдел, который я собрал с нуля", "rz1R1": "Команда дизайна, 2023–25", "rz1R2": "Android-отдел, 2026", "rz1Lg": "тимлид", "rz1aL": "дизайнеров, которых я менторил", "rz1bL": "собеседований при найме", "rz2H": "Дизайн-производство", "rz2P": "Сколько приложений выпускают те же люди. Aezakmi Group, 2023–2025", "rz2L": "приложений в месяц на дизайнера после того, как я перестроил производство", "rzBefore": "До", "rzAfter": "После", "rz2Lg": "один квадрат = одно приложение в месяц", "rz2aL": "приложений в месяц у всей команды", "rz2bL": "срок отрисовки UI после балльной оценки сложности задач", "rz3H": "Сторы и продукты", "rz3P": "Google Play, страницы в сторах, сайты и инструменты. 2022–2026", "rz3L": "релизов в Google Play в месяц, рост за 8 месяцев", "rz3Start": "Старт", "rz3M8": "8-й месяц", "rz3aL": "приложений проходят модерацию Google Play, рост за 9 месяцев", "rz3bL": "конверсия в установку после A/B-тестов иконок и скриншотов", "rz3Avg": "В среднем", "rz3New": "Новые посетители", "rz3cL": "конверсия в заявки на сайте JKS после 20+ итераций дизайна", "rz3dL": "человек каждый день пользуются AezakmiSO, ASO-сервисом, который я спроектировал и сделал", "hxRole": "Дизайн-лид", "hxVSlider": "Слайдер", "hxVGrid": "Сетка", "hxViewL": "Вид кейсов", "hxPrev": "Предыдущий кейс", "hxNext": "Следующий кейс", "hxH1": "Проектирую продукты и веду команды, которые их выпускают.", "hxLede": "7 лет в продуктовом дизайне для веба и мобайла. Сейчас руковожу отделом публикации Android-приложений из 12 человек в Aezakmi Group.", "hxHint": "Нажми на карточку, чтобы открыть кейс", "hxCapAso": "02 · AezakmiSO · внутренний инструмент, работает", "hxCapJks": "03 · JKS · сайт медиаагентства", "hxCapIdv": "04 · Indie Dive · сайт для клиента", "hxCapHf": "01 · Healthify AI · мобильное приложение", "hxCapKol": "05 · Kolesa.kz · UX-кейс", "hxLabHf": "Healthify AI · ИИ и здоровье", "hxLabKol": "Kolesa.kz · UX-кейс", "hxResK": "Результаты", "hxResH": "Что изменилось там, где я работал", "hxLeadH": "Чем я руковожу", "hxLeadP": "Команды и дизайн-производство в Aezakmi Group, 2023–2026", "hxL1": "человек в отделе публикации Android-приложений, который я собрал; 4 из них тимлиды", "hxL2": "дизайнеров прошли моё менторство, 100+ собеседований", "hxL3": "приложений в месяц на дизайнера после того, как я перестроил производство. Команда выпускает ~120", "hxL4": "к срокам отрисовки UI после оценки задач по сложности", "hxL5": "релизов в Google Play в месяц, за 8 месяцев", "hxL6": "приложений проходят модерацию Google Play, рост за 9 месяцев", "hxMineH": "Что я проектирую сам", "hxMineP": "Работа своими руками с измеренным результатом", "hxM1": "к конверсии в заявки на сайте JKS после 20+ итераций дизайна", "hxM1a": "Кейс JKS →", "hxM2": "к конверсии в установку по A/B-тестам иконок и скриншотов, +55% у новых посетителей", "hxM3": "человек каждый день пользуются AezakmiSO — ASO-инструментом, который я спроектировал и собрал", "hxM3a": "Кейс AezakmiSO →", "hxCtK": "Избранные работы", "hxCtH": "Кейсы", "hxCtP": "Продукты, которые я проектировал и вёл, 2022–2026.", "hxC1m": "Внутренний инструмент · работает · 2026", "hxC1d": "ASO-аналитика для Google Play и App Store. Спроектировал и собрал по своей инициативе.", "hxC1r": "человек пользуются каждый день. Заменил платные ASO-сервисы.", "hxC2m": "Сайт · Elefanto · 2022", "hxC2d": "Сайт крупного медиаагентства: 20+ итераций на данных пользователей и A/B-тестах.", "hxC2r": "к конверсии в заявки после редизайна", "hxC3m": "Сайт · клиент на фрилансе · 2025", "hxC3d": "Новости и сообщество об инди-играх: айдентика, UI и полная мобильная версия.", "hxC3r": "типа страниц и мобильная версия, от логотипа до компонентов, в одиночку", "hxC4m": "Мобильное приложение · проект для клиента · 2026", "hxC4d": "Трекер здоровья: данные браслета и самочувствие превращаются в один вывод и одно действие.", "hxC4r": "правил безопасности, которые ИИ не может нарушить: без диагнозов, с источником в каждом ответе", "hxC5m": "Мобильное приложение · UX-кейс · 2026", "hxC5d": "Доверие покупателя на авто-маркетплейсе: чат становится самой сделкой, от первого сообщения до отзыва.", "hxC5r": "шага типичной схемы мошенничества, и на каждый есть ответ внутри приложения", "hxAbK": "Опыт", "hxAbH": "От дизайнера на фрилансе до дизайн-лида", "hxAbP": "Руковожу дизайнерами и продолжаю проектировать сам. Если команде не хватает инструмента, я его делаю.", "hxT1": "Дизайн-лид, руковожу отделом публикации Android-приложений (12 человек)", "hxT2": "Тимлид дизайна", "hxT3": "Senior UX/UI-дизайнер", "hxCK": "Открыт к позициям дизайн-лида и фрилансу · удалённо", "hxCH1": "Ищешь дизайн-лида?", "hxCH2": "Давай обсудим.", "hxTg": "Написать в Telegram", "hmCtK": "Избранные работы", "hmCtH": "Кейсы", "hmCtHf": "ИИ-помощник, который переводит данные с трекера в понятные ответы о твоём теле.", "hmCtHfP": "Продукт · ИИ · Мобайл", "hmCtHfT": "Мобильное приложение · 2026", "hmCtAso": "Внутренний аналитический инструмент · 30+ человек в компании пользуются каждый день", "hmScView": "Смотреть кейс", "hmScHfM": "Мобильное приложение · 2026", "hmScAsoM": "Внутренний инструмент · дизайн и разработка", "hmScAso": "Аналитика сторов, которой каждый день пользуются 30+ человек в компании.", "hmScJksM": "Сайт · Elefanto · 2022", "hmScJks": "Сайт медиаагентства, переделанный на данных: +30% к конверсии в заявки от иностранных клиентов.", "hmScKolM": "UX-кейс · 2026", "hmScKol": "Доверие покупателя на авто-маркетплейсе, от поиска до сделки.", "hmScIdvM": "Веб и мобайл · 2025", "hmScIdv": "Передача игровой атмосферы через медиажурнал.", "hmN1": "Ускорил дизайн-команду", "hmN2": "Редизайн, который приводит клиентов", "hmN3": "Собрал отдел с нуля", "hmN4": "Наладил модерацию Google Play", "hmCtJks": "Elefanto · национальный медиасайт · +30% к конверсии в заявки от иностранных клиентов", "hmCtKol": "UX-кейс · доверие покупателя от поиска до сделки", "hmCtKolP": "UX-исследование", "hmCtIdv": "Редакционный сайт · 2025", "hmFullCv": "Полное резюме →", "navCv": "Резюме", "hmBubAso": "@aezakmiso · внутренний инструмент", "hmBubJks": "@jks · elefanto", "hmBubIdv": "@indiedive · 2025", "hmBubKol": "@kolesa · ux-кейс", "hmCvBtn": "Резюме", "hmCvHf": "Твоё тело, объяснённое.", "hmCvJks": "Медиаагентство полного цикла", "hmCvIdv": "ИНДИ-ИГРЫ · НОВОСТИ · СООБЩЕСТВО", "hmCvKol": "Доверяй машине ещё до осмотра.", "hmCvKolC": "ДОВЕРИЕ ПОКУПАТЕЛЯ · UX-КЕЙС", "hmCvKolL": "UX-кейс · 2026", "hmRole": "Дизайн-лид · People Manager", "hmH1a": "Я проектирую продукты", "hmH1b": "и команды, которые их выпускают.", "hmK1": "С 2019 года", "hmSay": "От фриланса для *100+ бизнесов до команды из *10+ дизайнеров.", "hmK2": "Как", "hmHow": "Общая дизайн-система и ИИ-генератор экранов.", "hmK3": "Результаты", "hmH3": "Мои достижения", "hmK4": "Избранные работы", "hmH4": "Кейсы", "hmHint": "Листай или открой карточку", "hmS1": "Общая дизайн-система и ИИ-генератор экранов: та же команда выпускает больше приложений.", "hmW1": "Дизайн-производство", "hmS2": "Больше заявок от иностранных клиентов после редизайна на данных и тестах.", "hmW2": "JKS · Elefanto", "hmS3": "Найм, тимлиды, процессы и публикация в Google Play, всё выстроено с нуля.", "hmW3": "Android-отдел", "hmS4": "Перестроил процесс публикации: почти все приложения проходят модерацию и идут в продвижение.", "hmW4": "Google Play", "hmCapHf": "Мобильное приложение · 2026 · ИИ-помощник по здоровью", "hmCapAso": "Внутренний инструмент · 30+ человек в компании пользуются каждый день", "hmCapJks": "Elefanto · национальный медиасайт", "hmCapIdv": "Редакционный сайт · 2025", "hmCapKol": "UX-кейс · доверие покупателя", "hmBubHf": "@healthify · ии и здоровье", "hmAbK": "Обо мне", "hmAbH": "От фрилансера до отдела из 12 человек.", "hmT1": "Фриланс UX/UI", "hmT1s": "100+ бизнесов", "hmT2s": "Middle UX/UI-дизайнер", "hmT3s": "Senior → тимлид дизайна", "hmT4s": "Руководитель Android-отдела", "hmCK": "Открыт к фрилансу и лид-ролям · удалённо", "hmFree": "Открыт к фрилансу", "hmFree2": "Обсудить проект", "hmCtFree": "Есть проект? Давай обсудим.", "hmCtN": "5 проектов · 2022–2026", "hmTg": "Обсудить проект в Telegram", "hmCH1": "Есть проект?", "hmCH2": "Давай обсудим.", "hmFoot": "© 2026 Жанадиль Жумакан · Алматы", "hmDrag": "Иконки можно таскать",
+    ru: { "csxK": "Кейсы", "csxH": "Пять проектов: от контекста до результата", "csxP": "Каждый кейс коротко: что происходило, что я хотел сделать и что получилось. Полная история открывается из каждого.", "csxBack": "Главная", "csxOpen": "Открыть полный кейс", "csxEndH": "Хотите обсудить один из них?", "csxEndB": "Написать в Telegram", "hxAll": "Все кейсы подробно", "csxL_ctx": "Контекст", "csxL_prob": "Проблема", "csxL_goal": "Цель", "csxL_sol": "Решение", "csxL_res": "Результат", "csx_hf_m": "Мобильное приложение · проект для клиента · 2026", "csx_hf_ctx": "Трекер здоровья для клиента. Первая версия показывала данные браслета цифрами — и всё. Новую я спроектировал один: логику продукта, правила для ИИ, интерфейс и дизайн-систему.", "csx_hf_prob": "Цифры не отвечали на главный вопрос: что говорит моё тело и что мне делать? Все показатели выглядели одинаково важными, один и тот же совет про сон стоял в четырёх категориях, а часть значений была просто неверной.", "csx_hf_goal": "Превратить дашборд в ответ: что изменилось, почему и что попробовать. Если сигнал опасный — остановиться и направить к человеку.", "csx_hf_sol": "Каждый вывод показывает, почему приложение так считает. Чат отвечает по твоим данным и называет источник. Чек-ин за 10 секунд с картой тела, уведомления только по делу, на часах — одна строка и одна кнопка. Пять правил безопасности: без диагнозов, источник всегда виден.", "csx_hf_res": "Телефон, ИИ-чат, экран блокировки и часы — всё на одной дизайн-системе. Приложение в дизайне, до запуска, поэтому метрики успеха запланированы, но пока не измерены.", "csx_aso_m": "Внутренний инструмент · работает · 2026", "csx_aso_ctx": "Aezakmi Group выпускает большой портфель приложений в Google Play и App Store во многих странах. От того, где приложение стоит по своим ключам, зависит, окупится ли оно.", "csx_aso_prob": "«Где наше приложение по каждому ключу в каждой стране?» Люди отвечали на это вручную каждый день: 30–60 минут на человека, без истории. Платные ASO-сервисы стоили денег и по нашим рынкам показывали данные хуже.", "csx_aso_goal": "С одного взгляда видеть, каким нашим приложениям нужно действие, без ручных проверок и платных инструментов.", "csx_aso_sol": "Его никто не заказывал: я сам спроектировал и собрал инструмент. Проверки сторов идут по расписанию, наши приложения — первыми, цветом отмечено только то, что требует действия, а любое приложение открывает одну карточку с полной историей. 12 экранов.", "csx_aso_res": "Им каждый день пользуются 30+ человек — в моём отделе и соседних iOS и Android. Каждый экономит 30–60 минут в день, а ежедневные проверки больше не идут через платные ASO-сервисы.", "csx_jks_m": "Сайт · Elefanto · 2022", "csx_jks_ctx": "Одно из крупнейших медиаагентств Казахстана. Бренды приходят на jks.kz заказать кампанию, поэтому задача сайта — получить заявку. На редизайне в Elefanto я был Middle UX/UI-дизайнером.", "csx_jks_prob": "Сайт должен был превращать больше визитов в заявки. Через четыре года работы снова оказались спрятаны: 13 блоков по одному шаблону и 28 кейсов списком названий брендов.", "csx_jks_goal": "Превращать больше визитов в заявки. В 2026: показать работы первыми и сохранить рост заявок.", "csx_jks_sol": "20+ итераций, каждая — по данным пользователей и A/B-тестам, вместе с командой Elefanto. В 2026 я сделал свой редизайн: три направления, 28 кейсов картинками, услуги раскрываются на месте.", "csx_jks_res": "+30% к конверсии в заявку после редизайна 2022 года. Версия 2026 года пока не измерена.", "csx_idv_m": "Сайт · фриланс-клиент · 2025", "csx_idv_ctx": "Фриланс-клиент хотел новостной сайт об инди-играх со своим сообществом. Я сделал его один: айдентику, все страницы и мобильную версию.", "csx_idv_prob": "Инди-игроки читают новости на порталах для блокбастеров: сетки баннеров, реклама, ничего, что ощущалось бы как своя сцена.", "csx_idv_goal": "Читатели остаются дольше одной статьи, возвращаются и начинают писать сами.", "csx_idv_sol": "Пиксельная айдентика, где логотип носит аватар читателя. Коллекции, где всё об одной игре собрано вместе. Посты читателей прямо рядом с новостями. Небольшой кит со строгими правилами и таб-бар на телефоне.", "csx_idv_res": "Главная, статья и сообщество плюс полная мобильная версия, от логотипа до компонентов, в одиночку. Успех задан как статьи за сессию, возвраты и регистрации: это цели, а не результаты.", "csx_kl_m": "Мобильное приложение · UX-кейс · 2026", "csx_kl_ctx": "Автомаркетплейс Казахстана. Многие общаются с продавцами в его чате, и обычная схема мошенничества идёт через этот же чат. Я прошёл приложение как покупатель.", "csx_kl_prob": "Меня остановили четыре места: кредитное предложение громче характеристик, предупреждение в каждом чате, которое никто не читает, проверка истории под кнопкой кредита и платный фильтр «цена ниже средней».", "csx_kl_goal": "Удержать всю сделку в чате Kolesa и показывать каждую проверку в тот момент, когда она нужна, а не одним баннером на всё.", "csx_kl_sol": "Чат превращается в сделку из пяти шагов с прогрессом наверху. У каждого шага своя проверка, деньги не двигаются до осмотра, а отзыв можно оставить только после настоящей сделки. 11 экранов.", "csx_kl_res": "Каждый из 4 шагов типичной схемы с машинами закрыт внутри приложения. Пока не тестировалось: метрики и способ проверки — это план, а не результаты.", "rzLed": "Руководил", "rzMine": "Сделал сам", "rzKeyLed": "результаты команд и процессов, которыми я руководил", "rzKeyMine": "мой собственный дизайн", "rz1H": "Команда", "rz1P": "Найм, тимлиды, менторство. Aezakmi Group, 2023–2026", "rz1L": "человек в каждой команде, которой я руководил: 12 дизайнеров, затем Android-отдел, который я собрал с нуля", "rz1R1": "Команда дизайна, 2023–25", "rz1R2": "Android-отдел, 2026", "rz1Lg": "тимлид", "rz1aL": "дизайнеров, которых я менторил", "rz1bL": "собеседований при найме", "rz2H": "Дизайн-производство", "rz2P": "Сколько приложений выпускают те же люди. Aezakmi Group, 2023–2025", "rz2L": "приложений в месяц на дизайнера после того, как я перестроил производство", "rzBefore": "До", "rzAfter": "После", "rz2Lg": "один квадрат = одно приложение в месяц", "rz2aL": "приложений в месяц у всей команды", "rz2bL": "срок отрисовки UI после балльной оценки сложности задач", "rz3H": "Сторы и продукты", "rz3P": "Google Play, страницы в сторах, сайты и инструменты. 2022–2026", "rz3L": "релизов в Google Play в месяц, рост за 8 месяцев", "rz3Start": "Старт", "rz3M8": "8-й месяц", "rz3aL": "приложений проходят модерацию Google Play, рост за 9 месяцев", "rz3bL": "конверсия в установку после A/B-тестов иконок и скриншотов", "rz3Avg": "В среднем", "rz3New": "Новые посетители", "rz3cL": "конверсия в заявки на сайте JKS после 20+ итераций дизайна", "rz3dL": "человек каждый день пользуются AezakmiSO, ASO-сервисом, который я спроектировал и сделал", "hxRole": "Дизайн-лид", "hxVSlider": "Слайдер", "hxVGrid": "Сетка", "hxViewL": "Вид кейсов", "hxPrev": "Предыдущий кейс", "hxNext": "Следующий кейс", "hxH1": "Проектирую продукты и веду команды, которые их выпускают.", "hxLede": "7 лет в продуктовом дизайне для веба и мобайла. Сейчас руковожу отделом публикации Android-приложений из 12 человек в Aezakmi Group.", "hxHint": "Нажми на карточку, чтобы открыть кейс", "hxCapAso": "02 · AezakmiSO · внутренний инструмент, работает", "hxCapJks": "03 · JKS · сайт медиаагентства", "hxCapIdv": "04 · Indie Dive · сайт для клиента", "hxCapHf": "01 · Healthify AI · мобильное приложение", "hxCapKol": "05 · Kolesa.kz · UX-кейс", "hxLabHf": "Healthify AI · ИИ и здоровье", "hxLabKol": "Kolesa.kz · UX-кейс", "hxResK": "Результаты", "hxResH": "Что изменилось там, где я работал", "hxLeadH": "Чем я руковожу", "hxLeadP": "Команды и дизайн-производство в Aezakmi Group, 2023–2026", "hxL1": "человек в отделе публикации Android-приложений, который я собрал; 4 из них тимлиды", "hxL2": "дизайнеров прошли моё менторство, 100+ собеседований", "hxL3": "приложений в месяц на дизайнера после того, как я перестроил производство. Команда выпускает ~120", "hxL4": "к срокам отрисовки UI после оценки задач по сложности", "hxL5": "релизов в Google Play в месяц, за 8 месяцев", "hxL6": "приложений проходят модерацию Google Play, рост за 9 месяцев", "hxMineH": "Что я проектирую сам", "hxMineP": "Работа своими руками с измеренным результатом", "hxM1": "к конверсии в заявки на сайте JKS после 20+ итераций дизайна", "hxM1a": "Кейс JKS →", "hxM2": "к конверсии в установку по A/B-тестам иконок и скриншотов, +55% у новых посетителей", "hxM3": "человек каждый день пользуются AezakmiSO — ASO-инструментом, который я спроектировал и собрал", "hxM3a": "Кейс AezakmiSO →", "hxCtK": "Избранные работы", "hxCtH": "Кейсы", "hxCtP": "Продукты, которые я проектировал и вёл, 2022–2026.", "hxC1m": "Внутренний инструмент · работает · 2026", "hxC1d": "ASO-аналитика для Google Play и App Store. Спроектировал и собрал по своей инициативе.", "hxC1r": "человек пользуются каждый день. Заменил платные ASO-сервисы.", "hxC2m": "Сайт · Elefanto · 2022", "hxC2d": "Сайт крупного медиаагентства: 20+ итераций на данных пользователей и A/B-тестах.", "hxC2r": "к конверсии в заявки после редизайна", "hxC3m": "Сайт · клиент на фрилансе · 2025", "hxC3d": "Новости и сообщество об инди-играх: айдентика, UI и полная мобильная версия.", "hxC3r": "типа страниц и мобильная версия, от логотипа до компонентов, в одиночку", "hxC4m": "Мобильное приложение · проект для клиента · 2026", "hxC4d": "Трекер здоровья: данные браслета и самочувствие превращаются в один вывод и одно действие.", "hxC4r": "правил безопасности, которые ИИ не может нарушить: без диагнозов, с источником в каждом ответе", "hxC5m": "Мобильное приложение · UX-кейс · 2026", "hxC5d": "Доверие покупателя на авто-маркетплейсе: чат становится самой сделкой, от первого сообщения до отзыва.", "hxC5r": "шага типичной схемы мошенничества, и на каждый есть ответ внутри приложения", "hxAbK": "Опыт", "hxAbH": "От дизайнера на фрилансе до дизайн-лида", "hxAbP": "Руковожу дизайнерами и продолжаю проектировать сам. Если команде не хватает инструмента, я его делаю.", "hxT1": "Дизайн-лид, руковожу отделом публикации Android-приложений (12 человек)", "hxT2": "Тимлид дизайна", "hxT3": "Senior UX/UI-дизайнер", "hxCK": "Открыт к позициям дизайн-лида и фрилансу · удалённо", "hxCH1": "Ищешь дизайн-лида?", "hxCH2": "Давай обсудим.", "hxTg": "Написать в Telegram", "hmCtK": "Избранные работы", "hmCtH": "Кейсы", "hmCtHf": "ИИ-помощник, который переводит данные с трекера в понятные ответы о твоём теле.", "hmCtHfP": "Продукт · ИИ · Мобайл", "hmCtHfT": "Мобильное приложение · 2026", "hmCtAso": "Внутренний аналитический инструмент · 30+ человек в компании пользуются каждый день", "hmScView": "Смотреть кейс", "hmScHfM": "Мобильное приложение · 2026", "hmScAsoM": "Внутренний инструмент · дизайн и разработка", "hmScAso": "Аналитика сторов, которой каждый день пользуются 30+ человек в компании.", "hmScJksM": "Сайт · Elefanto · 2022", "hmScJks": "Сайт медиаагентства, переделанный на данных: +30% к конверсии в заявки от иностранных клиентов.", "hmScKolM": "UX-кейс · 2026", "hmScKol": "Доверие покупателя на авто-маркетплейсе, от поиска до сделки.", "hmScIdvM": "Веб и мобайл · 2025", "hmScIdv": "Передача игровой атмосферы через медиажурнал.", "hmN1": "Ускорил дизайн-команду", "hmN2": "Редизайн, который приводит клиентов", "hmN3": "Собрал отдел с нуля", "hmN4": "Наладил модерацию Google Play", "hmCtJks": "Elefanto · национальный медиасайт · +30% к конверсии в заявки от иностранных клиентов", "hmCtKol": "UX-кейс · доверие покупателя от поиска до сделки", "hmCtKolP": "UX-исследование", "hmCtIdv": "Редакционный сайт · 2025", "hmFullCv": "Полное резюме →", "navCv": "Резюме", "hmBubAso": "@aezakmiso · внутренний инструмент", "hmBubJks": "@jks · elefanto", "hmBubIdv": "@indiedive · 2025", "hmBubKol": "@kolesa · ux-кейс", "hmCvBtn": "Резюме", "hmCvHf": "Твоё тело, объяснённое.", "hmCvJks": "Медиаагентство полного цикла", "hmCvIdv": "ИНДИ-ИГРЫ · НОВОСТИ · СООБЩЕСТВО", "hmCvKol": "Доверяй машине ещё до осмотра.", "hmCvKolC": "ДОВЕРИЕ ПОКУПАТЕЛЯ · UX-КЕЙС", "hmCvKolL": "UX-кейс · 2026", "hmRole": "Дизайн-лид · People Manager", "hmH1a": "Я проектирую продукты", "hmH1b": "и команды, которые их выпускают.", "hmK1": "С 2019 года", "hmSay": "От фриланса для *100+ бизнесов до команды из *10+ дизайнеров.", "hmK2": "Как", "hmHow": "Общая дизайн-система и ИИ-генератор экранов.", "hmK3": "Результаты", "hmH3": "Мои достижения", "hmK4": "Избранные работы", "hmH4": "Кейсы", "hmHint": "Листай или открой карточку", "hmS1": "Общая дизайн-система и ИИ-генератор экранов: та же команда выпускает больше приложений.", "hmW1": "Дизайн-производство", "hmS2": "Больше заявок от иностранных клиентов после редизайна на данных и тестах.", "hmW2": "JKS · Elefanto", "hmS3": "Найм, тимлиды, процессы и публикация в Google Play, всё выстроено с нуля.", "hmW3": "Android-отдел", "hmS4": "Перестроил процесс публикации: почти все приложения проходят модерацию и идут в продвижение.", "hmW4": "Google Play", "hmCapHf": "Мобильное приложение · 2026 · ИИ-помощник по здоровью", "hmCapAso": "Внутренний инструмент · 30+ человек в компании пользуются каждый день", "hmCapJks": "Elefanto · национальный медиасайт", "hmCapIdv": "Редакционный сайт · 2025", "hmCapKol": "UX-кейс · доверие покупателя", "hmBubHf": "@healthify · ии и здоровье", "hmAbK": "Обо мне", "hmAbH": "От фрилансера до отдела из 12 человек.", "hmT1": "Фриланс UX/UI", "hmT1s": "100+ бизнесов", "hmT2s": "Middle UX/UI-дизайнер", "hmT3s": "Senior → тимлид дизайна", "hmT4s": "Руководитель Android-отдела", "hmCK": "Открыт к фрилансу и лид-ролям · удалённо", "hmFree": "Открыт к фрилансу", "hmFree2": "Обсудить проект", "hmCtFree": "Есть проект? Давай обсудим.", "hmCtN": "5 проектов · 2022–2026", "hmTg": "Обсудить проект в Telegram", "hmCH1": "Есть проект?", "hmCH2": "Давай обсудим.", "hmFoot": "© 2026 Жанадиль Жумакан · Алматы", "hmDrag": "Иконки можно таскать",
       cc: 'Создание персонажа', full: 'Всё портфолио →', name: 'Имя', 'class': 'Класс', origin: 'Откуда', originV: 'Алматы, Казахстан · UTC+5',
       skills: 'Очки навыков', inv: 'Инвентарь', scroll: 'Листай, чтобы создать', skip: 'Сразу к результату', itsme: 'Это я.',
       endP: 'Жанадиль Жумакан · дизайн-лид, который строит команды, системы и инструменты для них.', viewAll: 'Смотреть всё портфолио', invite: 'Позвать в команду',
@@ -5763,127 +5854,49 @@ window.CASE_RU = Object.assign(window.CASE_RU || {}, {
   var clamp = function(v,a,b){ return Math.max(a, Math.min(b, v)); };
   var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  /* ---------- work: native slider (buttons, keys, counter, mouse drag) and a grid view ---------- */
-  var works = $('#work'), track = $('.hx-track'), slides = $$('.hx-sl'), cnt = $('.hx-count b'), segs = $$('.hx-seg button');
-  var prevB = $('.hx-arr[data-dir="-1"]'), nextB = $('.hx-arr[data-dir="1"]'), cur = 0, sRaf = 0;
-  var isGrid = function(){ return H.classList.contains('hm-grid'); };
-  function base(){ return slides[0].offsetLeft; }
-  function nearest(){
-    var x = track.scrollLeft, b = base(), best = 0, bd = 1e9;
-    slides.forEach(function(s, i){ var d = Math.abs(s.offsetLeft - b - x); if (d < bd){ bd = d; best = i; } });
-    return best;
-  }
-  var cntT = 0;
-  function mark(i){
-    var txt = (i < 9 ? '0' : '') + (i + 1), changed = i !== cur;
-    cur = i;
-    if (cnt && cnt.textContent !== txt){
-      /* the number swaps while faded out, so it never jumps */
-      if (RM || !changed || !home.classList.contains('hm-played')) cnt.textContent = txt;
-      else { clearTimeout(cntT); cnt.classList.add('flip'); cntT = setTimeout(function(){ cnt.textContent = (cur < 9 ? '0' : '') + (cur + 1); cnt.classList.remove('flip'); }, 160); }
+  /* ---------- work: the belt drifts on its own and loops; hover or focus slows it to a stop ---------- */
+  var track = $('.hx-track'), belt = $('.hx-belt');
+  if (track && belt){
+    if (RM) H.classList.add('hx-still');
+    else {
+      var orig = [].slice.call(belt.children), setW = 0, x = 0, v = 0, want = 1, last = 0, raf = 0, vis = true;
+      var SPEED = 38;   /* px per second at full speed */
+      /* copies follow the originals until the belt is at least two screens wide; copies are hidden from screen readers and the tab order */
+      function fill(){
+        [].slice.call(belt.querySelectorAll('.hx-dup')).forEach(function(n){ n.remove(); });
+        setW = belt.scrollWidth;
+        var n = Math.max(1, Math.ceil((track.offsetWidth * 2) / Math.max(1, setW)));
+        for (var k = 0; k < n; k++) orig.forEach(function(el){
+          var c = el.cloneNode(true); c.classList.add('hx-dup'); c.setAttribute('aria-hidden', 'true'); c.setAttribute('tabindex', '-1');
+          belt.appendChild(c);
+        });
+        /* one loop = the width of the original set including one gap */
+        setW = orig[orig.length - 1].offsetLeft + orig[orig.length - 1].offsetWidth - orig[0].offsetLeft + parseFloat(getComputedStyle(belt).columnGap || 0);
+      }
+      function frame(t){
+        raf = 0;
+        if (!vis || !home.classList.contains('on') || document.hidden){ last = 0; return; }
+        var dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
+        v += (want - v) * Math.min(1, dt * 4);          /* eases in and out instead of stopping dead */
+        if (Math.abs(want - v) < .005) v = want;
+        x += SPEED * v * dt; if (setW > 0 && x >= setW) x -= setW;
+        belt.style.transform = 'translate3d(' + (-x).toFixed(2) + 'px,0,0)';
+        raf = requestAnimationFrame(frame);
+      }
+      function run(){ if (!raf) raf = requestAnimationFrame(frame); }
+      fill();
+      track.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse') want = 0; });
+      track.addEventListener('pointerleave', function(){ want = 1; });
+      track.addEventListener('focusin', function(){ want = 0; });
+      track.addEventListener('focusout', function(){ want = 1; });
+      track.addEventListener('dragstart', function(e){ e.preventDefault(); });
+      if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis = es[0].isIntersecting; if (vis) run(); }).observe(track);
+      document.addEventListener('visibilitychange', function(){ if (!document.hidden) run(); });
+      var rz = 0; addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(function(){ fill(); x = setW ? x % setW : 0; }, 150); });
+      window.hxBelt = run;
+      run();
     }
-    if (prevB) prevB.disabled = i <= 0; if (nextB) nextB.disabled = i >= slides.length - 1;
   }
-  /* slide moves are tweened in JS with the page's easing; snapping is off while the tween runs and the tween
-     ends exactly on a snap point, so nothing re-snaps or jumps at the end. Any user input cancels it. */
-  function bez(x1, y1, x2, y2){
-    function a(p1, p2){ return 1 - 3*p2 + 3*p1; } function b(p1, p2){ return 3*p2 - 6*p1; } function c(p1){ return 3*p1; }
-    function at(t, p1, p2){ return ((a(p1,p2)*t + b(p1,p2))*t + c(p1))*t; }
-    function slope(t, p1, p2){ return 3*a(p1,p2)*t*t + 2*b(p1,p2)*t + c(p1); }
-    return function(x){ var t = x; for (var k = 0; k < 6; k++){ var d = slope(t, x1, x2); if (Math.abs(d) < 1e-6) break; t -= (at(t, x1, x2) - x)/d; } return at(clamp(t,0,1), y1, y2); };
-  }
-  var EASE = bez(.2,.7,.2,1), tw = null;
-  function stopTween(){ if (tw){ cancelAnimationFrame(tw.raf); tw = null; track.classList.remove('tw'); } }
-  function tween(to){
-    stopTween();
-    var from = track.scrollLeft, d = to - from; if (Math.abs(d) < 1){ track.scrollLeft = to; return; }
-    var dur = clamp(420 + Math.abs(d)*.12, 480, 700), t0 = 0;
-    track.classList.add('tw');
-    tw = { raf: 0 };
-    (function f(now){
-      if (!tw) return;
-      if (!t0) t0 = now;
-      var p = Math.min(1, (now - t0)/dur);
-      track.scrollLeft = from + d*EASE(p);
-      if (p < 1) tw.raf = requestAnimationFrame(f); else { tw = null; track.classList.remove('tw'); }
-    })(performance.now());
-  }
-  function goTo(i, instant){
-    if (!track || !slides.length) return;
-    i = clamp(i, 0, slides.length - 1);
-    var x = slides[i].offsetLeft - base();
-    if (instant || RM){ stopTween(); track.scrollLeft = x; } else tween(x);
-    mark(i);
-  }
-  if (track && slides.length){
-    track.addEventListener('scroll', function(){
-      if (sRaf) return;
-      sRaf = requestAnimationFrame(function(){ sRaf = 0; if (!tw && !isGrid() && home.classList.contains('on') && track.offsetWidth) mark(nearest()); });
-    }, { passive: true });
-    ['wheel', 'touchstart', 'pointerdown'].forEach(function(ev){ track.addEventListener(ev, stopTween, { passive: true }); });
-    if (prevB) prevB.addEventListener('click', function(){ goTo(cur - 1); });
-    if (nextB) nextB.addEventListener('click', function(){ goTo(cur + 1); });
-    /* ← → move one case while the slider is on screen and focus is not in some other control */
-    document.addEventListener('keydown', function(e){
-      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-      if (!home.classList.contains('on') || isGrid()) return;
-      var a = document.activeElement;
-      if (a && a !== document.body && !works.contains(a)) return;
-      var r = track.getBoundingClientRect(); if (r.bottom < 120 || r.top > innerHeight - 120) return;
-      e.preventDefault(); goTo(cur + (e.key === 'ArrowRight' ? 1 : -1));
-    });
-    /* mouse drag (touch and trackpads scroll natively); a drag never counts as a click */
-    var dr = null, dragEnd = 0;
-    track.addEventListener('pointerdown', function(e){
-      if (e.pointerType !== 'mouse' || e.button !== 0 || isGrid()) return;
-      dr = { x: e.clientX, s: track.scrollLeft, i: cur, moved: false };
-    });
-    addEventListener('pointermove', function(e){
-      if (!dr) return;
-      var dx = e.clientX - dr.x;
-      if (!dr.moved && Math.abs(dx) > 6){ dr.moved = true; track.classList.add('drag'); }
-      if (dr.moved) track.scrollLeft = dr.s - dx;
-    });
-    addEventListener('pointerup', function(e){
-      if (!dr) return;
-      var d = dr; dr = null; if (!d.moved) return;
-      dragEnd = Date.now(); track.classList.remove('drag');
-      var dx = e.clientX - d.x, i = nearest();
-      if (i === d.i && Math.abs(dx) > 50) i += dx < 0 ? 1 : -1;
-      goTo(i);
-    });
-    track.addEventListener('click', function(e){
-      if (Date.now() - dragEnd < 250){ e.preventDefault(); e.stopPropagation(); return; }
-      /* a half-visible neighbour slides in first; the slide in view opens its case */
-      var sl = e.target.closest && e.target.closest('.hx-sl'), k = slides.indexOf(sl);
-      if (sl && !isGrid() && k !== cur && k >= 0){ e.preventDefault(); e.stopPropagation(); goTo(k); }
-    }, true);
-    track.addEventListener('dragstart', function(e){ e.preventDefault(); });
-    var wz = 0; addEventListener('resize', function(){ clearTimeout(wz); wz = setTimeout(function(){ if (!isGrid() && home.classList.contains('on')) goTo(cur, true); }, 120); });
-  }
-  /* Slider / Grid: the choice is remembered */
-  function setView(v, save){
-    var g = v === 'grid';
-    H.classList.toggle('hm-grid', g);
-    segs.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'); });
-    if (save){ try { localStorage.setItem('hmWorkView', v); } catch (e) {} }
-    if (!g) goTo(cur, true);
-  }
-  /* a user switch cross-fades: out (200 ms), change the layout while invisible, back in */
-  var swT = 0;
-  function switchView(v){
-    if (RM || !track){ setView(v, true); return; }
-    segs.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'); });
-    stopTween(); clearTimeout(swT);
-    track.classList.add('hx-out');
-    swT = setTimeout(function(){
-      setView(v, true);
-      requestAnimationFrame(function(){ requestAnimationFrame(function(){ track.classList.remove('hx-out'); }); });
-    }, 200);
-  }
-  segs.forEach(function(b){ b.addEventListener('click', function(){ if (b.getAttribute('aria-pressed') !== 'true') switchView(b.dataset.v); }); });
-  setView(isGrid() ? 'grid' : 'slider', false);
 
   /* ---------- reveals: each block fades up once ---------- */
   var rv = $$('[data-rv]'), io = null;
@@ -5916,7 +5929,7 @@ window.CASE_RU = Object.assign(window.CASE_RU || {}, {
       requestAnimationFrame(function(){ requestAnimationFrame(function(){ home.classList.add('hm-ready'); }); });
       setTimeout(function(){ home.classList.add('hm-played'); }, 2400);
     }
-    if (!isGrid()) goTo(cur, true);   /* back from a case: the slider shows the case the reader left from */
+    if (window.hxBelt) window.hxBelt();
   };
 
   /* ---------- pixel icons fall into the contact block and can be pushed or dragged ---------- */
