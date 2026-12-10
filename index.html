@@ -2097,11 +2097,14 @@ html.no-js .rz-ch *{transform:none!important;opacity:1!important}
   .rz-fig .rz-lab,.rz-lab{font-size:16px}
 }
 
-/* ---------- work: every case on one belt that drifts sideways by itself ----------
-   No arrows and no manual scrolling: JS moves the belt (a second copy of the cards makes the loop seamless),
-   hovering or focusing a card slows the belt to a stop, so a case is easy to click. Reduced motion: a plain scroller. */
-.hx-works{--g:clamp(20px,4vw,48px);--sw:clamp(300px,34vw,520px);--gap:clamp(16px,2vw,28px);
-  padding-top:clamp(48px,8vh,96px);scroll-margin-top:calc(var(--nav-h) + 12px)}
+/* ---------- work: big cases on one belt that the page scroll moves sideways ----------
+   The section is as tall as the belt is long; inside it the bar and the belt stick to the screen and
+   vertical scroll becomes horizontal travel (JS sets --hx-h and the belt offset). Phones and reduced motion: cards stack. */
+.hx-works{--g:clamp(20px,4vw,48px);--gap:clamp(20px,2.4vw,40px);--sw:min(74vw,calc((100svh - 250px)*1.75));
+  position:relative;padding-top:clamp(48px,8vh,96px);scroll-margin-top:calc(var(--nav-h) + 12px)}
+html.hx-scrub .hx-works{height:var(--hx-h,auto)}
+.hx-pin>.hx-wrap{width:100%;box-sizing:border-box}
+html.hx-scrub .hx-pin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:calc(var(--nav-h) - 8px)}
 .hx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .hx-wbar{display:flex;align-items:baseline;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
 #home .hx-wbar h2{font-size:clamp(20px,1.6vw,24px);letter-spacing:-.02em}
@@ -2110,11 +2113,11 @@ html.no-js .rz-ch *{transform:none!important;opacity:1!important}
 .hx-all:hover svg{transform:translateX(4px)}
 .hx-all:focus-visible{outline:2px solid var(--hm-ink);outline-offset:4px}
 
-.hx-track{position:relative;margin-top:clamp(24px,3.4vh,40px);overflow:hidden;padding:4px 0 8px;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
-.hx-belt{display:flex;gap:var(--gap);width:max-content;padding-left:var(--gap);will-change:transform;backface-visibility:hidden}
+
+.hx-track{position:relative;margin-top:clamp(20px,3vh,36px)}
+.hx-belt{display:flex;gap:var(--gap);width:max-content;padding:0 max(var(--g),calc((100vw - 1280px)/2 + var(--g)));will-change:transform}
 .hx-sl{flex:none;width:var(--sw);display:block;color:var(--hm-ink);text-decoration:none;outline:0}
-.hx-sl-media{position:relative;display:block;aspect-ratio:4/3;border-radius:clamp(18px,2vw,26px);background:var(--bg);overflow:hidden;container-type:size;isolation:isolate;transition:box-shadow .25s}
+.hx-sl-media{position:relative;display:block;height:calc(100svh - 250px);min-height:340px;border-radius:clamp(20px,2.2vw,32px);background:var(--bg);overflow:hidden;container-type:size;isolation:isolate;transition:box-shadow .25s}
 .hx-sl:focus-visible .hx-sl-media{box-shadow:inset 0 0 0 3px var(--hm-ink),inset 0 0 0 5px var(--hm-bg)}
 .hx-sl img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 /* previews: one product shot per case, rendered at 2x in three crops; the card's shape picks the crop */
@@ -2131,19 +2134,22 @@ html.no-js .rz-ch *{transform:none!important;opacity:1!important}
   .hx-sl:hover .hx-sl-t{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.16em}
 }
 .hx-sl:focus-visible .hx-go{opacity:1;transform:none}
-.hx-sl-cap{display:block;padding:20px 2px 0}
-.hx-sl-l{display:block;min-width:0}
-.hx-sl-top{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
-.hx-sl-t{font:600 clamp(20px,1.6vw,24px)/1.1 Archivo,"Golos Text",sans-serif;letter-spacing:-.03em}
-.hx-sl-d{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:8px;font-size:15px;line-height:1.45;color:var(--hm-mu);max-width:40ch}
+.hx-sl-cap{display:flex;align-items:baseline;justify-content:space-between;gap:8px 32px;padding:18px 2px 0}
+.hx-sl-l{display:flex;align-items:baseline;gap:8px 24px;flex-wrap:wrap;min-width:0}
+.hx-sl-top{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
+.hx-sl-t{font:600 clamp(22px,1.9vw,30px)/1.1 Archivo,"Golos Text",sans-serif;letter-spacing:-.03em}
+.hx-sl-d{font-size:15px;line-height:1.45;color:var(--hm-mu);max-width:52ch}
 .hx-sl-r{display:none}
-@media (max-width:640px){
-  .hx-works{--sw:78vw;--gap:14px}
-}
-/* reduced motion: the belt stands still and scrolls by hand; the second copy is not added */
-html.hx-still .hx-track{overflow-x:auto;scrollbar-width:none;-webkit-mask-image:none;mask-image:none}
-html.hx-still .hx-track::-webkit-scrollbar{display:none}
-html.hx-still .hx-belt{padding-right:var(--gap)}
+/* a thin progress line under the belt */
+.hx-prog{display:block;height:2px;margin-top:clamp(20px,3vh,32px);background:var(--hm-line);border-radius:2px;overflow:hidden}
+.hx-prog i{display:block;height:100%;background:var(--hm-ink);transform-origin:left center;transform:scaleX(var(--p,0))}
+html:not(.hx-scrub) .hx-prog{display:none}
+/* phones and reduced motion: the cases simply stack, big */
+html:not(.hx-scrub) .hx-belt{flex-direction:column;width:auto;gap:clamp(48px,8vw,72px)}
+html:not(.hx-scrub) .hx-sl{width:auto}
+html:not(.hx-scrub) .hx-sl-media{height:auto;min-height:0;aspect-ratio:4/5}
+html:not(.hx-scrub) .hx-sl-cap{flex-direction:column}
+@media (min-width:701px){html:not(.hx-scrub) .hx-sl-media{aspect-ratio:16/9}}
 
 /* ---------- experience ---------- */
 .hx-about-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:start}
@@ -2410,7 +2416,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
     </div>
   </section>
 
-  <section id="work" class="hx-works" aria-labelledby="hx-ct-h">
+  <section id="work" class="hx-works" aria-labelledby="hx-ct-h"><div class="hx-pin">
     <div class="hx-wrap hx-wbar" data-rv>
       <h2 id="hx-ct-h" data-i="hxCtK">Selected work</h2>
       <a class="hx-all" href="#cases"><span data-i="hxAll">Every case in detail</span> <svg viewBox="0 0 9 7" aria-hidden="true"><use href="#arr"/></svg></a>
@@ -2419,40 +2425,41 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
       <a class="hx-sl" href="#healthify" style="--bg:#ECE9F5">
         <span class="hx-sl-media"><img class="hx-pv w" src="img/home/pv/hf-w.webp" width="2400" height="1000" alt="" loading="lazy" decoding="async" draggable="false"><img class="hx-pv c" src="img/home/pv/hf-c.webp" width="1600" height="1200" alt="" loading="lazy" decoding="async" draggable="false"><img class="hx-pv t" src="img/home/pv/hf-t.webp" width="1000" height="1250" alt="" loading="lazy" decoding="async" draggable="false"><span class="hx-go" aria-hidden="true"><svg viewBox="0 0 9 7"><use href="#arr"/></svg></span></span>
         <span class="hx-sl-cap">
-          <span class="hx-sl-l"><span class="hx-sl-top"><span class="hm-mono">01</span><b class="hx-sl-t">Healthify AI</b><span class="hm-mono" data-i="hxC4m">Mobile app · client project · 2026</span></span><span class="hx-sl-d" data-i="hxC4d">A health tracker that turns band data and how you feel into one insight and one thing to try.</span></span>
+          <span class="hx-sl-l"><span class="hx-sl-top"><b class="hx-sl-t">Healthify AI</b><span class="hm-mono" data-i="hxC4m">Mobile app · client project · 2026</span></span><span class="hx-sl-d" data-i="hxC4d">A health tracker that turns band data and how you feel into one insight and one thing to try.</span></span>
           <span class="hx-sl-r"><b>5</b><span data-i="hxC4r">safety rules the AI can’t break, like no diagnoses and a source on every answer</span></span>
         </span>
       </a>
       <a class="hx-sl" href="#aezakmiso" style="--bg:#FF4D29">
         <span class="hx-sl-media"><img class="hx-pv w" src="img/home/pv/aso-w.webp" width="2400" height="1000" alt="" loading="lazy" decoding="async" draggable="false"><img class="hx-pv c" src="img/home/pv/aso-c.webp" width="1600" height="1200" alt="" loading="lazy" decoding="async" draggable="false"><img class="hx-pv t" src="img/home/pv/aso-t.webp" width="1000" height="1250" alt="" loading="lazy" decoding="async" draggable="false"><span class="hx-go" aria-hidden="true"><svg viewBox="0 0 9 7"><use href="#arr"/></svg></span></span>
         <span class="hx-sl-cap">
-          <span class="hx-sl-l"><span class="hx-sl-top"><span class="hm-mono">02</span><b class="hx-sl-t">AezakmiSO</b><span class="hm-mono" data-i="hxC1m">Internal tool · live · 2026</span></span><span class="hx-sl-d" data-i="hxC1d">ASO analytics for Google Play and the App Store. I designed and built it on my own initiative.</span></span>
+          <span class="hx-sl-l"><span class="hx-sl-top"><b class="hx-sl-t">AezakmiSO</b><span class="hm-mono" data-i="hxC1m">Internal tool · live · 2026</span></span><span class="hx-sl-d" data-i="hxC1d">ASO analytics for Google Play and the App Store. I designed and built it on my own initiative.</span></span>
           <span class="hx-sl-r"><b>30+</b><span data-i="hxC1r">people use it every day. It replaced paid ASO services.</span></span>
         </span>
       </a>
       <a class="hx-sl dk" href="#jks" style="--bg:#0C0C0D">
         <span class="hx-sl-media"><img class="hx-pv w" src="img/home/pv/jks-w.webp" width="2400" height="1000" alt="" loading="lazy" decoding="async" draggable="false"><img class="hx-pv c" src="img/home/pv/jks-c.webp" width="1600" height="1200" alt="" loading="lazy" decoding="async" draggable="false"><img class="hx-pv t" src="img/home/pv/jks-t.webp" width="1000" height="1250" alt="" loading="lazy" decoding="async" draggable="false"><span class="hx-go" aria-hidden="true"><svg viewBox="0 0 9 7"><use href="#arr"/></svg></span></span>
         <span class="hx-sl-cap">
-          <span class="hx-sl-l"><span class="hx-sl-top"><span class="hm-mono">03</span><b class="hx-sl-t">JKS</b><span class="hm-mono" data-i="hxC2m">Website · Elefanto · 2022</span></span><span class="hx-sl-d" data-i="hxC2d">Website of a large media agency, redesigned through 20+ iterations on user data and A/B tests.</span></span>
+          <span class="hx-sl-l"><span class="hx-sl-top"><b class="hx-sl-t">JKS</b><span class="hm-mono" data-i="hxC2m">Website · Elefanto · 2022</span></span><span class="hx-sl-d" data-i="hxC2d">Website of a large media agency, redesigned through 20+ iterations on user data and A/B tests.</span></span>
           <span class="hx-sl-r"><b>+30%</b><span data-i="hxC2r">lead conversion after the redesign</span></span>
         </span>
       </a>
       <a class="hx-sl" href="#indiedive" style="--bg:#E9E3D6">
         <span class="hx-sl-media"><img class="hx-pv w" src="img/home/pv/idv-w.webp" width="2400" height="1000" alt="" loading="lazy" decoding="async" draggable="false"><img class="hx-pv c" src="img/home/pv/idv-c.webp" width="1600" height="1200" alt="" loading="lazy" decoding="async" draggable="false"><img class="hx-pv t" src="img/home/pv/idv-t.webp" width="1000" height="1250" alt="" loading="lazy" decoding="async" draggable="false"><span class="hx-go" aria-hidden="true"><svg viewBox="0 0 9 7"><use href="#arr"/></svg></span></span>
         <span class="hx-sl-cap">
-          <span class="hx-sl-l"><span class="hx-sl-top"><span class="hm-mono">04</span><b class="hx-sl-t">Indie Dive</b><span class="hm-mono" data-i="hxC3m">Website · freelance client · 2025</span></span><span class="hx-sl-d" data-i="hxC3d">News and community for indie games: identity, UI and a full mobile version.</span></span>
+          <span class="hx-sl-l"><span class="hx-sl-top"><b class="hx-sl-t">Indie Dive</b><span class="hm-mono" data-i="hxC3m">Website · freelance client · 2025</span></span><span class="hx-sl-d" data-i="hxC3d">News and community for indie games: identity, UI and a full mobile version.</span></span>
           <span class="hx-sl-r"><b>3</b><span data-i="hxC3r">page types plus mobile, designed solo from logo to components</span></span>
         </span>
       </a>
       <a class="hx-sl" href="#kolesa" style="--bg:#E3E8F1">
         <span class="hx-sl-media"><img class="hx-pv w" src="img/home/pv/kolesa-w.webp" width="2400" height="1000" alt="" loading="lazy" decoding="async" draggable="false"><img class="hx-pv c" src="img/home/pv/kolesa-c.webp" width="1600" height="1200" alt="" loading="lazy" decoding="async" draggable="false"><img class="hx-pv t" src="img/home/pv/kolesa-t.webp" width="1000" height="1250" alt="" loading="lazy" decoding="async" draggable="false"><span class="hx-go" aria-hidden="true"><svg viewBox="0 0 9 7"><use href="#arr"/></svg></span></span>
         <span class="hx-sl-cap">
-          <span class="hx-sl-l"><span class="hx-sl-top"><span class="hm-mono">05</span><b class="hx-sl-t">Kolesa.kz</b><span class="hm-mono" data-i="hxC5m">Mobile app · UX case · 2026</span></span><span class="hx-sl-d" data-i="hxC5d">Buyer trust on a car marketplace: the chat becomes the deal itself, from first message to review.</span></span>
+          <span class="hx-sl-l"><span class="hx-sl-top"><b class="hx-sl-t">Kolesa.kz</b><span class="hm-mono" data-i="hxC5m">Mobile app · UX case · 2026</span></span><span class="hx-sl-d" data-i="hxC5d">Buyer trust on a car marketplace: the chat becomes the deal itself, from first message to review.</span></span>
           <span class="hx-sl-r"><b>4</b><span data-i="hxC5r">steps of a typical car scam, each one answered inside the app</span></span>
         </span>
       </a></div>
     </div>
-  </section>
+    <div class="hx-wrap"><span class="hx-prog" aria-hidden="true"><i></i></span></div>
+  </div></section>
 
   <section id="results" class="hx-sec hx-res" aria-labelledby="hx-res-h">
     <div class="hx-wrap">
@@ -2545,10 +2552,10 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
       <div class="csx-mono csx-k" data-i="csxK">Cases</div>
       <h1 id="csx-h" data-i="csxH">Five projects, from context to result</h1>
       <p data-i="csxP">Each case in short: what was going on, what I set out to do and what came of it. The full story opens from each one.</p>
-      <nav class="csx-idx" aria-label="Cases"><button type="button" data-go="csx-healthify"><i>01</i>Healthify AI</button><button type="button" data-go="csx-aezakmiso"><i>02</i>AezakmiSO</button><button type="button" data-go="csx-jks"><i>03</i>JKS</button><button type="button" data-go="csx-indiedive"><i>04</i>Indie Dive</button><button type="button" data-go="csx-kolesa"><i>05</i>Kolesa.kz</button></nav>
+      <nav class="csx-idx" aria-label="Cases"><button type="button" data-go="csx-healthify">Healthify AI</button><button type="button" data-go="csx-aezakmiso">AezakmiSO</button><button type="button" data-go="csx-jks">JKS</button><button type="button" data-go="csx-indiedive">Indie Dive</button><button type="button" data-go="csx-kolesa">Kolesa.kz</button></nav>
     </header>
     <article class="csx-case" id="csx-healthify" style="--bg:#ECE9F5" data-csx-rv>
-      <header class="csx-top"><span class="csx-mono csx-n">01</span><h2>Healthify AI</h2><span class="csx-mono" data-i="csx_hf_m">Mobile app · client project · 2026</span></header>
+      <header class="csx-top"><h2>Healthify AI</h2><span class="csx-mono" data-i="csx_hf_m">Mobile app · client project · 2026</span></header>
       <a class="csx-media" href="#healthify" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/home/pv/hf-c.webp"><img src="img/home/pv/hf-w.webp" width="2400" height="1000" alt="" loading="lazy" decoding="async"></picture></a>
       <div class="csx-body">
         <dl class="csx-dl"><div class="csx-row"><dt class="csx-mono" data-i="csxL_ctx">Context</dt><dd data-i="csx_hf_ctx">A health tracker for a client. Its first version showed band data as numbers and nothing else. I designed the new one solo: product logic, rules for the AI, UI and the design system.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_prob">Problem</dt><dd data-i="csx_hf_prob">The numbers never answered the main question: what is my body telling me, and what should I do? Every number looked equally important, the same sleep tip sat in four categories, and some values were simply wrong.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_goal">Goal</dt><dd data-i="csx_hf_goal">Turn a dashboard into an answer: what changed, why, and one thing to try. If a signal is dangerous, stop and point to a person.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_sol">Solution</dt><dd data-i="csx_hf_sol">Every insight shows why the app thinks so. A chat answers from your own data and names its source. A 10-second check-in with a body map, notifications only when there is a reason, one line and one button on the watch. Five safety rules: no diagnoses, the source is always visible.</dd></div><div class="csx-row csx-res"><dt class="csx-mono" data-i="csxL_res">Result</dt><dd data-i="csx_hf_res">Phone, AI chat, lock screen and watch, all on one design system. The app is in design, before launch, so the success metrics are planned, not measured yet.</dd></div></dl>
@@ -2556,7 +2563,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
       </div>
     </article>
     <article class="csx-case" id="csx-aezakmiso" style="--bg:#FF4D29" data-csx-rv>
-      <header class="csx-top"><span class="csx-mono csx-n">02</span><h2>AezakmiSO</h2><span class="csx-mono" data-i="csx_aso_m">Internal tool · live · 2026</span></header>
+      <header class="csx-top"><h2>AezakmiSO</h2><span class="csx-mono" data-i="csx_aso_m">Internal tool · live · 2026</span></header>
       <a class="csx-media" href="#aezakmiso" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/home/pv/aso-c.webp"><img src="img/home/pv/aso-w.webp" width="2400" height="1000" alt="" loading="lazy" decoding="async"></picture></a>
       <div class="csx-body">
         <dl class="csx-dl"><div class="csx-row"><dt class="csx-mono" data-i="csxL_ctx">Context</dt><dd data-i="csx_aso_ctx">Aezakmi Group publishes a large portfolio of apps on Google Play and the App Store, in many countries. Where an app ranks for its keywords decides whether it pays off.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_prob">Problem</dt><dd data-i="csx_aso_prob">“Where is our app for each keyword, in each country?” People answered it by hand every day: 30–60 minutes per person, with no history. Paid ASO services cost money and showed weaker data for our markets.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_goal">Goal</dt><dd data-i="csx_aso_goal">See in one glance which of our apps need action, without manual checks and without paid tools.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_sol">Solution</dt><dd data-i="csx_aso_sol">Nobody asked for it: I designed and built the tool on my own initiative. Store checks run on a schedule, our apps come first, colour marks only what needs action, and any app opens the same card with its full history. 12 screens.</dd></div><div class="csx-row csx-res"><dt class="csx-mono" data-i="csxL_res">Result</dt><dd data-i="csx_aso_res">30+ people use it every day, across my department and the neighbouring iOS and Android ones. 30–60 minutes a day saved per person, and everyday checks no longer go through paid ASO services.</dd></div></dl>
@@ -2564,7 +2571,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
       </div>
     </article>
     <article class="csx-case" id="csx-jks" style="--bg:#0C0C0D" data-csx-rv>
-      <header class="csx-top"><span class="csx-mono csx-n">03</span><h2>JKS</h2><span class="csx-mono" data-i="csx_jks_m">Website · Elefanto · 2022</span></header>
+      <header class="csx-top"><h2>JKS</h2><span class="csx-mono" data-i="csx_jks_m">Website · Elefanto · 2022</span></header>
       <a class="csx-media dk" href="#jks" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/home/pv/jks-c.webp"><img src="img/home/pv/jks-w.webp" width="2400" height="1000" alt="" loading="lazy" decoding="async"></picture></a>
       <div class="csx-body">
         <dl class="csx-dl"><div class="csx-row"><dt class="csx-mono" data-i="csxL_ctx">Context</dt><dd data-i="csx_jks_ctx">One of Kazakhstan’s largest media agencies. Brands come to jks.kz to order a campaign, so the site’s job is to get a request. I was the Middle UX/UI designer on the redesign at Elefanto.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_prob">Problem</dt><dd data-i="csx_jks_prob">The site had to turn more visits into requests. Four years later the work was hidden again: 13 blocks from one template, and 28 cases as a list of brand names.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_goal">Goal</dt><dd data-i="csx_jks_goal">Turn more visits into requests. In 2026: show the work first and keep requests growing.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_sol">Solution</dt><dd data-i="csx_jks_sol">20+ iterations, each one from user data and A/B tests, with the Elefanto team. In 2026 I made my own redesign: three directions, 28 cases as pictures, services that open in place.</dd></div><div class="csx-row csx-res"><dt class="csx-mono" data-i="csxL_res">Result</dt><dd data-i="csx_jks_res">+30% lead conversion after the 2022 redesign. The 2026 version is not measured yet.</dd></div></dl>
@@ -2572,7 +2579,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
       </div>
     </article>
     <article class="csx-case" id="csx-indiedive" style="--bg:#E9E3D6" data-csx-rv>
-      <header class="csx-top"><span class="csx-mono csx-n">04</span><h2>Indie Dive</h2><span class="csx-mono" data-i="csx_idv_m">Website · freelance client · 2025</span></header>
+      <header class="csx-top"><h2>Indie Dive</h2><span class="csx-mono" data-i="csx_idv_m">Website · freelance client · 2025</span></header>
       <a class="csx-media" href="#indiedive" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/home/pv/idv-c.webp"><img src="img/home/pv/idv-w.webp" width="2400" height="1000" alt="" loading="lazy" decoding="async"></picture></a>
       <div class="csx-body">
         <dl class="csx-dl"><div class="csx-row"><dt class="csx-mono" data-i="csxL_ctx">Context</dt><dd data-i="csx_idv_ctx">A freelance client wanted a news site about indie games, with its own community. I designed it alone: the identity, every page and the mobile version.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_prob">Problem</dt><dd data-i="csx_idv_prob">Indie players read news on portals built for blockbusters: banner grids, ads, nothing that feels like the scene.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_goal">Goal</dt><dd data-i="csx_idv_goal">Readers stay for more than one article, come back, and start posting themselves.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_sol">Solution</dt><dd data-i="csx_idv_sol">A pixel identity where the logo wears the reader’s own avatar. Collections that keep everything about one game together. Reader posts right next to the news. A small kit with strict rules, and a tab bar on the phone.</dd></div><div class="csx-row csx-res"><dt class="csx-mono" data-i="csxL_res">Result</dt><dd data-i="csx_idv_res">Home, article and community pages plus a full mobile version, designed solo from the logo to the components. Success is set as articles per session, return visits and sign-ups: goals, not results yet.</dd></div></dl>
@@ -2580,7 +2587,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
       </div>
     </article>
     <article class="csx-case" id="csx-kolesa" style="--bg:#E3E8F1" data-csx-rv>
-      <header class="csx-top"><span class="csx-mono csx-n">05</span><h2>Kolesa.kz</h2><span class="csx-mono" data-i="csx_kl_m">Mobile app · UX case · 2026</span></header>
+      <header class="csx-top"><h2>Kolesa.kz</h2><span class="csx-mono" data-i="csx_kl_m">Mobile app · UX case · 2026</span></header>
       <a class="csx-media" href="#kolesa" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/home/pv/kolesa-c.webp"><img src="img/home/pv/kolesa-w.webp" width="2400" height="1000" alt="" loading="lazy" decoding="async"></picture></a>
       <div class="csx-body">
         <dl class="csx-dl"><div class="csx-row"><dt class="csx-mono" data-i="csxL_ctx">Context</dt><dd data-i="csx_kl_ctx">Kazakhstan’s car marketplace. Lots of people talk to sellers in its chat, and the usual scam runs through that same chat. I went through the app as a buyer.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_prob">Problem</dt><dd data-i="csx_kl_prob">Four places stopped me: a credit offer louder than the specs, a warning on every chat that nobody reads, a history check hidden below the credit button, and a paid “below average price” filter.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_goal">Goal</dt><dd data-i="csx_kl_goal">Keep the whole deal in the Kolesa chat, and bring each check at the moment it matters, not as one banner for everything.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_sol">Solution</dt><dd data-i="csx_kl_sol">The chat becomes a deal in five steps, with progress at the top. Each step brings its own check, no money moves before the inspection, and only a finished deal can leave a review. 11 screens.</dd></div><div class="csx-row csx-res"><dt class="csx-mono" data-i="csxL_res">Result</dt><dd data-i="csx_kl_res">Each of the 4 steps of a typical car scam is answered inside the app. Not tested yet: the metrics and how I would test them are a plan, not results.</dd></div></dl>
@@ -2803,12 +2810,6 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
         <span class="hf-cap mono l">Home · insight of the day</span>
         <span class="hf-cap mono r">Demo data</span>
       </div>
-      <dl class="hf-facts" data-rv>
-        <div><dt class="mono">What I did</dt><dd>Designed solo for the client: product logic, AI rules, UI, design system</dd></div>
-        <div><dt class="mono">Status</dt><dd>In design, before launch</dd></div>
-        <div><dt class="mono">Surfaces</dt><dd>Phone, AI chat, lock screen, watch</dd></div>
-        <div><dt class="mono">Data</dt><dd>Demo data: one 14-day story</dd></div>
-      </dl>
     </div>
   </header>
 
@@ -2816,17 +2817,12 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
 
   <section class="hf-sec" id="hf-problem">
     <div class="wrap">
-      <div class="hf-meta mono"><span>01 · Problem</span><span>The first version</span></div>
+      <div class="hf-meta mono"><span>01 · Problem</span></div>
       <h2 class="hf-h" data-rv>The first version showed numbers but didn’t explain them</h2>
       <figure class="hf-before" data-rv>
         <picture><source media="(max-width:600px)" srcset="img/hf/before-m.webp"><img decoding="async" src="img/hf/before.webp" alt="The first version: six home screens in frosted glass, one per health category, each a grid of big numbers" loading="lazy"></picture>
         <figcaption class="mono">First version · six categories, a grid of numbers in each</figcaption>
       </figure>
-      <div class="hf-three">
-        <p data-rv>It never answered the main question: what is my body telling me, and what should I do?</p>
-        <p data-rv style="--d:.08s">Every number looked equally important. The same sleep tip sat in four categories.</p>
-        <p data-rv style="--d:.16s">Some numbers were wrong: blood oxygen at 88% marked “healthy”, and glucose from a wrist band that can’t measure it.</p>
-      </div>
       <p class="hf-k mono hf-k2" data-rv>What was missing, and what the new version does</p>
       <div class="hf-gaps">
         <div class="gap" data-rv><span class="mono">01</span><s>No first run</s><b>Onboarding and a 7-day baseline. No conclusions before there is data.</b></div>
@@ -2839,7 +2835,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
 
   <section class="hf-sec hf-white" id="hf-goal">
     <div class="wrap">
-      <div class="hf-meta mono"><span>02 · Goal and hypotheses</span><span>Signal · insight · action · check-in</span></div>
+      <div class="hf-meta mono"><span>02 · Goal and hypotheses</span></div>
       <h2 class="hf-h" data-rv>Turn a dashboard into an answer: what changed, why, and one thing to try</h2>
       <div class="hf-orbit" data-anim>
         <div class="loop" id="loop" aria-hidden="true">
@@ -2854,10 +2850,10 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
         </div>
         <div>
           <ol class="steps-l" id="hfLoop">
-            <li><span class="mono">01</span><b>Signal</b><span>Band data plus a 10-second check-in about how you feel.</span></li>
-            <li><span class="mono">02</span><b>Insight</b><span>A pattern, the evidence behind it and how sure the app is.</span></li>
-            <li><span class="mono">03</span><b>Action</b><span>One small thing to try for a week. Not a list of tips.</span></li>
-            <li><span class="mono">04</span><b>Check-in</b><span>Did it help? The answer feeds the next signal.</span></li>
+            <li><span class="mono">01</span><b>Signal</b></li>
+            <li><span class="mono">02</span><b>Insight</b></li>
+            <li><span class="mono">03</span><b>Action</b></li>
+            <li><span class="mono">04</span><b>Check-in</b></li>
           </ol>
           <p class="hf-urgent"><span class="mono">!!</span><b>Urgent branch</b><span>If a signal is dangerous, the loop stops and the app points to a person.</span></p>
           <div class="hf-example"><div class="tick lg" data-ticker='["5 headache days in 14. 4 came after a night under 6 hours."]' data-once>5 headache days in 14. 4 came after a night under 6 hours.</div>
@@ -2877,17 +2873,17 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
 
   <section class="hf-sec" id="hf-insight">
     <div class="wrap">
-      <div class="hf-meta mono"><span>03 · Insight</span><span>Screens 05 · 06</span></div>
+      <div class="hf-meta mono"><span>03 · Insight</span></div>
       <h2 class="hf-h" data-rv>Every insight shows why the app thinks so</h2>
       <div class="hf-ann">
         <div class="side l">
-          <div data-rv><b>Likely link, never “cause”</b><span>The label says how sure the app is: likely link, possible, or not enough data.</span></div>
-          <div data-rv style="--d:.08s"><b>The evidence</b><span>14 nights of sleep with the headache days marked.</span></div>
+          <div data-rv><b>Likely link, never “cause”</b></div>
+          <div data-rv style="--d:.08s"><b>The evidence</b></div>
         </div>
         <figure class="ph" data-rv data-par="-0.04"><img decoding="async" src="img/hf/06.webp" alt="Why I think so: sleep for 14 nights with headache days marked, what the app looked at, and one thing to try" loading="lazy"></figure>
         <div class="side r">
-          <div data-rv style="--d:.12s"><b>What it ruled out</b><span>Pulse and stress were checked too. No clear link found, and it says so.</span></div>
-          <div data-rv style="--d:.2s"><b>One thing to try</b><span>Lights out by 23:00 for 7 nights, then a check-in on day 7.</span></div>
+          <div data-rv style="--d:.12s"><b>What it ruled out</b></div>
+          <div data-rv style="--d:.2s"><b>One thing to try</b></div>
         </div>
       </div>
       <figure class="hf-chart" id="hfChart" aria-label="Sleep for 14 nights, 1 to 14 November. 5 headache days, 4 of them after a night under 6 hours. Demo data.">
@@ -2906,14 +2902,13 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
 
   <section class="hf-sec hf-white" id="hf-ai">
     <div class="wrap">
-      <div class="hf-meta mono"><span>04 · AI conversation</span><span>Screens C1–C4 · 07 · W6–W7</span></div>
+      <div class="hf-meta mono"><span>04 · AI conversation</span></div>
       <h2 class="hf-h" data-rv>Questions in your own words, answers from your data</h2>
-      <p class="hf-p" data-rv style="--d:.08s">The chat has rules: it starts from questions your data can answer, names its source and how sure it is, and hands off to a person when a question is outside its lane.</p>
       <div class="alerts">
-        <figure data-rv><div class="ph"><img decoding="async" src="img/hf/c1.webp" alt="AI start screen: ask me about your body, suggested questions and the last conversation" loading="lazy"></div><figcaption><span class="mono">C1</span><b>Start from your data</b><span>Suggested questions come from what changed this week, not from a generic list.</span></figcaption></figure>
-        <figure data-rv style="--d:.08s"><div class="ph"><img decoding="async" src="img/hf/07.webp" alt="AI answer: five headaches in fourteen days, sleep comparison, source and two actions" loading="lazy"></div><figcaption><span class="mono">07</span><b>Answer with evidence</b><span>The number, the comparison, the source and the dates, then one action.</span></figcaption></figure>
-        <figure data-rv style="--d:.16s"><div class="ph"><img decoding="async" src="img/hf/c2.webp" alt="Follow-up conversation: sleep 42 minutes longer since the plan, no headache for 3 days, too early to tell" loading="lazy"></div><figcaption><span class="mono">C2</span><b>Follow-ups keep the thread</b><span><q class="ai">Too early to tell</q> is a real answer. It names the day it will check again.</span></figcaption></figure>
-        <figure data-rv style="--d:.24s"><div class="ph"><img decoding="async" src="img/hf/c3.webp" alt="The AI declines a medicine question and offers a summary for the doctor instead" loading="lazy"></div><figcaption><span class="mono">C3</span><b>Knows its limits</b><span>No medicine advice. It prepares the doctor summary and adds the question to the visit.</span></figcaption></figure>
+        <figure data-rv><div class="ph"><img decoding="async" src="img/hf/c1.webp" alt="AI start screen: ask me about your body, suggested questions and the last conversation" loading="lazy"></div><figcaption><span class="mono">C1</span><b>Start from your data</b></figcaption></figure>
+        <figure data-rv style="--d:.08s"><div class="ph"><img decoding="async" src="img/hf/07.webp" alt="AI answer: five headaches in fourteen days, sleep comparison, source and two actions" loading="lazy"></div><figcaption><span class="mono">07</span><b>Answer with evidence</b></figcaption></figure>
+        <figure data-rv style="--d:.16s"><div class="ph"><img decoding="async" src="img/hf/c2.webp" alt="Follow-up conversation: sleep 42 minutes longer since the plan, no headache for 3 days, too early to tell" loading="lazy"></div><figcaption><span class="mono">C2</span><b>Follow-ups keep the thread</b></figcaption></figure>
+        <figure data-rv style="--d:.24s"><div class="ph"><img decoding="async" src="img/hf/c3.webp" alt="The AI declines a medicine question and offers a summary for the doctor instead" loading="lazy"></div><figcaption><span class="mono">C3</span><b>Knows its limits</b></figcaption></figure>
       </div>
       <div class="hf-voice">
         <figure class="ph" data-rv data-par="-0.04"><img decoding="async" src="img/hf/c4.webp" alt="Voice mode: the orb listens, live transcript, mute, end and keyboard controls" loading="lazy"></figure>
@@ -2927,17 +2922,17 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
         </div>
       </div>
       <div class="arules">
-        <div data-rv><span class="mono">Source</span><b>Always</b><span>Every answer shows the data and the dates it used.</span></div>
-        <div data-rv style="--d:.06s"><span class="mono">Confidence</span><b>3 levels</b><span>Likely link, possible, not enough data. Never “cause”.</span></div>
-        <div data-rv style="--d:.12s"><span class="mono">Medicine</span><b>Never</b><span>No doses, no drugs, no diagnoses. A person and a summary instead.</span></div>
-        <div data-rv style="--d:.18s"><span class="mono">Urgent</span><b>Skip chat</b><span>Danger signs open the safety screen, not a conversation.</span></div>
+        <div data-rv><span class="mono">Source</span><b>Always</b></div>
+        <div data-rv style="--d:.06s"><span class="mono">Confidence</span><b>3 levels</b></div>
+        <div data-rv style="--d:.12s"><span class="mono">Medicine</span><b>Never</b></div>
+        <div data-rv style="--d:.18s"><span class="mono">Urgent</span><b>Skip chat</b></div>
       </div>
     </div>
   </section>
 
   <section class="hf-sec hf-ink" id="hf-voice">
     <div class="wrap">
-      <div class="hf-meta mono"><span>05 · How the AI talks</span><span>Away from the default iOS look</span></div>
+      <div class="hf-meta mono"><span>05 · How the AI talks</span></div>
       <h2 class="hf-h" data-rv>Rules for how the AI talks</h2>
       <div class="voice">
         <div data-rv data-anim><div class="tick lg wt" data-ticker='["Headache days follow short nights","Learning you · day 2 of 7","Saved · 5th headache in 14 days","Band offline"]'>Headache days follow short nights</div></div>
@@ -2964,21 +2959,20 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
 
   <section class="hf-sec" id="hf-state">
     <div class="wrap">
-      <div class="hf-meta mono"><span>06 · Body state</span><span>Four states of the orb</span></div>
+      <div class="hf-meta mono"><span>06 · Body state</span></div>
       <h2 class="hf-h" data-rv>The orb shows the body’s state before any numbers</h2>
-      <p class="hf-p" data-rv style="--d:.08s">In the first version the orb was decoration. Now its colour and motion show the body’s state before you read a number.</p>
       <div class="moods" data-anim>
-        <div class="mood" data-rv><div class="box"><div class="orb-l"><i></i><i></i><i></i><i></i><i></i></div></div><b>Calm</b><span>Everything in your usual range.</span></div>
-        <div class="mood" data-rv style="--d:.08s"><div class="box"><div class="orb-l alert"><i></i><i></i><i></i><i></i><i></i></div></div><b>Attention</b><span>A pattern worth a look, with one action.</span></div>
-        <div class="mood" data-rv style="--d:.16s"><div class="box"><div class="orb-l learn"><i></i><i></i><i></i><i></i><i></i></div></div><b>Learning</b><span>First 7 days. No conclusions yet.</span></div>
-        <div class="mood" data-rv style="--d:.24s"><div class="box"><div class="orb-l off"><i></i><i></i><i></i><i></i><i></i></div></div><b>Offline</b><span>Band not connected. Insights paused.</span></div>
+        <div class="mood" data-rv><div class="box"><div class="orb-l"><i></i><i></i><i></i><i></i><i></i></div></div><b>Calm</b></div>
+        <div class="mood" data-rv style="--d:.08s"><div class="box"><div class="orb-l alert"><i></i><i></i><i></i><i></i><i></i></div></div><b>Attention</b></div>
+        <div class="mood" data-rv style="--d:.16s"><div class="box"><div class="orb-l learn"><i></i><i></i><i></i><i></i><i></i></div></div><b>Learning</b></div>
+        <div class="mood" data-rv style="--d:.24s"><div class="box"><div class="orb-l off"><i></i><i></i><i></i><i></i><i></i></div></div><b>Offline</b></div>
       </div>
     </div>
   </section>
 
   <section class="hf-sec hf-ink" id="hf-checkin">
     <div class="wrap">
-      <div class="hf-meta mono"><span>07 · Check-in</span><span>Screens 08 · 09 · B1–B3</span></div>
+      <div class="hf-meta mono"><span>07 · Check-in</span></div>
       <h2 class="hf-h" data-rv>A 10-second check-in on how you feel</h2>
       <div class="pair">
         <figure class="ph" data-rv data-par="-0.04"><img decoding="async" src="img/hf/08.webp" alt="Check-in: type of pain, since when, and a possible cause suggested from the data" loading="lazy"></figure>
@@ -2986,9 +2980,9 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
         <figure class="ph" data-rv style="--d:.12s" data-par="0.04"><img decoding="async" src="img/hf/09.webp" alt="Saved: your fifth headache in fourteen days, four of them after a night under six hours" loading="lazy"></figure>
       </div>
       <div class="cap3">
-        <div data-rv><span class="mono">01</span><b>Three taps</b><span>Type, since when, maybe because. No free text required.</span></div>
-        <div data-rv style="--d:.08s"><span class="mono">02</span><b>The data suggests, you decide</b><span>“Short sleep” is pre-suggested from last night and marked as such. You can ignore it.</span></div>
-        <div data-rv style="--d:.16s"><span class="mono">03</span><b>Instant payoff</b><span>Saving a check-in shows the pattern it adds to, not a generic “thank you”.</span></div>
+        <div data-rv><span class="mono">01</span><b>Three taps</b></div>
+        <div data-rv style="--d:.08s"><span class="mono">02</span><b>The data suggests, you decide</b></div>
+        <div data-rv style="--d:.16s"><span class="mono">03</span><b>Instant payoff</b></div>
       </div>
       <div class="bm-head">
         <span class="mono">Body map · part of the check-in</span>
@@ -3008,29 +3002,28 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
         </div>
       </div>
       <div class="alerts bm-shots">
-        <figure data-rv><div class="ph"><img decoding="async" src="img/hf/b1.webp" alt="Check-in starts on a 3D body: where does it hurt, with past spots on the head, stomach and knee" loading="lazy"></div><figcaption><span class="mono">B1</span><b>Where does it hurt?</b><span>Front and back, past spots marked, recent areas one tap away.</span></figcaption></figure>
-        <figure data-rv style="--d:.08s"><div class="ph"><img decoding="async" src="img/hf/b2.webp" alt="Lower back marked on the back of the body, intensity 6 of 10, feels like a dull ache" loading="lazy"></div><figcaption><span class="mono">B2</span><b>How strong, what it feels like</b><span>A 10-step scale and three words. The spot vibrates with the chosen intensity.</span></figcaption></figure>
-        <figure data-rv style="--d:.16s"><div class="ph"><img decoding="async" src="img/hf/b3.webp" alt="Body map for 14 days: head 5 days, lower back 3, stomach 2, right knee 1, each with how sure the app is" loading="lazy"></div><figcaption><span class="mono">B3</span><b>Where it hurt in 14 days</b><span>Each area with its count and its own confidence level.</span></figcaption></figure>
+        <figure data-rv><div class="ph"><img decoding="async" src="img/hf/b1.webp" alt="Check-in starts on a 3D body: where does it hurt, with past spots on the head, stomach and knee" loading="lazy"></div><figcaption><span class="mono">B1</span><b>Where does it hurt?</b></figcaption></figure>
+        <figure data-rv style="--d:.08s"><div class="ph"><img decoding="async" src="img/hf/b2.webp" alt="Lower back marked on the back of the body, intensity 6 of 10, feels like a dull ache" loading="lazy"></div><figcaption><span class="mono">B2</span><b>How strong, what it feels like</b></figcaption></figure>
+        <figure data-rv style="--d:.16s"><div class="ph"><img decoding="async" src="img/hf/b3.webp" alt="Body map for 14 days: head 5 days, lower back 3, stomach 2, right knee 1, each with how sure the app is" loading="lazy"></div><figcaption><span class="mono">B3</span><b>Where it hurt in 14 days</b></figcaption></figure>
       </div>
     </div>
   </section>
 
   <section class="hf-sec hf-white" id="hf-alerts">
     <div class="wrap">
-      <div class="hf-meta mono"><span>08 · Alerts</span><span>Screens 14–17 · native iOS lock screen</span></div>
+      <div class="hf-meta mono"><span>08 · Alerts</span></div>
       <h2 class="hf-h" data-rv>Notifications only when there’s a reason</h2>
-      <p class="hf-p" data-rv style="--d:.08s">People rarely open a health app twice a day, so the lock screen does the work. Each notification shows what changed, the evidence and one action, and most can be answered without unlocking.</p>
       <div class="alerts">
-        <figure data-rv><div class="ph"><img decoding="async" src="img/hf/14.webp" alt="Lock screen with three native notifications: an insight, a check-in reminder and a time-sensitive alert about Mom" loading="lazy"></div><figcaption><span class="mono">14</span><b>Native, not loud</b><span>Standard iOS banners with the app icon: one insight, one check-in reminder, one family alert.</span></figcaption></figure>
-        <figure data-rv style="--d:.08s"><div class="ph"><img decoding="async" src="img/hf/15.webp" alt="Expanded notification with a 14-night sleep chart, the AI line and a native action menu" loading="lazy"></div><figcaption><span class="mono">15</span><b>Long press = the evidence</b><span>Custom content only inside the expanded view: the 14 nights, then a native action menu.</span></figcaption></figure>
-        <figure data-rv style="--d:.16s"><div class="ph"><img decoding="async" src="img/hf/16.webp" alt="Night lock screen with a compact live activity and Dynamic Island counting down to lights out, night 3 of 7" loading="lazy"></div><figcaption><span class="mono">16</span><b>The plan, live</b><span>A compact live activity and the Dynamic Island count down to lights out: night 3 of 7.</span></figcaption></figure>
-        <figure data-rv style="--d:.24s"><div class="ph"><img decoding="async" src="img/hf/17.webp" alt="Urgent lock screen alert: pulse above 120 for 20 minutes, call emergency services, call Arsen, I am OK" loading="lazy"></div><figcaption><span class="mono">17</span><b>Urgent breaks through</b><span>Time-sensitive, shown even in Focus. No advice, only the people who can help.</span></figcaption></figure>
+        <figure data-rv><div class="ph"><img decoding="async" src="img/hf/14.webp" alt="Lock screen with three native notifications: an insight, a check-in reminder and a time-sensitive alert about Mom" loading="lazy"></div><figcaption><span class="mono">14</span><b>Native, not loud</b></figcaption></figure>
+        <figure data-rv style="--d:.08s"><div class="ph"><img decoding="async" src="img/hf/15.webp" alt="Expanded notification with a 14-night sleep chart, the AI line and a native action menu" loading="lazy"></div><figcaption><span class="mono">15</span><b>Long press = the evidence</b></figcaption></figure>
+        <figure data-rv style="--d:.16s"><div class="ph"><img decoding="async" src="img/hf/16.webp" alt="Night lock screen with a compact live activity and Dynamic Island counting down to lights out, night 3 of 7" loading="lazy"></div><figcaption><span class="mono">16</span><b>The plan, live</b></figcaption></figure>
+        <figure data-rv style="--d:.24s"><div class="ph"><img decoding="async" src="img/hf/17.webp" alt="Urgent lock screen alert: pulse above 120 for 20 minutes, call emergency services, call Arsen, I am OK" loading="lazy"></div><figcaption><span class="mono">17</span><b>Urgent breaks through</b></figcaption></figure>
       </div>
       <div class="arules">
-        <div data-rv><span class="mono">Insights</span><b>≤ 1 a day</b><span>Only when a pattern is new and worth acting on. No “great job!” pushes.</span></div>
-        <div data-rv style="--d:.06s"><span class="mono">Reminders</span><b>Opt-in</b><span>Only for an action you chose, at the time you chose.</span></div>
-        <div data-rv style="--d:.12s"><span class="mono">Check-ins</span><b>1 press</b><span>Press and hold the reminder to log it. No need to open the app.</span></div>
-        <div data-rv style="--d:.18s"><span class="mono">Urgent</span><b>Always</b><span>Breaks through Focus. Goes to the person and to the family they picked.</span></div>
+        <div data-rv><span class="mono">Insights</span><b>≤ 1 a day</b></div>
+        <div data-rv style="--d:.06s"><span class="mono">Reminders</span><b>Opt-in</b></div>
+        <div data-rv style="--d:.12s"><span class="mono">Check-ins</span><b>1 press</b></div>
+        <div data-rv style="--d:.18s"><span class="mono">Urgent</span><b>Always</b></div>
       </div>
     </div>
   </section>
@@ -3038,42 +3031,41 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
   <section class="hf-sec hf-watch" id="hf-watch" data-anim>
     <div class="glow" aria-hidden="true"><div class="orb-l"><i></i><i></i><i></i><i></i><i></i></div></div>
     <div class="wrap">
-      <div class="hf-meta mono"><span>09 · Watch</span><span>Screens W1–W5 · voice in chapter 04</span></div>
+      <div class="hf-meta mono"><span>09 · Watch</span></div>
       <h2 class="hf-h" data-rv>The watch: one line and one button</h2>
-      <p class="hf-p" data-rv style="--d:.08s">The shortest version of the same system: one AI line, one big button, nothing to scroll.</p>
       <div class="watches">
-        <figure class="wch fl" style="--fd:0s"><span class="bd t"></span><span class="bd b"></span><div class="cs"><img decoding="async" src="img/hf/w1.webp" alt="Watch face: 9:41 with a short night complication, 45 minutes under usual" loading="lazy"></div><span class="cr"></span><span class="sb"></span><figcaption><span class="mono">W1</span><b>Face</b><span>Last night at a glance.</span></figcaption></figure>
-        <figure class="wch fl" style="--fd:-1.2s"><span class="bd t"></span><span class="bd b"></span><div class="cs"><img decoding="async" src="img/hf/w2.webp" alt="Watch insight: headache days follow short nights, with a lights out button" loading="lazy"></div><span class="cr"></span><span class="sb"></span><figcaption><span class="mono">W2</span><b>Insight</b><span>One line, one action.</span></figcaption></figure>
-        <figure class="wch fl big" style="--fd:-2.4s"><span class="bd t"></span><span class="bd b"></span><div class="cs"><img decoding="async" src="img/hf/w3.webp" alt="Watch check-in: how is your head, fine, not good or bad" loading="lazy"></div><span class="cr"></span><span class="sb"></span><figcaption><span class="mono">W3</span><b>Check-in</b><span>Three big taps.</span></figcaption></figure>
-        <figure class="wch fl" style="--fd:-3.6s"><span class="bd t"></span><span class="bd b"></span><div class="cs"><img decoding="async" src="img/hf/w4.webp" alt="Watch bedtime ring: 20 minutes to lights out, day 3 of 7" loading="lazy"></div><span class="cr"></span><span class="sb"></span><figcaption><span class="mono">W4</span><b>Bedtime</b><span>The plan, counting down.</span></figcaption></figure>
-        <figure class="wch fl" style="--fd:-4.8s"><span class="bd t"></span><span class="bd b"></span><div class="cs"><img decoding="async" src="img/hf/w5.webp" alt="Urgent watch alert in orange: pulse 124 for 20 minutes, emergency and I am OK buttons" loading="lazy"></div><span class="cr"></span><span class="sb"></span><figcaption><span class="mono">W5</span><b>Urgent</b><span>The wrist taps first.</span></figcaption></figure>
+        <figure class="wch fl" style="--fd:0s"><span class="bd t"></span><span class="bd b"></span><div class="cs"><img decoding="async" src="img/hf/w1.webp" alt="Watch face: 9:41 with a short night complication, 45 minutes under usual" loading="lazy"></div><span class="cr"></span><span class="sb"></span><figcaption><span class="mono">W1</span><b>Face</b></figcaption></figure>
+        <figure class="wch fl" style="--fd:-1.2s"><span class="bd t"></span><span class="bd b"></span><div class="cs"><img decoding="async" src="img/hf/w2.webp" alt="Watch insight: headache days follow short nights, with a lights out button" loading="lazy"></div><span class="cr"></span><span class="sb"></span><figcaption><span class="mono">W2</span><b>Insight</b></figcaption></figure>
+        <figure class="wch fl big" style="--fd:-2.4s"><span class="bd t"></span><span class="bd b"></span><div class="cs"><img decoding="async" src="img/hf/w3.webp" alt="Watch check-in: how is your head, fine, not good or bad" loading="lazy"></div><span class="cr"></span><span class="sb"></span><figcaption><span class="mono">W3</span><b>Check-in</b></figcaption></figure>
+        <figure class="wch fl" style="--fd:-3.6s"><span class="bd t"></span><span class="bd b"></span><div class="cs"><img decoding="async" src="img/hf/w4.webp" alt="Watch bedtime ring: 20 minutes to lights out, day 3 of 7" loading="lazy"></div><span class="cr"></span><span class="sb"></span><figcaption><span class="mono">W4</span><b>Bedtime</b></figcaption></figure>
+        <figure class="wch fl" style="--fd:-4.8s"><span class="bd t"></span><span class="bd b"></span><div class="cs"><img decoding="async" src="img/hf/w5.webp" alt="Urgent watch alert in orange: pulse 124 for 20 minutes, emergency and I am OK buttons" loading="lazy"></div><span class="cr"></span><span class="sb"></span><figcaption><span class="mono">W5</span><b>Urgent</b></figcaption></figure>
       </div>
       <div class="watch-notes">
-        <div data-rv><span class="mono">01</span><b>Same voice, smaller</b><span>The ticker line is the whole message. Everything else is a button.</span></div>
-        <div data-rv style="--d:.08s"><span class="mono">02</span><b>Big targets</b><span>Every tap target is at least 42 pt high, full width.</span></div>
-        <div data-rv style="--d:.16s"><span class="mono">03</span><b>Orange means act</b><span>Only urgent screens turn orange. If the wrist is orange, look now.</span></div>
+        <div data-rv><span class="mono">01</span><b>Same voice, smaller</b></div>
+        <div data-rv style="--d:.08s"><span class="mono">02</span><b>Big targets</b></div>
+        <div data-rv style="--d:.16s"><span class="mono">03</span><b>Orange means act</b></div>
       </div>
     </div>
   </section>
 
   <section class="hf-sec" id="hf-surfaces">
     <div class="wrap">
-      <div class="hf-meta mono"><span>10 · One insight, every surface</span><span>How the 14-day story travels</span></div>
+      <div class="hf-meta mono"><span>10 · One insight, every surface</span></div>
       <h2 class="hf-h" data-rv>How one insight moves across devices</h2>
       <div class="eco" data-anim>
         <span class="line" aria-hidden="true"><i></i></span>
-        <div class="st" data-rv><div class="th"><span class="band" aria-hidden="true"></span></div><span class="mono">Band · nightly</span><b>Notices 5 short nights</b><span>Sleep and pulse, all day, no taps.</span></div>
-        <div class="st" data-rv style="--d:.08s"><div class="th"><div class="ph"><img decoding="async" src="img/hf/14.webp" alt="" loading="lazy"></div></div><span class="mono">Phone · morning</span><b>Explains and suggests</b><span>The insight, the evidence, one action.</span></div>
-        <div class="st" data-rv style="--d:.16s"><div class="th"><figure class="wch"><span class="bd t"></span><span class="bd b"></span><div class="cs"><img decoding="async" src="img/hf/w4.webp" alt="" loading="lazy"></div><span class="cr"></span><span class="sb"></span></figure></div><span class="mono">Watch · 22:40</span><b>Nudges at bedtime</b><span>Only because you added the action.</span></div>
-        <div class="st" data-rv style="--d:.24s"><div class="th"><div class="ph"><img decoding="async" src="img/hf/11.webp" alt="" loading="lazy"></div></div><span class="mono">Family · if shared</span><b>Keeps them calm</b><span>A daily line, or alerts only. You choose.</span></div>
-        <div class="st" data-rv style="--d:.32s"><div class="th"><div class="ph"><img decoding="async" src="img/hf/10.webp" alt="" loading="lazy"></div></div><span class="mono">Doctor · 24 Nov</span><b>Gets the summary</b><span>14 days of log, sleep and what you tried, as a PDF.</span></div>
+        <div class="st" data-rv><div class="th"><span class="band" aria-hidden="true"></span></div><span class="mono">Band · nightly</span><b>Notices 5 short nights</b></div>
+        <div class="st" data-rv style="--d:.08s"><div class="th"><div class="ph"><img decoding="async" src="img/hf/14.webp" alt="" loading="lazy"></div></div><span class="mono">Phone · morning</span><b>Explains and suggests</b></div>
+        <div class="st" data-rv style="--d:.16s"><div class="th"><figure class="wch"><span class="bd t"></span><span class="bd b"></span><div class="cs"><img decoding="async" src="img/hf/w4.webp" alt="" loading="lazy"></div><span class="cr"></span><span class="sb"></span></figure></div><span class="mono">Watch · 22:40</span><b>Nudges at bedtime</b></div>
+        <div class="st" data-rv style="--d:.24s"><div class="th"><div class="ph"><img decoding="async" src="img/hf/11.webp" alt="" loading="lazy"></div></div><span class="mono">Family · if shared</span><b>Keeps them calm</b></div>
+        <div class="st" data-rv style="--d:.32s"><div class="th"><div class="ph"><img decoding="async" src="img/hf/10.webp" alt="" loading="lazy"></div></div><span class="mono">Doctor · 24 Nov</span><b>Gets the summary</b></div>
       </div>
     </div>
   </section>
 
   <section class="hf-sec hf-hot" id="hf-safety">
     <div class="wrap">
-      <div class="hf-meta mono"><span>11 · Safety</span><span>Screen 12</span></div>
+      <div class="hf-meta mono"><span>11 · Safety</span></div>
       <div class="safe">
         <div>
           <h2 class="hf-h" data-rv>Safety rules: no diagnoses, the source is always visible</h2>
@@ -3092,11 +3084,10 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
 
   <section class="hf-sec" id="hf-family">
     <div class="wrap">
-      <div class="hf-meta mono"><span>12 · Family</span><span>Screen 11</span></div>
+      <div class="hf-meta mono"><span>12 · Family</span></div>
       <div class="split">
         <div>
           <h2 class="hf-h" data-rv>Access for family without private details</h2>
-          <p class="hf-p" data-rv style="--d:.08s">Each person chooses what to share, and the family screen starts with who needs attention.</p>
           <div class="levels">
             <div class="lv" data-rv><div class="bar"><i style="width:100%"></i></div><b>Everything</b><span>All metrics and check-ins.</span></div>
             <div class="lv" data-rv style="--d:.08s"><div class="bar"><i style="width:45%"></i></div><b>Daily summary</b><span>One line a day, no details.</span></div>
@@ -3110,7 +3101,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
 
   <section class="hf-sec hf-white hf-states" id="hf-states">
     <div class="wrap">
-      <div class="hf-meta mono"><span>13 · Onboarding and edge states</span><span>Scroll sideways</span></div>
+      <div class="hf-meta mono"><span>13 · Onboarding and edge states</span></div>
       <h2 class="hf-h" data-rv>Edge states: empty, learning, offline, urgent</h2>
     </div>
     <div class="strip" tabindex="0" role="region" aria-label="Screens for every state, scroll sideways">
@@ -3126,9 +3117,8 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
 
   <section class="hf-sec" id="hf-system">
     <div class="wrap">
-      <div class="hf-meta mono"><span>14 · Design system</span><span>Foundations · components · guidelines in Figma</span></div>
+      <div class="hf-meta mono"><span>14 · Design system</span></div>
       <h2 class="hf-h" data-rv>A design system for three screen sizes</h2>
-      <p class="hf-p" data-rv style="--d:.08s">Every screen is built from the same variables, text styles and components, with guidelines for each, so a new screen fits without a review.</p>
       <div class="sys" data-rv><img decoding="async" src="img/hf/system.webp" alt="Figma component sheet: orb states, buttons in seven styles and three sizes, action buttons, AI ticker, chips, metric card, options, tab bar, status bar, notifications, menu rows, watch buttons and input bar" loading="lazy"></div>
       <div class="sys" data-rv><img decoding="async" src="img/hf/guidelines.webp" alt="Guidelines: principles, layout, type, colour, buttons, AI voice, notifications, watch and accessibility" loading="lazy"></div>
       <div class="sys-notes">
@@ -3137,24 +3127,18 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
         <div data-rv style="--d:.12s"><b>4</b><span>orb states: calm, attention, learning, offline</span></div>
         <div data-rv style="--d:.18s"><b>9</b><span>guideline areas, from layout to the AI voice</span></div>
       </div>
-      <ul class="hf-rules">
-        <li data-rv>One primary action per screen.</li>
-        <li data-rv style="--d:.06s">Orange only when a person needs to act.</li>
-        <li data-rv style="--d:.12s">Every AI answer cites its source and dates.</li>
-        <li data-rv style="--d:.18s">Tap targets: 44 pt on the phone, 42 pt on the watch.</li>
-      </ul>
     </div>
   </section>
 
   <section class="hf-wall" id="hf-wall" aria-label="All screens" data-anim>
-    <div class="wrap"><div class="hf-meta mono"><span>15 · Every screen</span><span>Hover to pause</span></div></div>
+    <div class="wrap"><div class="hf-meta mono"><span>15 · Every screen</span></div></div>
     <h2 class="ttl" data-rv>Every screen.<span>Four surfaces, one system</span></h2>
     <div class="rows" aria-hidden="true"><div class="rw-l"><img decoding="async" src="img/hf/05.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/07.webp" alt="" loading="lazy"><img decoding="async" class="w" src="img/hf/w1.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/14.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/06.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/c4.webp" alt="" loading="lazy"><img decoding="async" class="w" src="img/hf/w6.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/b1.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/08.webp" alt="" loading="lazy"><img decoding="async" class="w" src="img/hf/w2.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/15.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/09.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/c1.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/11.webp" alt="" loading="lazy"><img decoding="async" class="w" src="img/hf/w3.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/17.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/05.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/07.webp" alt="" loading="lazy"><img decoding="async" class="w" src="img/hf/w1.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/14.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/06.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/c4.webp" alt="" loading="lazy"><img decoding="async" class="w" src="img/hf/w6.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/b1.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/08.webp" alt="" loading="lazy"><img decoding="async" class="w" src="img/hf/w2.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/15.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/09.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/c1.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/11.webp" alt="" loading="lazy"><img decoding="async" class="w" src="img/hf/w3.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/17.webp" alt="" loading="lazy"></div><div class="rw-l r"><img decoding="async" src="img/hf/17.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/01.webp" alt="" loading="lazy"><img decoding="async" class="w" src="img/hf/w4.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/03.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/b2.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/16.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/04.webp" alt="" loading="lazy"><img decoding="async" class="w" src="img/hf/w5.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/10.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/b3.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/12.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/c2.webp" alt="" loading="lazy"><img decoding="async" class="w" src="img/hf/w7.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/c3.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/02.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/13.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/17.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/01.webp" alt="" loading="lazy"><img decoding="async" class="w" src="img/hf/w4.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/03.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/b2.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/16.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/04.webp" alt="" loading="lazy"><img decoding="async" class="w" src="img/hf/w5.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/10.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/b3.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/12.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/c2.webp" alt="" loading="lazy"><img decoding="async" class="w" src="img/hf/w7.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/c3.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/02.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/13.webp" alt="" loading="lazy"></div></div>
   </section>
 
   <section class="hf-sec" id="hf-ba">
     <div class="wrap">
-      <div class="hf-meta mono"><span>16 · Before and after</span><span>Same product, new language</span></div>
+      <div class="hf-meta mono"><span>16 · Before and after</span></div>
       <h2 class="hf-h" data-rv>Before and after the redesign</h2>
       <div class="ba">
         <div class="old" data-rv><span class="lbl mono">Before</span><img decoding="async" src="img/healthify.jpg" alt="The first version: six home screens in frosted glass, one per health category" loading="lazy"></div>
@@ -3170,7 +3154,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
 
 <section class="hf-sec hf-white" id="hf-measure">
     <div class="wrap">
-      <div class="hf-meta mono"><span>17 · What I’d measure</span><span>Result · metrics to watch</span></div>
+      <div class="hf-meta mono"><span>17 · What I’d measure</span></div>
       <h2 class="hf-h" data-rv>Before launch: how I’ll know it works.</h2>
       <p class="hf-plan mono" data-rv><i></i>Planned · not tested yet</p>
       <div class="hf-met" role="table" aria-label="Metrics I would watch">
@@ -3181,12 +3165,6 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
         <div class="row" role="row" data-rv><b role="cell">Insight → action</b><span role="cell">Share of insights where people add the action to their plan (H1)</span><em role="cell">Up</em></div>
         <div class="row" role="row" data-rv><b role="cell">Muted notifications</b><span role="cell">Whether one insight a day is still too much</span><em role="cell" class="dn">Down</em></div>
       </div>
-      <p class="hf-k mono hf-k2" data-rv>How I’d check it before building</p>
-      <ol class="hf-val">
-        <li data-rv><span class="mono">01</span><b>Usability tests</b><span>With the prototype: can people say why the app suggests lights out by 23:00, and what it isn’t sure about?</span></li>
-        <li data-rv style="--d:.08s"><span class="mono">02</span><b>Diary study</b><span>Two weeks with real band data from a small group: do the insights hold up, and do people keep checking in?</span></li>
-        <li data-rv style="--d:.16s"><span class="mono">03</span><b>AI safety review</b><span>A set of hard questions (medicine, chest pain, diagnoses) run against the AI rules before any launch.</span></li>
-      </ol>
     </div>
   </section>
 
@@ -5854,48 +5832,39 @@ window.CASE_RU = Object.assign(window.CASE_RU || {}, {
   var clamp = function(v,a,b){ return Math.max(a, Math.min(b, v)); };
   var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  /* ---------- work: the belt drifts on its own and loops; hover or focus slows it to a stop ---------- */
-  var track = $('.hx-track'), belt = $('.hx-belt');
-  if (track && belt){
-    if (RM) H.classList.add('hx-still');
-    else {
-      var orig = [].slice.call(belt.children), setW = 0, x = 0, v = 0, want = 1, last = 0, raf = 0, vis = true;
-      var SPEED = 38;   /* px per second at full speed */
-      /* copies follow the originals until the belt is at least two screens wide; copies are hidden from screen readers and the tab order */
-      function fill(){
-        [].slice.call(belt.querySelectorAll('.hx-dup')).forEach(function(n){ n.remove(); });
-        setW = belt.scrollWidth;
-        var n = Math.max(1, Math.ceil((track.offsetWidth * 2) / Math.max(1, setW)));
-        for (var k = 0; k < n; k++) orig.forEach(function(el){
-          var c = el.cloneNode(true); c.classList.add('hx-dup'); c.setAttribute('aria-hidden', 'true'); c.setAttribute('tabindex', '-1');
-          belt.appendChild(c);
-        });
-        /* one loop = the width of the original set including one gap */
-        setW = orig[orig.length - 1].offsetLeft + orig[orig.length - 1].offsetWidth - orig[0].offsetLeft + parseFloat(getComputedStyle(belt).columnGap || 0);
-      }
-      function frame(t){
-        raf = 0;
-        if (!vis || !home.classList.contains('on') || document.hidden){ last = 0; return; }
-        var dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
-        v += (want - v) * Math.min(1, dt * 4);          /* eases in and out instead of stopping dead */
-        if (Math.abs(want - v) < .005) v = want;
-        x += SPEED * v * dt; if (setW > 0 && x >= setW) x -= setW;
-        belt.style.transform = 'translate3d(' + (-x).toFixed(2) + 'px,0,0)';
-        raf = requestAnimationFrame(frame);
-      }
-      function run(){ if (!raf) raf = requestAnimationFrame(frame); }
-      fill();
-      track.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse') want = 0; });
-      track.addEventListener('pointerleave', function(){ want = 1; });
-      track.addEventListener('focusin', function(){ want = 0; });
-      track.addEventListener('focusout', function(){ want = 1; });
-      track.addEventListener('dragstart', function(e){ e.preventDefault(); });
-      if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis = es[0].isIntersecting; if (vis) run(); }).observe(track);
-      document.addEventListener('visibilitychange', function(){ if (!document.hidden) run(); });
-      var rz = 0; addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(function(){ fill(); x = setW ? x % setW : 0; }, 150); });
-      window.hxBelt = run;
-      run();
+  /* ---------- work: page scroll moves the belt sideways while the section is pinned ---------- */
+  var works = $('#work'), track = $('.hx-track'), belt = $('.hx-belt'), prog = $('.hx-prog');
+  if (works && belt){
+    var mq = window.matchMedia ? matchMedia('(min-width:701px)') : { matches: true };
+    var travel = 0, sRaf = 0;
+    function measure(){
+      var on = !RM && mq.matches;
+      H.classList.toggle('hx-scrub', on);
+      if (!on){ works.style.removeProperty('--hx-h'); belt.style.transform = ''; return; }
+      travel = Math.max(0, belt.scrollWidth - window.innerWidth);
+      works.style.setProperty('--hx-h', (window.innerHeight + travel) + 'px');
+      update();
     }
+    function update(){
+      sRaf = 0;
+      if (!H.classList.contains('hx-scrub') || !home.classList.contains('on')) return;
+      var r = works.getBoundingClientRect(), p = travel ? clamp(-r.top / travel, 0, 1) : 0;
+      belt.style.transform = 'translate3d(' + (-p * travel).toFixed(1) + 'px,0,0)';
+      if (prog) prog.style.setProperty('--p', p.toFixed(4));
+    }
+    addEventListener('scroll', function(){ if (!sRaf) sRaf = requestAnimationFrame(update); }, { passive: true });
+    var rz = 0; addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(measure, 120); });
+    if (mq.addEventListener) mq.addEventListener('change', measure);
+    /* a keyboard user tabbing through the cards lands the page where that card is in view */
+    belt.addEventListener('focusin', function(e){
+      if (!H.classList.contains('hx-scrub')) return;
+      var sl = e.target.closest('.hx-sl'); if (!sl || !travel) return;
+      var x = clamp(sl.offsetLeft - (window.innerWidth - sl.offsetWidth) / 2, 0, travel);
+      window.scrollTo(0, works.getBoundingClientRect().top + window.scrollY + x);
+    });
+    belt.addEventListener('dragstart', function(e){ e.preventDefault(); });
+    measure();
+    window.hxBelt = measure;
   }
 
   /* ---------- reveals: each block fades up once ---------- */
