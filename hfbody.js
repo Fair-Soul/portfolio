@@ -97,7 +97,7 @@
 
   function HFBody(canvas, o) {
     o = o || {};
-    var ctx = canvas.getContext('2d'), pts = sample(o.points || 12000, o.seed || 7), th = THEMES[o.theme || 'dark'];
+    var ctx = canvas.getContext('2d'), pts = sample(o.points || 12000, o.seed || 7), th = THEMES[o.theme || (canvas.getAttribute && canvas.getAttribute('data-theme')) || 'dark'];
     var spots = [], time = 0, raf = 0, running = false, last = 0, fixedTime = null;
     var cam = { yaw: o.yaw || 0, pitch: o.pitch == null ? -0.06 : o.pitch, y: 0.92, dist: 3.1, fov: 1.0 }, target = null;
     var drag = null, autoSpin = o.spin || 0;
