@@ -324,7 +324,8 @@ a.card:hover .btn,a.btn:hover{background:var(--lime);color:var(--ink);box-shadow
 .hf-sec{padding:clamp(96px,13vw,200px) 0;position:relative}
 .hf-white{background:var(--white)}
 .hf-k{margin:0 0 clamp(18px,2vw,26px)}
-.hf-h{font-family:Archivo,"Golos Text",sans-serif;font-weight:600;letter-spacing:-.04em;line-height:1.02;font-size:clamp(32px,4.4vw,64px);max-width:16em;margin:0;text-wrap:balance}
+.hf-h{font-family:Archivo,"Golos Text",sans-serif;font-weight:600;letter-spacing:-.045em;line-height:.98;font-size:clamp(36px,6vw,92px);max-width:13em;margin:0;text-wrap:balance}
+.hf-h3{font-family:Archivo,"Golos Text",sans-serif;font-size:clamp(26px,3vw,42px);font-weight:600;letter-spacing:-.04em;line-height:1.04;margin:0;max-width:16em}
 .hf-p{font-size:clamp(17px,1.35vw,19px);line-height:1.5;max-width:46ch;color:#4A4C51;margin:clamp(18px,2vw,26px) 0 0}
 
 /* reveal */
@@ -393,27 +394,6 @@ a.card:hover .btn,a.btn:hover{background:var(--lime);color:var(--ink);box-shadow
 .hf-three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px);margin-top:clamp(40px,5vw,72px)}
 .hf-three p{margin:0;padding-top:16px;border-top:1px solid var(--line);font-size:clamp(16px,1.25vw,18px);line-height:1.5;color:#3C3E43}
 
-/* 02 goal */
-.hf-loop{list-style:none;margin:clamp(48px,6vw,88px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;counter-reset:s}
-.hf-loop li{position:relative;background:var(--paper);border-radius:22px;padding:22px 22px 26px;display:flex;flex-direction:column;gap:8px;min-height:170px}
-.hf-loop li b{font-family:Archivo,"Golos Text",sans-serif;font-weight:600;font-size:clamp(22px,2vw,28px);letter-spacing:-.03em;margin-top:clamp(28px,4vw,56px)}
-.hf-loop li span:not(.mono){color:#55575D;font-size:15px;line-height:1.4}
-/* the loop runs: one step lights up at a time, a thin line shows the time to the next one */
-.hf-loop li{transition:background .7s var(--ease),color .7s var(--ease)}
-.hf-loop li span{transition:color .7s var(--ease)}
-.hf-loop li::before{content:"";position:absolute;left:22px;right:22px;bottom:14px;height:2px;border-radius:2px;background:#fff;transform:scaleX(0);transform-origin:left;opacity:0}
-.hf-loop li.on{background:var(--hink);color:#fff}
-.hf-loop li.on span:not(.mono){color:#B4B5BA}
-.hf .hf-loop li.on .mono{color:#8A8B91}
-.hf-loop li.on::before{opacity:.5;animation:hfStep var(--step,2.6s) linear forwards}
-.hf-loop.paused li.on::before{animation-play-state:paused}
-@keyframes hfStep{to{transform:scaleX(1)}}
-.hf-loop li:not(:last-child)::after{content:"";position:absolute;right:-8px;top:50%;width:8px;height:1px;background:var(--hmute);opacity:.5}
-.hf-hyp{margin-top:clamp(64px,8vw,120px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,64px)}
-.hf-hyp ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.hf-hyp li{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:20px 0;border-bottom:1px solid var(--line);font-size:clamp(17px,1.45vw,21px);line-height:1.45;letter-spacing:-.01em}
-.hf-hyp li .mono{padding-top:5px}
-
 /* 03 insight: one phone, notes on both sides */
 .hf-ann{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,26vw,380px) minmax(0,1fr);gap:clamp(24px,4.5vw,80px);align-items:center;margin-top:clamp(56px,7vw,110px)}
 .hf-ann .side{display:flex;flex-direction:column;gap:clamp(40px,6vw,96px)}
@@ -434,21 +414,15 @@ a.card:hover .btn,a.btn:hover{background:var(--lime);color:var(--ink);box-shadow
 .hf-chart .six{position:absolute;left:0;right:0;bottom:50%;height:0;border-top:1px dashed var(--hink);opacity:.45;transform-origin:left;transition:transform 1s var(--ease) 1.9s}
 .hf-chart .six span{position:absolute;right:0;top:-20px;font-size:10px}
 .hf-chart .xl{display:flex;justify-content:space-between;margin-top:12px}
-.hf-chart figcaption{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:clamp(22px,2.6vw,34px);padding-top:16px;border-top:1px solid var(--line);transition:opacity .9s var(--ease) 2.3s,transform .9s var(--ease) 2.3s}
+.hf-chart figcaption{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:end;gap:clamp(14px,2.4vw,32px);margin-top:clamp(22px,2.6vw,34px);padding-top:16px;border-top:1px solid var(--line);transition:opacity .9s var(--ease) 2.3s,transform .9s var(--ease) 2.3s}
+.hf-chart figcaption div{display:flex;flex-direction:column;gap:8px}
 .hf-chart figcaption b{font-family:Archivo,"Golos Text",sans-serif;font-weight:600;font-size:clamp(28px,2.8vw,40px);letter-spacing:-.04em;line-height:1}
-.hf-chart figcaption span:not(.mono){font-size:clamp(16px,1.3vw,18px);color:#3C3E43}
-.hf-chart figcaption .mono{margin-left:auto}
+.hf-chart figcaption span:not(.mono){font-size:clamp(14px,1.1vw,16px);color:#3C3E43;line-height:1.35}
+.hf-chart figcaption>.mono{align-self:end}
 /* before it is seen (JS only): bars flat and grey, line and caption hidden */
 .hf-chart.wait .bars b{transform:scaleY(.03);background:#E3E2DC}
 .hf-chart.wait .six{transform:scaleX(0)}
 .hf-chart.wait figcaption{opacity:0;transform:translateY(12px)}
-
-/* 04 AI */
-.hf-duo{display:grid;grid-template-columns:repeat(2,clamp(240px,24vw,340px));justify-content:center;gap:clamp(32px,7vw,120px);margin-top:clamp(56px,7vw,110px)}
-.hf-duo figure{margin:0}
-.hf-duo figure:nth-child(2){margin-top:clamp(40px,6vw,96px)}
-.hf-duo figcaption{margin-top:22px;font-size:15.5px;line-height:1.45;color:#3C3E43;max-width:30ch}
-.hf-note{margin:clamp(56px,7vw,100px) auto 0;max-width:52ch;text-align:center;font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:#3C3E43}
 
 /* 05 check-in: the body map, in the app's own dark UI (orange only for the chest / safety state) */
 #hf-checkin{--dk:#0E0E10;--dk2:#18171C;--dk3:#232228;--dline:#2A2930;--dmute:#8B8C93;background:var(--dk);color:#F2F2EE;color-scheme:dark}
@@ -485,25 +459,6 @@ a.card:hover .btn,a.btn:hover{background:var(--lime);color:var(--ink);box-shadow
 .bm:has(.bm-areas .hot.on){--fill:var(--hot)}
 .bm-note{margin:12px 0 0;padding:14px 18px;border-radius:18px;background:var(--hot);color:#fff;font-size:15px;line-height:1.4}
 
-/* 06 lock screen & watch */
-.hf-glance{display:flex;justify-content:center;align-items:center;gap:clamp(40px,8vw,140px);margin-top:clamp(56px,7vw,110px);padding:clamp(48px,6vw,96px) 20px;border-radius:28px;background:var(--tint)}
-.hf-glance>.ph{width:clamp(240px,24vw,340px)}
-.hf-wr{display:flex;flex-direction:column;gap:clamp(48px,6vw,88px)}
-.wch{position:relative;width:clamp(130px,13vw,190px);margin:0}
-.wch .bd{position:absolute;left:17%;right:17%;height:46%;border-radius:clamp(14px,2vw,30px);z-index:0}
-.wch .bd.t{bottom:84%;background:linear-gradient(to top,#26262B 30%,rgba(38,38,43,0))}
-.wch .bd.b{top:84%;background:linear-gradient(to bottom,#26262B 30%,rgba(38,38,43,0))}
-.wch .cs{position:relative;z-index:1;background:linear-gradient(160deg,#3A3A40,#141416 55%);border-radius:28%/24%;padding:8%;box-shadow:0 30px 60px -30px rgba(10,11,13,.7),inset 0 0 0 1px rgba(255,255,255,.08)}
-.wch .cs img{display:block;width:100%;height:auto;border-radius:21%/17%}
-.wch .cr{position:absolute;z-index:2;right:-4.5%;top:24%;width:6%;height:15%;border-radius:3px;background:linear-gradient(90deg,#2A2A2F,#5A5A60)}
-.wch .sb{position:absolute;z-index:2;right:-2.5%;top:50%;width:3.5%;height:20%;border-radius:2px;background:#2E2E33}
-
-/* 07 system */
-.hf-sys{margin:clamp(48px,6vw,88px) 0 0;background:var(--white);border-radius:28px;padding:clamp(12px,2vw,28px);box-shadow:0 1px 0 #0A0B0D0A}
-.hf-sys img{display:block;width:100%;height:auto;border-radius:12px}
-.hf-rules{list-style:none;margin:clamp(32px,4vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,36px)}
-.hf-rules li{padding-top:14px;border-top:1px solid var(--line);font-size:15.5px;line-height:1.45;color:#3C3E43}
-
 /* 08 measure */
 .hf-plan{display:inline-flex;align-items:center;gap:8px;margin:clamp(22px,2.4vw,32px) 0 0;border:1px solid var(--line);border-radius:99px;padding:6px 12px}
 .hf-plan i{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--hmute)}
@@ -530,6 +485,253 @@ a.card:hover .btn,a.btn:hover{background:var(--lime);color:var(--ink);box-shadow
 .hf-btn:hover b{transform:translateX(4px)}
 .hf-btn svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
+
+/* ---- the old case's typographic system: mono meta line, big two-tone headlines that fill grey → ink as you scroll,
+   Doto whenever the AI speaks ---- */
+.hf-meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:clamp(36px,5vw,72px)}
+.hf-ink .hf-meta,.hf-watch .hf-meta,.hf-wall .hf-meta{border-color:#26262B}
+.hf-hot .hf-meta{border-color:#FFFFFF4D}
+.hf-w{background-image:linear-gradient(var(--wa,#0A0B0D),var(--wa,#0A0B0D)),linear-gradient(var(--wb,#C4C3BC),var(--wb,#C4C3BC));
+  background-repeat:no-repeat;background-size:var(--wp,0%) 100%,100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hf-ink .hf-w,.hf-watch .hf-w,.hf-wall .hf-w{--wa:#fff;--wb:#3E3E45}
+.hf-hot .hf-w{--wa:#fff;--wb:#FFFFFF73}
+.hf .hf-h[data-rv].hfw,.hf .ttl[data-rv].hfw{opacity:1;transform:none}
+.hf q.ai,.hf .ai{quotes:none;font-family:var(--dot);font-weight:900;text-transform:uppercase;letter-spacing:.01em;font-size:1.04em;color:var(--hink)}
+.hf-ink q.ai{color:#fff}
+.hf-p{margin-top:clamp(20px,2.2vw,30px)}
+
+/* dark sections (AI voice, check-in, watch) */
+.hf-ink{background:#0E0E10;color:#fff;color-scheme:dark}
+.hf-ink .mono{color:#8A8A92}
+.hf-ink .hf-p{color:#B0B1B8}
+.hf-ink .ph{box-shadow:0 50px 100px -40px #000,0 0 0 1px #2C2C33}
+.hf-hot{background:var(--hot);color:#fff}
+.hf .hf-hot .mono{color:#FFFFFFCC}
+
+/* 01 problem: what was missing → what the new version does */
+.hf-k2{margin-top:clamp(64px,8vw,120px)}
+.hf-gaps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gap{background:var(--white);border-radius:22px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:14px;min-height:260px}
+.gap s{font-size:15px;color:var(--hmute);text-decoration:line-through;text-decoration-color:var(--hot)}
+.gap b{font-family:Archivo,"Golos Text",sans-serif;font-size:clamp(19px,1.6vw,22px);line-height:1.2;letter-spacing:-.02em;font-weight:600;margin-top:auto}
+
+/* 02 the loop: an orbit that turns slowly, a dot running round it, the step in focus lights up on both sides */
+.hf-orbit{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);align-items:center;margin-top:clamp(48px,7vw,100px)}
+.loop{position:relative;aspect-ratio:1;max-width:560px;width:100%;margin:0 auto}
+.loop .ring{position:absolute;inset:0;animation:hfSpin 72s linear infinite}
+.loop svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.loop .sat{position:absolute;inset:0;animation:hfSpin 9s cubic-bezier(.45,.05,.55,.95) infinite}
+.loop .sat i{position:absolute;left:50%;top:12%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 6px #2E44FF26}
+.loop .node{position:absolute;width:0;height:0}
+.loop .n1{left:50%;top:12%}.loop .n2{left:88%;top:50%}.loop .n3{left:50%;top:88%}.loop .n4{left:12%;top:50%}
+.loop .node b{position:absolute;left:0;top:0;transform:translate(-50%,-50%);animation:hfSpin 72s linear infinite reverse;
+  display:flex;align-items:center;gap:8px;white-space:nowrap;background:var(--white);border-radius:99px;padding:10px 16px;font-weight:600;font-size:clamp(14px,1.3vw,17px);
+  box-shadow:0 10px 30px -14px #0A0B0D59,0 0 0 1px #0A0B0D0D;transition:background .7s var(--ease),color .7s var(--ease),scale .7s var(--ease)}
+.loop .node i{font-family:var(--mono);font-style:normal;font-size:10px;color:var(--hmute)}
+.loop .node.on b{background:var(--hink);color:#fff;scale:1.08}
+.loop .node.on i{color:#8A8A92}
+.loop .core{position:absolute;left:50%;top:50%;width:48%;aspect-ratio:1;transform:translate(-50%,-50%)}
+.loop .core .orb-l{position:absolute;inset:0;filter:blur(clamp(16px,2.4vw,34px))}
+@keyframes hfSpin{to{rotate:360deg}}
+.steps-l{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.steps-l li{position:relative;display:grid;grid-template-columns:44px 1fr;gap:4px 12px;padding:16px 0;border-bottom:1px solid var(--line);opacity:.38;transition:opacity .7s var(--ease)}
+.steps-l li .mono{grid-row:span 2;padding-top:4px}
+.steps-l li b{font-family:Archivo,"Golos Text",sans-serif;font-size:clamp(19px,1.6vw,23px);letter-spacing:-.025em;font-weight:600}
+.steps-l li span:not(.mono){color:#55575D;font-size:15px;line-height:1.4}
+.steps-l li.on{opacity:1}
+.steps-l li::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--hink);transform:scaleX(0);transform-origin:left}
+.steps-l li.on::after{animation:hfStep var(--step,2.6s) linear forwards}
+.steps-l.paused li.on::after{animation-play-state:paused}
+@keyframes hfStep{to{transform:scaleX(1)}}
+.hf-urgent{display:grid;grid-template-columns:44px 1fr;gap:4px 12px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}
+.hf-urgent .mono{grid-row:span 2;padding-top:4px}
+.hf .hf-urgent .mono,.hf-urgent b{color:var(--hot)}
+.hf-urgent b{font-family:Archivo,"Golos Text",sans-serif;font-size:clamp(19px,1.6vw,23px);letter-spacing:-.025em;font-weight:600}
+.hf-urgent span:not(.mono){color:#55575D;font-size:15px;line-height:1.4}
+.hf-example{margin-top:clamp(28px,3vw,40px)}
+.hf-example .mono{margin:12px 0 0}
+.tick.lg{width:100%;max-width:none;min-height:0;font-size:clamp(22px,2.5vw,36px)}
+.hf-example .tick.lg{min-height:calc(3.24em + 1.35em)}
+.hf-hyp{margin-top:clamp(72px,9vw,140px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,64px)}
+.hf-hyp ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.hf-hyp li{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:20px 0;border-bottom:1px solid var(--line);font-size:clamp(17px,1.45vw,21px);line-height:1.45;letter-spacing:-.01em}
+.hf-hyp li .mono{padding-top:5px}
+
+/* phone rows with captions (AI chat, alerts, body map) */
+.alerts{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.2vw,32px);margin-top:clamp(48px,7vw,100px);align-items:start}
+.alerts figure{margin:0}
+.alerts figure:nth-child(even){margin-top:clamp(40px,6vw,96px)}
+.alerts figcaption{margin-top:18px;display:flex;flex-direction:column;gap:5px}
+.alerts figcaption b{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.alerts figcaption span:not(.mono){font-size:14.5px;color:#55575D;line-height:1.45}
+.hf-ink .alerts figcaption span:not(.mono){color:#A8A8AF}
+.arules{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:clamp(56px,7vw,100px)}
+.arules div{border:1px solid var(--line);border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-height:170px}
+.arules b{font-family:Archivo,"Golos Text",sans-serif;font-size:clamp(28px,2.6vw,40px);font-weight:600;letter-spacing:-.05em;line-height:1}
+.arules span:not(.mono){font-size:15px;line-height:1.4;color:#4A4C51}
+
+/* voice */
+.hf-voice{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:clamp(28px,6vw,110px);align-items:center;margin-top:clamp(80px,10vw,160px)}
+.hf-voice>.ph{width:100%}
+.hf-voice-w{display:flex;gap:clamp(24px,4vw,56px);margin-top:clamp(70px,8vw,110px);padding-bottom:clamp(60px,6vw,90px)}
+
+/* watch frame */
+.wch{position:relative;width:clamp(120px,13vw,200px);flex:none;margin:0}
+.wch.fl{animation:hfFloat 7s ease-in-out infinite;animation-delay:var(--fd,0s)}
+.wch .bd{position:absolute;left:17%;right:17%;height:46%;border-radius:clamp(14px,2vw,30px);z-index:0}
+.wch .bd.t{bottom:84%;background:linear-gradient(to top,#26262B 30%,#26262B00)}
+.wch .bd.b{top:84%;background:linear-gradient(to bottom,#26262B 30%,#26262B00)}
+.wch .cs{position:relative;z-index:1;background:linear-gradient(160deg,#3A3A40,#141416 55%);border-radius:28%/24%;padding:8%;box-shadow:0 40px 80px -30px #000000E6,inset 0 0 0 1px #FFFFFF14}
+.wch .cs img{display:block;width:100%;height:auto;border-radius:21%/17%}
+.wch .cr{position:absolute;z-index:2;right:-4.5%;top:24%;width:6%;height:15%;border-radius:3px;background:linear-gradient(90deg,#2A2A2F,#5A5A60)}
+.wch .sb{position:absolute;z-index:2;right:-2.5%;top:50%;width:3.5%;height:20%;border-radius:2px;background:#2E2E33}
+@keyframes hfFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+/* 05 how the AI talks */
+.voice{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:clamp(48px,6vw,88px)}
+.tick.wt{background:#fff;color:#0F0F12;min-height:calc(3.24em + 1.35em)}
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rules li{background:#17171B;border-radius:18px;padding:16px 18px;display:flex;gap:14px;align-items:baseline}
+.rules li .mono{flex:none;width:28px}
+.rules li span:not(.mono){font-size:16px;line-height:1.4}
+.type-spec{margin-top:clamp(56px,7vw,110px);display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.spec{border:1px solid #26262B;border-radius:22px;padding:20px 22px;display:flex;flex-direction:column;gap:18px;min-height:220px}
+.spec .s{margin-top:auto;line-height:1}
+.spec .s.a{font-family:Archivo,"Golos Text",sans-serif;font-weight:600;letter-spacing:-.05em;font-size:clamp(44px,5vw,76px)}
+.spec .s.m{font-family:var(--mono);font-size:clamp(17px,1.7vw,24px);text-transform:uppercase;letter-spacing:.04em}
+.spec .s.d{font-family:var(--dot);font-weight:900;font-size:clamp(40px,4.6vw,70px);text-transform:uppercase}
+.palette{display:grid;grid-template-columns:2fr 2fr 1fr 1fr;gap:8px;margin-top:8px}
+.sw{border-radius:22px;padding:16px 18px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.sw b{font-weight:600;font-size:17px}.hf .sw .mono{color:inherit;opacity:.7}
+
+/* 06 body state */
+.orb-l.alert i:nth-child(1){background:radial-gradient(circle closest-side,#FFC2A3,#FFC2A300)}
+.orb-l.alert i:nth-child(3){background:radial-gradient(circle closest-side,#FF7A59,#FF7A5900)}
+.orb-l.alert i:nth-child(5){background:radial-gradient(circle closest-side,#FF5B2E,#FF5B2E00)}
+.orb-l.learn{filter:saturate(.45)}
+.orb-l.learn i{animation-duration:22s}
+.orb-l.off{filter:grayscale(1);opacity:.55}
+.orb-l.off i{animation:none}
+.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:clamp(48px,6vw,88px)}
+.mood{background:var(--white);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.mood .box{aspect-ratio:1;position:relative;border-radius:16px;background:var(--paper);overflow:hidden;margin-bottom:6px}
+.mood .orb-l{position:absolute;inset:14%;filter:blur(clamp(14px,2vw,26px))}
+.mood .orb-l.learn{filter:blur(clamp(14px,2vw,26px)) saturate(.45)}
+.mood .orb-l.off{filter:blur(clamp(14px,2vw,26px)) grayscale(1)}
+.mood b{font-size:19px;letter-spacing:-.02em;font-weight:600}
+.mood span{font-size:14.5px;color:#55575D;line-height:1.4}
+
+/* 07 check-in */
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(16px,3vw,56px);align-items:center;max-width:820px;margin:clamp(48px,7vw,100px) auto 0}
+.pair .ph{width:100%}
+.pair .go{width:56px;height:56px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center}
+.pair .go svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cap3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,32px);margin-top:clamp(48px,6vw,80px)}
+.cap3 div{border-top:1px solid #26262B;padding-top:16px}
+.cap3 b{display:block;font-size:19px;font-weight:600;letter-spacing:-.02em;margin:8px 0 6px}
+.cap3 span:not(.mono){font-size:15px;color:#A8A8AF;line-height:1.45}
+.bm-head{margin-top:clamp(96px,12vw,180px);padding-top:clamp(40px,5vw,64px);border-top:1px solid #26262B}
+.bm-head>.mono{display:block;margin-bottom:18px}
+.bm-tag i{color:var(--hot)}
+.bm-shots{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1040px;margin-left:auto;margin-right:auto;margin-top:clamp(80px,10vw,150px)}
+.bm-shots figure:nth-child(even){margin-top:clamp(40px,6vw,96px)}
+
+/* 09 watch */
+.hf-watch{background:#0E0E10;color:#fff;overflow:hidden;color-scheme:dark}
+.hf-watch .wrap{z-index:2}
+.hf-watch .hf-p{color:#B0B1B8}.hf .hf-watch .mono{color:#8A8A92}
+.hf-watch .glow{position:absolute;left:50%;top:58%;width:min(120vw,1400px);aspect-ratio:2/1;transform:translate(-50%,-50%);opacity:.45}
+.hf-watch .glow .orb-l{position:absolute;inset:0;filter:blur(clamp(30px,5vw,70px))}
+.watches{display:flex;justify-content:center;align-items:center;gap:clamp(10px,2.4vw,40px);margin-top:clamp(60px,9vw,130px)}
+.watches .wch{width:clamp(110px,13vw,200px)}
+.watches .wch.big{width:clamp(140px,17vw,260px)}
+.watches figcaption{position:absolute;left:-20%;right:-20%;top:calc(100% + clamp(40px,6vw,90px));text-align:center;display:flex;flex-direction:column;gap:4px;z-index:3}
+.watches figcaption b{font-size:16px;font-weight:600}
+.watches figcaption span:not(.mono){font-size:13.5px;color:#A8A8AF;line-height:1.35}
+.watch-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,32px);margin-top:clamp(170px,17vw,260px)}
+.watch-notes div{border-top:1px solid #26262B;padding-top:16px}
+.watch-notes b{display:block;font-size:19px;font-weight:600;letter-spacing:-.02em;margin:8px 0 6px}
+.watch-notes span:not(.mono){font-size:15px;color:#A8A8AF;line-height:1.45}
+
+/* 10 surfaces */
+.eco{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.6vw,20px);margin-top:clamp(56px,7vw,110px)}
+.eco .line{position:absolute;left:10%;right:10%;top:clamp(90px,10vw,150px);height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 12px)}
+.eco .line i{position:absolute;top:-5px;left:0;width:12px;height:12px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 6px #2E44FF26;animation:hfTravel 6s cubic-bezier(.45,.05,.55,.95) infinite}
+@keyframes hfTravel{0%{left:0;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:calc(100% - 12px);opacity:0}}
+.eco .st{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.eco .th{height:clamp(180px,20vw,300px);display:flex;align-items:center;justify-content:center;width:100%}
+.eco .th .ph{width:clamp(96px,9.5vw,140px);border-radius:clamp(18px,2vw,26px);padding:4px}
+.eco .th .ph img{border-radius:clamp(15px,1.7vw,22px)}
+.eco .th .wch{width:clamp(80px,8vw,120px)}
+.eco .band{width:clamp(56px,5vw,76px);aspect-ratio:1/2.3;border-radius:999px;background:linear-gradient(160deg,#3A3A40,#121214);position:relative;box-shadow:0 30px 60px -24px #0F0F1299}
+.eco .band::after{content:"";position:absolute;left:24%;right:24%;top:38%;bottom:38%;border-radius:999px;background:radial-gradient(circle at 40% 35%,#fff,#C9B8FF 40%,#2E44FF 100%);opacity:.85}
+.eco b{font-size:17px;font-weight:600;letter-spacing:-.015em}
+.eco span:not(.mono){font-size:14px;color:#55575D;line-height:1.4;max-width:22ch}
+
+/* 11 safety */
+.safe{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:center}
+.safe ol{list-style:none;margin:clamp(32px,4vw,56px) 0 0;padding:0;counter-reset:r}
+.safe li{counter-increment:r;display:grid;grid-template-columns:44px 1fr;gap:12px;padding:14px 0;border-top:1px solid #FFFFFF4D;font-size:clamp(16px,1.3vw,18px);line-height:1.4}
+.safe li::before{content:counter(r,decimal-leading-zero);font-family:var(--mono);font-size:11px;padding-top:4px;opacity:.8}
+.safe .ph{max-width:340px;margin:0 auto;width:100%;box-shadow:0 50px 100px -40px #7A1E00}
+
+/* 12 family */
+.split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:center}
+.split .ph{max-width:340px;width:100%;margin:0 auto}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:clamp(32px,4vw,56px)}
+.lv{background:var(--white);border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.lv .bar{height:6px;border-radius:3px;background:#ECECE7;overflow:hidden;margin-bottom:10px}
+.lv .bar i{display:block;height:100%;background:var(--hink);border-radius:3px}
+.lv b{font-size:18px;font-weight:600;letter-spacing:-.02em}
+.lv span{font-size:14.5px;color:#55575D;line-height:1.4}
+
+/* 13 states */
+.hf-states{padding-bottom:clamp(56px,7vw,100px)}
+.strip{display:flex;gap:clamp(14px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding:8px max(var(--gutter),calc((100vw - var(--max)) / 2 + var(--gutter))) 40px;margin-top:clamp(48px,6vw,88px);scrollbar-width:thin;overscroll-behavior-x:contain}
+.strip figure{flex:0 0 clamp(200px,22vw,290px);scroll-snap-align:center;margin:0}
+.strip figcaption{margin-top:14px;display:flex;flex-direction:column;gap:4px}
+.strip figcaption b{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.strip .ph{box-shadow:0 30px 50px -30px #0A0B0D66}
+
+/* 14 system */
+.sys{margin-top:clamp(48px,6vw,88px);border-radius:22px;overflow:hidden;background:#E7E7E2}
+.sys+.sys{margin-top:12px}
+.sys img{display:block;width:100%;height:auto}
+.sys-notes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.sys-notes div{background:var(--white);border-radius:22px;padding:16px 18px}
+.sys-notes b{display:block;font-family:Archivo,"Golos Text",sans-serif;font-size:clamp(28px,2.6vw,40px);font-weight:600;letter-spacing:-.05em;line-height:1;margin-bottom:8px}
+.sys-notes span{font-size:14.5px;color:#55575D;line-height:1.4}
+.hf-rules{list-style:none;margin:clamp(40px,5vw,72px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,36px)}
+.hf-rules li{padding-top:14px;border-top:1px solid var(--line);font-size:15.5px;line-height:1.45;color:#3C3E43}
+
+/* 15 every screen: two tilted rows that drift in opposite directions */
+.hf-wall{background:#0E0E10;color:#fff;overflow:hidden;position:relative;padding:clamp(80px,11vw,170px) 0 clamp(60px,8vw,120px)}
+.hf .hf-wall .mono{color:#8A8A92}
+.hf-wall .ttl{position:relative;z-index:3;text-align:center;font-family:Archivo,"Golos Text",sans-serif;font-weight:600;letter-spacing:-.055em;line-height:.92;font-size:clamp(48px,9vw,150px);margin:0}
+.hf-wall .ttl span{display:block;color:#5A5A62;font-size:.62em;letter-spacing:-.045em}
+.rows{margin-top:clamp(48px,7vw,100px);transform:rotate(-7deg) scale(1.12);display:flex;flex-direction:column;gap:clamp(14px,2vw,28px)}
+.rw-l{display:flex;align-items:center;gap:clamp(14px,2vw,28px);width:max-content;animation:hfMarq 90s linear infinite}
+.rw-l.r{animation-direction:reverse;animation-duration:105s}
+.rw-l img{width:clamp(130px,13vw,210px);height:auto;border-radius:clamp(20px,2vw,32px);display:block;box-shadow:0 30px 60px -30px #000000E6}
+.rw-l img.w{width:clamp(100px,10vw,160px)}
+@keyframes hfMarq{to{transform:translateX(-50%)}}
+.hf-wall:hover .rw-l{animation-play-state:paused}
+
+/* 16 before / after */
+.ba{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:8px;margin-top:clamp(48px,6vw,88px)}
+.ba .old,.ba .new{border-radius:22px;overflow:hidden;position:relative;background:var(--white)}
+.ba .old img{width:100%;height:100%;object-fit:cover;object-position:left center;display:block}
+.ba .new{display:flex;align-items:center;justify-content:center;padding:clamp(24px,3vw,48px);background:var(--paper);border:1px solid var(--line)}
+.ba .new .ph{width:min(300px,80%)}
+.ba .lbl{position:absolute;left:16px;top:16px;background:var(--white);border-radius:999px;padding:6px 12px;z-index:2}
+.ba-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.ba-notes div{border:1px solid var(--line);border-radius:22px;padding:16px 18px;font-size:15px;line-height:1.45;color:#4A4C51}
+.ba-notes b{display:block;color:var(--hink);font-weight:600;margin-bottom:4px}
+
+/* motion sleeps offscreen: every looping animation in a [data-anim] block pauses until it is in view */
+.hf [data-anim]:not(.run) .ring,.hf [data-anim]:not(.run) .sat,.hf [data-anim]:not(.run) .node b,.hf [data-anim]:not(.run) .orb-l i,
+.hf [data-anim]:not(.run) .wch,.hf [data-anim]:not(.run) .line i,.hf [data-anim]:not(.run) .rw-l{animation-play-state:paused}
+.hf-orbit:not(.run) .orb-l i{animation-play-state:paused}
 @media (max-width:1000px){
   .hf-ann{grid-template-columns:1fr 1fr;gap:28px 24px}
   .hf-ann .ph{grid-column:1/-1;grid-row:1;width:min(68vw,320px);justify-self:center;margin-bottom:24px}
@@ -539,51 +741,62 @@ a.card:hover .btn,a.btn:hover{background:var(--lime);color:var(--ink);box-shadow
 @media (max-width:900px){
   .hf-intro{grid-template-columns:1fr;align-items:start}
   .hf-facts{grid-template-columns:1fr 1fr}
-  .hf-stage{height:auto;padding-bottom:72px}
+  .hf-stage{height:auto;padding-bottom:72px;flex-direction:column;align-items:center}
   .hf-hero-ph{width:min(66vw,300px)}
   .hf-side{display:none}
-  .hf-stage{flex-direction:column;align-items:center}
   .hf-tick-float{position:relative;left:auto;bottom:auto;margin:-64px 0 0 max(14px,calc(50% - min(33vw,150px) - 24px));align-self:flex-start}
   .tick{font-size:16px}
-  .hf-three,.hf-rules,.hf-val{grid-template-columns:1fr}
+  .tick.lg{font-size:clamp(19px,5vw,26px)}
+  .hf-three,.hf-rules,.hf-val,.cap3,.watch-notes,.type-spec,.levels,.ba-notes{grid-template-columns:1fr}
   .hf-rules{gap:0}.hf-rules li{padding:14px 0}
-  .hf-loop{grid-template-columns:1fr 1fr}
-  .hf-loop li{min-height:0}.hf-loop li b{margin-top:16px}.hf-loop li::after{display:none}
+  .hf-gaps,.moods,.arules,.sys-notes{grid-template-columns:1fr 1fr}
+  .gap{min-height:0}.gap b{margin-top:16px}
+  .hf-orbit,.hf-voice,.voice,.split,.safe,.ba{grid-template-columns:1fr}
+  .ba .old img{height:auto}
+  .loop{max-width:420px}
   .hf-hyp{grid-template-columns:1fr}
-  .hf-duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-  .hf-duo figure:nth-child(2){margin-top:48px}
-  .hf-duo figcaption{font-size:14px}
+  .alerts{grid-template-columns:1fr 1fr}.alerts figure:nth-child(even){margin-top:48px}
+  .bm-shots{grid-template-columns:1fr 1fr}.bm-shots figure:nth-child(3){grid-column:1/-1;width:calc(50% - 8px);justify-self:center;margin-top:0}
+  .hf-voice>.ph{max-width:300px;margin:0 auto}.hf-voice-w{justify-content:center}
+  .pair{grid-template-columns:1fr 1fr}.pair .go{display:none}
   .bm{grid-template-columns:1fr}.bm-stage{height:min(120vw,560px)}
   .bm-tag{font-size:12.5px;padding:6px 8px 5px;gap:7px;transform:translate(16px,-50%)}
-  .hf-glance{gap:28px;padding:40px 16px}
-  .hf-glance>.ph{width:min(52vw,260px)}
-  .wch{width:min(30vw,140px)}
+  .watches{flex-wrap:wrap;row-gap:150px}.watches .wch,.watches .wch.big{width:clamp(110px,34vw,170px)}
+  .watch-notes{margin-top:160px}
+  .eco{grid-template-columns:1fr 1fr;row-gap:40px}.eco .line{display:none}.eco .st:last-child{grid-column:span 2}
+  .palette{grid-template-columns:1fr 1fr}
+  .hf-chart figcaption{grid-template-columns:1fr 1fr 1fr}
+  .hf-chart figcaption>.mono{grid-column:1/-1}
   .hf-met .row{grid-template-columns:1fr auto;gap:6px 16px}
   .hf-met .row b{grid-column:1}.hf-met .row em{grid-column:2;grid-row:1}
   .hf-met .row span:not(.mono){grid-column:1/-1}
   .hf-met .row.hd span:nth-child(2){display:none}
 }
 @media (max-width:560px){
-  .hf-sys{overflow-x:auto;padding:10px}.hf-sys img{min-width:620px}
+  .sys{overflow-x:auto}.sys img{min-width:640px}
   .hf-before img{max-width:420px}
-  .hf-facts{grid-template-columns:1fr}
-  .hf-loop{grid-template-columns:1fr}
+  .hf-facts,.hf-gaps,.arules,.sys-notes,.hf-loop{grid-template-columns:1fr}
   .hf-ann{grid-template-columns:1fr}
-  .hf-duo{grid-template-columns:1fr;justify-items:center}
-  .hf-duo figure{width:min(76vw,300px)}
-  .hf-duo figure:nth-child(2){margin-top:24px}
-  .hf-glance{flex-direction:column}
-  .hf-wr{flex-direction:row;gap:20px}
+  .loop .node b{padding:8px 12px;font-size:13px}
+  .alerts{gap:14px}
+  .alerts figcaption b{font-size:15px}.alerts figcaption span:not(.mono){font-size:13.5px}
+  .hf-chart figcaption{grid-template-columns:1fr}
+  .hf-chart figcaption div{flex-direction:row;align-items:baseline;gap:12px}
+  .hf-chart figcaption b{min-width:3.6em}
   .wch{width:min(36vw,150px)}
+  .hf-wall .ttl span{font-size:.7em}
 }
 @media (prefers-reduced-motion:reduce){
-  .orb-l i,.tick .c,.hf-loop li.on::before{animation:none}
-  .hf-chart .bars b,.hf-chart .six,.hf-chart figcaption,.hf-loop li,.hf-loop li span{transition:none}
+  .orb-l i,.tick .c,.loop .ring,.loop .sat,.loop .node b,.wch.fl,.eco .line i,.rw-l,.steps-l li.on::after{animation:none}
+  .hf-chart .bars b,.hf-chart .six,.hf-chart figcaption,.steps-l li,.loop .node b{transition:none}
+  .steps-l li{opacity:1}
   .hf [data-rv]{opacity:1;transform:none;transition:none}
+  .hf-w{background-size:100% 100%,100% 100%}
 }
 /* Healthify + Kolesa: the top bar takes the new home look while these cases are open (scoped, the home and other cases are untouched) */
 html:has(:is(#healthify,#kolesa).on),html:has(:is(#healthify,#kolesa).on) body{background:#F6F5F1}
 html[lang=ru] .hf .tick{width:18ch}
+html[lang=ru] .hf .tick.lg{width:100%}
 /* ================= KOLESA CASE: an audit notebook. Real screens, a few red marks, then decisions with hypotheses ================= */
 .kl{--k-ink:#0A0B0D;--k-paper:#F6F5F1;--k-line:#DCDCD5;--k-mute:#7D828B;--k-dark:#0E0E10;--k-dl:#26262B;--k-soft:#B8BCC4;--k-blue:#2E7DFF;--k-red:#E5482D;--ease:cubic-bezier(.16,1,.3,1);background:var(--k-paper);color:var(--k-ink);font-family:var(--body)}
 .kl [data-rv]{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
@@ -752,6 +965,33 @@ html[lang=ru] .hf .tick{width:18ch}
 .kl-next .mono{color:var(--k-mute)}
 .kl-next b{font-weight:700;letter-spacing:-.04em;font-size:clamp(34px,4.6vw,64px);transition:transform .5s var(--ease)}
 .kl-next:hover b{transform:translateX(-8px)}
+/* more screens: live app row, before/after pairs, the whole deal strip */
+.kl-rowk{margin-top:clamp(48px,6vw,80px)}
+.kl-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-bottom:clamp(24px,3vw,40px)}
+.kl-row figure,.kl-pair figure{margin:0;min-width:0}
+.kl-row figcaption,.kl-pair figcaption{margin-top:14px;display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.4}
+.kl-row figcaption b,.kl-pair figcaption b{font-weight:600}
+.kl-row figcaption span{color:var(--k-mute)}
+.kl-pairs{display:grid;gap:clamp(56px,7vw,96px)}
+.kl-pair{display:grid;grid-template-columns:minmax(0,260px) auto minmax(0,260px);justify-content:center;align-items:center;gap:clamp(20px,4vw,64px)}
+.kl-pk{grid-column:1/-1;margin:0;color:var(--k-mute)!important;text-align:center}
+.kl-pair figcaption span{color:var(--k-soft)}
+.kl-pair .kl-ph{border-radius:clamp(16px,2vw,28px);box-shadow:0 30px 70px -30px #000,0 0 0 1px #ffffff1a}
+.kl-bef .kl-ph img{opacity:.75}
+.kl-all .wrap{position:relative}
+.kl-strip{list-style:none;margin:clamp(48px,6vw,80px) 0 0;padding:0 max(var(--gutter),calc((100vw - var(--max))/2 + var(--gutter))) 24px;scroll-padding-inline:max(var(--gutter),calc((100vw - var(--max))/2 + var(--gutter)));display:flex;gap:clamp(18px,2.2vw,32px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;overscroll-behavior-x:contain}
+.kl-strip li{flex:0 0 clamp(200px,19vw,260px);scroll-snap-align:start;min-width:0}
+.kl-strip li>.kl-ph{border-radius:clamp(18px,2vw,30px)}
+.kl-strip p{margin:16px 0 0;display:grid;grid-template-columns:26px 1fr;gap:2px 6px;font-size:14px;line-height:1.4}
+.kl-strip p i{font-style:normal;font-size:11px;color:var(--k-mute);grid-row:span 2;padding-top:3px}
+.kl-strip p b{font-weight:600}
+.kl-strip p span{color:var(--k-mute)}
+@media (max-width:900px){
+  .kl-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:calc(var(--gutter) * -1);margin-right:calc(var(--gutter) * -1);padding:0 var(--gutter) 12px;scroll-padding-inline:var(--gutter)}
+  .kl-row figure{flex:0 0 46vw;scroll-snap-align:start}
+  .kl-pair{grid-template-columns:1fr 1fr;gap:16px}.kl-pair .kl-arr{display:none}
+  .kl-strip li{flex-basis:56vw}
+}
 html[lang=ru] :is(.kl-h1,.kl-h2,.kl-goal){letter-spacing:-.02em;word-spacing:.04em}
 @media (max-width:1100px){
   .kl-redo{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.kl-why{grid-column:1/-1;max-width:none}
@@ -1069,6 +1309,41 @@ html[lang=ru] :is(.kl-h1,.kl-h2,.kl-goal){letter-spacing:-.02em;word-spacing:.04
   .idv-bets .row.in .idv-arr,.idv-goals li.in .idv-up,.idv-tours.run .idv-pin::after,.idv-pin.pop,.idv-news li.fresh,.idv-row{animation:none}
   .idv-filt .idv-t,.idv-news li{transition:none}
 }
+/* more screens: desktop strip, component kit, mobile flow */
+.idv-sub{margin:clamp(72px,9vw,128px) 0 0;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
+.idv-strip{list-style:none;margin:24px 0 0;padding:0 max(var(--gutter),calc((100vw - var(--max))/2 + var(--gutter))) 20px;scroll-padding-inline:max(var(--gutter),calc((100vw - var(--max))/2 + var(--gutter)));display:flex;gap:clamp(16px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#333 transparent;overscroll-behavior-x:contain}
+.idv-strip li{flex:0 0 clamp(280px,40vw,560px);scroll-snap-align:start;min-width:0}
+.idv-strip img{display:block;width:100%;height:auto}
+.idv-strip p{margin:14px 0 0;display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.45}
+.idv-strip p b{font-family:var(--pix);font-weight:700;text-transform:uppercase;font-size:12px;color:var(--tx)}
+.idv-strip p span{color:var(--mu)}
+.idv-kith{margin:clamp(88px,11vw,150px) 0 0}
+.idv-kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(16px,2vw,28px);margin-top:clamp(32px,4vw,56px);align-items:start}
+.idv-kit figure{margin:0;min-width:0}
+.idv-kit figure.w2{grid-column:span 2}.idv-kit figure.w3{grid-column:1/-1}
+.idv-kit .pic{background:#0F0F0F;border:1px solid var(--ln);padding:clamp(14px,2vw,24px);display:grid;place-items:center}
+.idv-kit .pic>img{display:block;max-width:100%;height:auto}
+.idv-kit figure.tall .pic>img{max-height:300px;width:auto}
+.idv-kit figure.w3 .pic>img{max-width:min(100%,820px)}
+.idv-acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:18px 0}
+.idv-acts img{display:block;height:36px;width:auto}
+.idv-kit figcaption{margin-top:12px;display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.45}
+.idv-kit figcaption b{font-family:var(--pix);font-weight:700;text-transform:uppercase;font-size:12px}
+.idv-kit figcaption span{color:var(--mu)}
+.idv-phrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.6vw,40px);margin-top:28px}
+.idv-phrow figure{margin:0;min-width:0}
+.idv-phrow .idv-ph{width:min(100%,240px);border-radius:34px;padding:6px}
+.idv-phrow .idv-ph .scr{border-radius:29px}
+.idv-phrow .scr img{display:block;width:100%;height:auto}
+.idv-phrow figcaption{margin:16px auto 0;width:min(100%,240px);display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.45}
+.idv-phrow figcaption b{font-family:var(--pix);font-weight:700;text-transform:uppercase;font-size:12px}
+.idv-phrow figcaption span{color:var(--mu)}
+@media (max-width:1000px){.idv-kit{grid-template-columns:1fr 1fr}.idv-kit figure.w2,.idv-kit figure.w3{grid-column:1/-1}}
+@media (max-width:760px){
+  .idv-strip li{flex-basis:82vw}
+  .idv-kit{grid-template-columns:1fr}
+  .idv-phrow{grid-template-columns:1fr 1fr;row-gap:36px}
+}
 /* ================= AEZAKMISO CASE: the product's own skin, calmed down =================
    Near-black surfaces, one orange (#FF4D29) for the hero and the action. Big screenshots, short captions. */
 @font-face{font-family:"Golos Text";src:url("fonts/golos-text-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
@@ -1231,6 +1506,39 @@ html[lang=ru] :is(.kl-h1,.kl-h2,.kl-goal){letter-spacing:-.02em;word-spacing:.04
 .aso-btn.ghost{background:transparent;border:1px solid var(--ln2);color:var(--tx)}
 .aso-btn .arr{width:14px;height:14px}
 
+/* solution: four more screens, two by two */
+.aso-more{margin-top:clamp(96px,12vw,176px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,6vw,88px) clamp(20px,2.6vw,40px)}
+.aso-more-k{grid-column:1/-1;margin:0;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.aso-mi{margin:0;min-width:0}
+.aso-mi .aso-br img{display:block;width:100%;height:auto}
+.aso-mi figcaption{display:flex;flex-direction:column;gap:6px;margin-top:18px}
+.aso-mi figcaption .mono{font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.aso-mi figcaption b{font-size:clamp(18px,1.5vw,22px);font-weight:600;letter-spacing:-.01em}
+.aso-mi figcaption span:last-child{font-size:15px;line-height:1.5;color:#AEB5BB;max-width:46ch}
+/* every screen: a sideways strip of full-length screens */
+.aso-strip-sec{padding-top:0}
+.aso-strip{list-style:none;margin:clamp(48px,6vw,80px) 0 0;padding:0 max(var(--gutter),calc((100vw - var(--max))/2 + var(--gutter))) 20px;scroll-padding-inline:max(var(--gutter),calc((100vw - var(--max))/2 + var(--gutter)));display:flex;gap:clamp(16px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#353B40 transparent;overscroll-behavior-x:contain}
+.aso-strip li{flex:0 0 clamp(240px,24vw,340px);scroll-snap-align:start;min-width:0}
+.aso-strip .aso-br{box-shadow:0 30px 60px -36px rgba(0,0,0,.9)}
+.aso-strip .aso-br .bar{height:24px;padding:0 10px}.aso-strip .aso-br .bar i{width:7px;height:7px}
+.aso-strip .vp{aspect-ratio:auto;height:clamp(380px,38vw,540px);overflow:hidden;background:var(--bg)}
+.aso-strip .vp img{display:block;width:100%;height:auto}
+.aso-strip p{margin:14px 0 0;display:grid;grid-template-columns:28px 1fr;gap:2px 8px;font-size:14px;line-height:1.45}
+.aso-strip p i{font-style:normal;font-size:11px;color:var(--mu);grid-row:span 2;padding-top:3px}
+.aso-strip p b{font-weight:600;font-size:15px}
+.aso-strip p span{color:var(--mu)}
+.aso-strip:focus-visible{outline-offset:-2px}
+/* evolution: four versions of the same screen */
+.aso-ev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,24px);margin-top:clamp(48px,6vw,88px)}
+.aso-ev figure{margin:0;min-width:0}
+.aso-ev .aso-br{border-radius:10px}
+.aso-ev img{display:block;width:100%;height:auto}
+.aso-ev figcaption{display:grid;grid-template-columns:28px 1fr;gap:2px 8px;margin-top:16px;font-size:14px;line-height:1.45}
+.aso-ev figcaption i{font-style:normal;font-size:11px;color:var(--mu);grid-row:span 2;padding-top:3px}
+.aso-ev figcaption b{font-weight:600;font-size:15px}
+.aso-ev figcaption span{color:var(--mu)}
+@media (max-width:1000px){.aso-ev{grid-template-columns:1fr 1fr;row-gap:36px}}
+@media (max-width:760px){.aso-more{grid-template-columns:1fr;gap:56px}.aso-strip li{flex-basis:72vw}.aso-strip .vp{height:440px}}
 @media (max-width:1000px){
   .aso-lbl,.aso-body{grid-column:1/-1}
   .aso-body{margin-top:20px}
@@ -1457,9 +1765,10 @@ html[lang=ru] .aso-title .sub{font-size:clamp(28px,4.2vw,64px)}
 .arc-c .k{font:11px "Martian Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
 .arc-c h2{font-size:54px;line-height:1.04;font-weight:600;letter-spacing:-.03em;margin:18px 0 0}
 .arc-c p{font-size:16px;line-height:1.5;color:var(--mu);margin:18px 0 44px}
-.arc-c .btn{background:#fff;color:#111;border-radius:12px;padding:13px 22px;font-size:14px;font-weight:600}
-.jk .arc-c a.btn{transition:background .25s ease,color .25s ease;cursor:pointer}
-.jk .arc-c a.btn:hover{background:#E63323;color:#fff;box-shadow:none;transform:none}
+.arc-c .btn{background:var(--r);color:#fff;border-radius:12px;padding:13px 22px;font-size:14px;font-weight:600}
+.jk .arc-c a.btn,.jk .arc-head .cta,.jk-btn:not(.ghost){transition:background .25s ease,color .25s ease;cursor:pointer}
+.jk .arc-c a.btn:hover,.jk .arc-head .cta:hover,.jk-btn:not(.ghost):hover{background:#fff;color:#111;box-shadow:none;transform:none}
+.jk .arc-head .cta:hover i{background:var(--r)}
 .arc-wa{position:absolute;right:40px;bottom:40px;width:64px;height:64px;border-radius:50%;background:#1f1f22;border:1px solid rgba(255,255,255,.16);display:grid;place-items:center;font-weight:600;font-size:15px;z-index:2}
 .arc-sc{position:absolute;left:40px;bottom:40px;font:11px "Martian Mono",monospace;letter-spacing:.1em;color:var(--mu);text-transform:uppercase}
 /* toc */
@@ -1590,9 +1899,19 @@ html[lang=ru] .aso-title .sub{font-size:clamp(28px,4.2vw,64px)}
 .jk-full img{display:block;width:100%;max-width:none;height:auto;aspect-ratio:800/1449}
 .jk-fine{color:var(--mu);font-size:14px;margin:32px 0 0;line-height:1.5;max-width:760px}
 .jk-end{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
-.jk-btn{display:inline-flex;align-items:center;gap:12px;background:#fff;color:#111;text-decoration:none;border-radius:12px;padding:15px 22px;font-weight:600}
+.jk-btn{display:inline-flex;align-items:center;gap:12px;background:var(--r);color:#fff;text-decoration:none;border-radius:12px;padding:15px 22px;font-weight:600}
 .jk-btn.ghost{background:none;color:#fff;border:1px solid rgba(255,255,255,.25)}
 .jk-btn .arr{width:12px;height:10px;fill:currentColor}
+/* sections strip */
+.jk-strip{list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:0 max(var(--gutter),calc((100vw - var(--max))/2 + var(--gutter))) 20px;scroll-padding-inline:max(var(--gutter),calc((100vw - var(--max))/2 + var(--gutter)));display:flex;gap:clamp(16px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;overscroll-behavior-x:contain}
+.jk-strip li{flex:0 0 clamp(300px,36vw,520px);scroll-snap-align:start;min-width:0}
+.jk-strip .jk-br{margin-top:0;border-radius:12px}
+.jk-strip img{display:block;width:100%;height:auto}
+.jk-strip p{margin:14px 0 0;display:grid;grid-template-columns:30px 1fr;gap:2px 8px;font-size:15px;line-height:1.45}
+.jk-strip p i{font-style:normal;font-size:11px;color:var(--mu);grid-row:span 2;padding-top:3px}
+.jk-strip p b{font-weight:600}
+.jk-strip p span{color:var(--mu)}
+@media (max-width:900px){.jk-strip li{flex-basis:82vw}}
 html[lang=ru] .jk-h{max-width:17em}
 @media (max-width:900px){
  .jk-hgrid,.jk-two{grid-template-columns:1fr}
@@ -1609,7 +1928,7 @@ html[lang=ru] .jk-h{max-width:17em}
 /* ================= HOME (v3): one role up front, results early, real products first, calm motion =================
    Top: a short intro, then the work: a slider with one case per screen (or a grid of all five), every slide a link to its case.
    Below it everything is plain document flow: results, experience, contact. Sections fade up once. */
-#home{--hm-bg:#F6F5F1;--hm-ink:#0A0B0D;--hm-tx:#26282C;--hm-mu:#6B6D72;--hm-line:#0A0B0D1A;background:var(--hm-bg);color:var(--hm-ink);font-family:"Golos Text","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+#home{--hm-ease:cubic-bezier(.2,.7,.2,1);--hm-bg:#F6F5F1;--hm-ink:#0A0B0D;--hm-tx:#26282C;--hm-mu:#6B6D72;--hm-line:#0A0B0D1A;background:var(--hm-bg);color:var(--hm-ink);font-family:"Golos Text","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 html.is-home,html.is-home body{background:#F6F5F1}
 html.is-home .contact,html.is-home .foot{display:none}
 .brand .av{width:28px;height:28px;border-radius:8px;background:var(--lime);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;flex:none}
@@ -1629,8 +1948,12 @@ html.is-home .nav .wrap>*{pointer-events:auto}
 #home .hm-hero-txt h1{font-size:clamp(34px,3.5vw,52px);line-height:1.04;letter-spacing:-.04em;max-width:14em}
 html[lang=ru] #home .hm-hero-txt h1{font-size:clamp(28px,2.75vw,40px);max-width:none}
 .hm-hero-txt p{margin:0;max-width:30em;font-size:clamp(16px,1.2vw,18px);line-height:1.5;color:var(--hm-tx);padding-bottom:.25em}
-.js .hm-hero-txt>*{opacity:0;transform:translateY(14px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
-.js .hm-hero-txt>:nth-child(2){transition-delay:.08s} .js .hm-hero-txt>:nth-child(3){transition-delay:.16s}
+/* motion on home: one easing (--hm-ease), 300–700 ms, transform and opacity only, each thing plays once per page load */
+.js .hm-hero-txt>*{opacity:0;transform:translateY(16px);transition:opacity .7s var(--hm-ease),transform .7s var(--hm-ease)}
+.js .hm-hero-txt>:nth-child(2){transition-delay:.07s} .js .hm-hero-txt>:nth-child(3){transition-delay:.14s}
+/* accent: a small lime dot before the role */
+#home .hm-hero-txt>.hm-mono{display:flex;align-items:center;gap:10px}
+#home .hm-hero-txt>.hm-mono::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 1px #0A0B0D26;flex:none}
 #home.hm-ready .hm-hero-txt>*{opacity:1;transform:none}
 #home.hm-instant .hm-hero-txt>*{transition:none}
 @media (max-width:860px){
@@ -1643,7 +1966,10 @@ html[lang=ru] #home .hm-hero-txt h1{font-size:clamp(28px,2.75vw,40px);max-width:
 .hx-head h2{font-size:clamp(36px,4.4vw,64px);margin-top:14px;max-width:15em}
 .hx-head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap}
 .hx-head-row p{font-size:18px;line-height:1.45;color:var(--hm-tx);max-width:24em}
-.js #home [data-rv]{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js #home [data-rv]{opacity:0;transform:translateY(20px);transition:opacity .7s var(--hm-ease),transform .7s var(--hm-ease)}
+/* during the intro the work bar and the slider follow the text instead of starting with it */
+.js #home:not(.hm-played) #work>.hx-wbar[data-rv]{transition-delay:.2s}
+.js #home:not(.hm-played) #work>.hx-track[data-rv]{transition-delay:.28s}
 .js #home [data-rv].in{opacity:1;transform:none}
 #home.hm-instant [data-rv]{transition:none!important}
 
@@ -1720,21 +2046,28 @@ html[lang=ru] #home .hm-hero-txt h1{font-size:clamp(28px,2.75vw,40px);max-width:
 .rz-link{align-self:flex-start;margin-top:22px;font-size:15px;font-weight:600;color:var(--hm-ink);text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:1px}
 .rz-link:hover{opacity:.7}
 
-/* motion: only with JS and only once; .go is set per hero and per small result as each comes into view */
+/* motion: only with JS and only once; .go is set per hero and per small result as each comes into view.
+   Numbers rise in (no counting, so nothing reflows), bars grow from the left, squares and dots fade in one after another. */
+.js .rz-ch .rz-num{opacity:0;transform:translateY(14px)}
+.js .rz-ch .go .rz-num{opacity:1;transform:none;transition:opacity .6s var(--hm-ease) .1s,transform .6s var(--hm-ease) .1s}
 .js .rz-ch .rz-fill,.js .rz-ch .rz-m1{transform:scaleX(0)}
 .js .rz-ch .rz-bar.shrink .rz-fill{transform:scaleX(2)}
-.js .rz-ch .rz-mini>.rz-dots,.js .rz-ch .rz-row>:is(.rz-dots,.rz-sq){clip-path:inset(0 100% 0 0)}
-.rz-ch .go .rz-fill,.rz-ch .go .rz-m1{transform:none;transition:transform 1.2s cubic-bezier(.2,.7,.2,1) .25s}
-.rz-ch .go .rz-bar+.rz-bar .rz-fill{transition-delay:.4s}
-.rz-ch .go .rz-bar+.rz-bar+.rz-bar .rz-fill{transition-delay:.55s}
-.rz-ch .go .rz-m1{transition-delay:.45s}
-.js .rz-ch .go.rz-mini>.rz-dots,.js .rz-ch .go .rz-row>:is(.rz-dots,.rz-sq){clip-path:inset(0 0 0 0);transition:clip-path 1s steps(var(--c)) .25s}
-.js .rz-ch .go .rz-bar.shrink .rz-fill{transform:none}
-.js .rz-ch .go .rz-row+.rz-row>:is(.rz-dots,.rz-sq){transition-delay:.6s}
+.js .rz-ch .go .rz-fill,.js .rz-ch .go .rz-m1{transform:none;transition:transform .7s var(--hm-ease) .2s}
+.js .rz-ch .go .rz-bar+.rz-bar .rz-fill{transition-delay:.32s}
+.js .rz-ch .go .rz-bar+.rz-bar+.rz-bar .rz-fill{transition-delay:.44s}
+.js .rz-ch .go .rz-m1{transition-delay:.35s}
+.js .rz-ch :is(.rz-mini>.rz-dots,.rz-row>.rz-dots){opacity:0;transform:translateX(-10px)}
+.js .rz-ch .go :is(.rz-mini>.rz-dots,.rz-row>.rz-dots){opacity:1;transform:none;transition:opacity .6s var(--hm-ease) .2s,transform .6s var(--hm-ease) .2s}
+.js .rz-ch .go .rz-row+.rz-row>.rz-dots{transition-delay:.34s}
+.js .rz-ch .rz-row>.rz-sq i{opacity:0;transform:scale(.6)}
+.js .rz-ch .go .rz-row>.rz-sq i{opacity:1;transform:none;transition:opacity .4s var(--hm-ease),transform .4s var(--hm-ease);transition-delay:calc(.2s + var(--k,0)*35ms)}
+.js .rz-ch .go .rz-row+.rz-row>.rz-sq i{transition-delay:calc(.34s + var(--k,0)*35ms)}
+.rz-sq i:nth-child(2){--k:1}.rz-sq i:nth-child(3){--k:2}.rz-sq i:nth-child(4){--k:3}.rz-sq i:nth-child(5){--k:4}.rz-sq i:nth-child(6){--k:5}
+.rz-sq i:nth-child(7){--k:6}.rz-sq i:nth-child(8){--k:7}.rz-sq i:nth-child(9){--k:8}.rz-sq i:nth-child(10){--k:9}.rz-sq i:nth-child(11){--k:10}.rz-sq i:nth-child(12){--k:11}
 #home.hm-instant .rz-ch *{transition:none!important}
-html.no-js .rz-ch *{transform:none!important;clip-path:none!important}
+html.no-js .rz-ch *{transform:none!important;opacity:1!important}
 @media (prefers-reduced-motion:reduce){
-  .js .rz-ch :is(.rz-fill,.rz-m1,.rz-dots,.rz-sq){transform:none!important;clip-path:none!important;transition:none!important}
+  .js .rz-ch *{transform:none!important;opacity:1!important;transition:none!important}
 }
 @media (max-width:1080px){
   .rz-ch{grid-template-columns:minmax(0,1fr);gap:28px}
@@ -1768,7 +2101,9 @@ html.no-js .rz-ch *{transform:none!important;clip-path:none!important}
 .hx-wbar-l{display:flex;align-items:baseline;gap:16px}
 #home .hx-wbar h2{font-size:clamp(20px,1.6vw,24px);letter-spacing:-.02em}
 #home .hx-count{font-variant-numeric:tabular-nums}
-#home .hx-count b{font-weight:inherit;color:var(--hm-ink)}
+/* accent: the current case number, lime on ink */
+#home .hx-count b{display:inline-block;min-width:2.6em;text-align:center;font-weight:500;color:var(--lime);background:var(--hm-ink);border-radius:99px;padding:4px 0 3px;margin-right:.2em;transition:opacity .3s var(--hm-ease),transform .3s var(--hm-ease)}
+#home .hx-count b.flip{opacity:0;transform:translateY(-4px)}
 .hx-wbar-r{display:flex;align-items:center;gap:12px}
 .hx-seg{display:inline-flex;padding:3px;border-radius:99px;background:#0A0B0D0D}
 .hx-seg button{appearance:none;border:0;margin:0;background:transparent;color:var(--hm-mu);font:500 14px/1 "Golos Text","Helvetica Neue",Arial,sans-serif;padding:9px 16px;border-radius:99px;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
@@ -1786,24 +2121,31 @@ html.no-js .rz-ch *{transform:none!important;clip-path:none!important}
 .hx-track::-webkit-scrollbar{display:none}
 .hx-track:focus-visible{outline:none}
 .hx-track.drag{scroll-snap-type:none;cursor:grabbing}
+.hx-track.tw{scroll-snap-type:none}
+/* Slider / Grid switch: the cases fade out, the layout changes while they are invisible, then they fade back in */
+.js #home .hx-track[data-rv].in{transition:opacity .45s var(--hm-ease),transform .45s var(--hm-ease)}
+.js #home .hx-track[data-rv].hx-out{opacity:0;transform:translateY(10px);transition-duration:.2s}
 .hx-track.drag .hx-sl{pointer-events:none}
 .hx-sl{flex:none;width:var(--sw);scroll-snap-align:start;scroll-snap-stop:always;display:block;color:var(--hm-ink);text-decoration:none;outline:0}
 .hx-sl-media{position:relative;display:block;height:var(--mh);border-radius:clamp(18px,2vw,28px);background:var(--bg);overflow:hidden;container-type:size;isolation:isolate;transition:box-shadow .25s}
 .hx-sl:focus-visible .hx-sl-media{box-shadow:inset 0 0 0 3px var(--hm-ink),inset 0 0 0 5px var(--hm-bg)}
 .hx-sl img{-webkit-user-drag:none}
 /* imagery inside a slide is sized from the slide box (cq units), so the same markup works in the slider and in the grid */
-.hx-sl .hx-shot{position:absolute;left:50%;top:12cqh;width:min(76cqw,142cqh);max-width:none;height:auto;translate:-50% 0;border-radius:clamp(6px,1.6cqh,14px);box-shadow:0 0 0 1px #0A0B0D1A,0 40px 80px -44px #0A0B0D99;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.hx-sl.dk .hx-shot{box-shadow:0 0 0 1px #F6F5F126,0 40px 80px -40px #000}
-.hx-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:min(4cqh,2.4cqw)}
-.hx-ph{display:block;flex:none;width:min(var(--w,34cqh),29cqw);border-radius:min(5cqh,4cqw);overflow:hidden;box-shadow:0 0 0 max(3px,min(.8cqh,.7cqw)) #1E2024,0 40px 70px -32px #0A0B0D80;transform:rotate(var(--r,0deg));transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.hx-ph.big{width:min(38cqh,32cqw)}
-.hx-ph img{display:block;width:100%;max-width:none}
-.hx-sl .hx-ph.hx-ov{position:absolute;left:calc(50cqw + min(38cqw,71cqh) - min(22cqh,15cqw));top:28cqh;width:min(26cqh,19cqw);transform:rotate(4deg)}
+/* previews: one product shot per case, rendered at 2x in three crops; the container's shape picks the crop (wide slider, 4:3 grid, tall phone) */
+.hx-pv{position:absolute;inset:0;display:none;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 55%;transform:scale(1.001);transition:transform .7s var(--hm-ease)}
+@container (min-aspect-ratio:19/10){.hx-pv.w{display:block;object-position:50% 15%}}
+@container (min-aspect-ratio:1/1) and (max-aspect-ratio:19/10){.hx-pv.c{display:block}}
+@container (max-aspect-ratio:1/1){.hx-pv.t{display:block}}
+/* accent: a small dark chip with a lime arrow appears on hover */
+.hx-go{position:absolute;right:clamp(12px,2cqw,24px);top:clamp(12px,2cqw,24px);width:44px;height:44px;border-radius:50%;background:#0A0B0D;display:grid;place-items:center;opacity:0;transform:translateY(6px) scale(.92);transition:opacity .4s var(--hm-ease),transform .4s var(--hm-ease);pointer-events:none}
+.hx-go svg{width:14px;height:11px;fill:var(--lime);shape-rendering:crispEdges}
+.hx-sl.dk .hx-go{background:#F6F5F1}
 @media (hover:hover){
-  .hx-sl:hover .hx-shot{transform:translateY(-8px)}
-  .hx-sl:hover .hx-stage .hx-ph{transform:rotate(var(--r,0deg)) translateY(-8px)}
+  .hx-sl:hover .hx-pv{transform:scale(1.025)}
+  .hx-sl:hover .hx-go{opacity:1;transform:none}
   .hx-sl:hover .hx-sl-t{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.16em}
 }
+.hx-sl:focus-visible .hx-go{opacity:1;transform:none}
 .hx-sl-cap{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 48px;padding:18px 2px 0}
 .hx-sl-l{display:block;min-width:0}
 .hx-sl-top{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
@@ -1839,17 +2181,10 @@ html.hm-grid .hx-sl-r b{font-size:clamp(22px,1.9vw,26px)}
 @media (max-width:640px){
   .hx-works{--sw:calc(100vw - 2*var(--g) - 28px);--gap:12px;--mh:min(108vw,430px)}
   .hx-arrows{display:none}
-  .hx-sl .hx-shot{left:8cqw;top:14cqh;width:124cqw;translate:none}
-  .hx-sl .hx-ph.hx-ov{left:auto;right:7cqw;top:34cqh;width:30cqw}
-  .hx-stage{gap:2cqw}
-  .hx-ph{width:min(var(--w,34cqh),36cqw);position:relative}
-  .hx-ph.big{width:min(38cqh,42cqw);z-index:2}
-  .hx-stage .hx-ph:not(.big):first-child:nth-last-child(3){margin-right:-12cqw}
-  .hx-stage .hx-ph:not(.big):last-child:nth-child(3){margin-left:-12cqw}
   .hx-sl-d{font-size:15px}
   html.hm-grid .hx-track{grid-template-columns:minmax(0,1fr)}
   html.hm-grid .hx-sl:first-child{grid-column:auto}
-  html.hm-grid .hx-sl .hx-sl-media,html.hm-grid .hx-sl:first-child .hx-sl-media{aspect-ratio:auto;height:var(--mh)}
+  html.hm-grid .hx-sl:nth-child(n) .hx-sl-media{aspect-ratio:auto;width:100%;height:var(--mh)}
 }
 html.no-js .hx-wbar-r,html.no-js .hx-count{display:none}
 
@@ -1871,8 +2206,11 @@ html.no-js .hx-wbar-r,html.no-js .hx-count{display:none}
 #home .hm-in .hm-mono{color:#A9ACB1}
 .hm-in h2{font-size:clamp(46px,6.4vw,100px);margin-top:16px}
 .hm-ctas{display:flex;gap:10px;justify-content:center;margin-top:30px;pointer-events:auto;flex-wrap:wrap}
-.hm-btn{display:inline-block;background:#F6F5F1;color:#0A0B0D;border-radius:99px;padding:14px 22px;font-size:15px;font-weight:600;text-decoration:none;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.hm-btn{display:inline-block;background:#F6F5F1;color:#0A0B0D;border-radius:99px;padding:14px 22px;font-size:15px;font-weight:600;text-decoration:none;transition:transform .35s var(--hm-ease),background-color .35s var(--hm-ease),box-shadow .35s var(--hm-ease)}
 .hm-btn:hover{transform:translateY(-2px)}
+/* accent: the main contact button turns lime on hover (dark background, so lime is safe here) */
+.hm-btn:not(.ghost):hover,.hm-btn:not(.ghost):focus-visible{background:var(--lime)}
+.hm-btn.ghost:hover{box-shadow:inset 0 0 0 1px #F6F5F1B3}
 .hm-btn.ghost{background:transparent;color:#F6F5F1;box-shadow:inset 0 0 0 1px #F6F5F159}
 .hm-ic{position:absolute;left:0;top:0;max-width:none;image-rendering:pixelated;will-change:transform;cursor:grab;user-select:none;-webkit-user-select:none;transform:translate(-999px,0)}
 .hm-drag{position:absolute;left:50%;top:calc(16vh + clamp(46px,6.4vw,100px)*2.1 + 150px);transform:translateX(-50%);color:#A9ACB1;opacity:.7;z-index:2}
@@ -1895,7 +2233,7 @@ html.no-js .hx-wbar-r,html.no-js .hx-count{display:none}
 html.no-js .hm-ic,html.no-js .hm-drag{display:none}
 @media (prefers-reduced-motion:reduce){
   .js .hm-hero-txt>*,.js #home [data-rv]{opacity:1;transform:none;transition:none}
-  .hx-shot,.hx-ph,.hx-seg button,.hx-arr{transition:none}
+  .hx-pv,.hx-go,.hx-seg button,.hx-arr,.hx-track,.hx-count b,.hm-btn{transition:none!important}
 }
 
 /* ================= Global contact block (end of every case and the CV): same calm look as the home contact ================= */
@@ -2059,35 +2397,35 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
     </div>
     <div class="hx-track" role="region" aria-labelledby="hx-ct-h" data-rv>
       <a class="hx-sl" href="#healthify" style="--bg:#ECE9F5">
-        <span class="hx-sl-media"><span class="hx-stage"><span class="hx-ph" style="--r:-5deg"><img decoding="async" src="img/home/ct-hf-a.webp" alt="" draggable="false"></span><span class="hx-ph big"><img decoding="async" src="img/home/ct-hf-b.webp" alt="" draggable="false"></span><span class="hx-ph" style="--r:5deg"><img decoding="async" src="img/home/ct-hf-c.webp" alt="" draggable="false"></span></span></span>
+        <span class="hx-sl-media"><img class="hx-pv w" src="img/home/pv/hf-w.webp" width="2400" height="1000" alt="" loading="lazy" decoding="async" draggable="false"><img class="hx-pv c" src="img/home/pv/hf-c.webp" width="1600" height="1200" alt="" loading="lazy" decoding="async" draggable="false"><img class="hx-pv t" src="img/home/pv/hf-t.webp" width="1000" height="1250" alt="" loading="lazy" decoding="async" draggable="false"><span class="hx-go" aria-hidden="true"><svg viewBox="0 0 9 7"><use href="#arr"/></svg></span></span>
         <span class="hx-sl-cap">
           <span class="hx-sl-l"><span class="hx-sl-top"><span class="hm-mono">01</span><b class="hx-sl-t">Healthify AI</b><span class="hm-mono" data-i="hxC4m">Mobile app · client project · 2026</span></span><span class="hx-sl-d" data-i="hxC4d">A health tracker that turns band data and how you feel into one insight and one thing to try.</span></span>
           <span class="hx-sl-r"><b>5</b><span data-i="hxC4r">safety rules the AI can’t break, like no diagnoses and a source on every answer</span></span>
         </span>
       </a>
-      <a class="hx-sl" href="#aezakmiso" style="--bg:#E9E7E1">
-        <span class="hx-sl-media"><img decoding="async" class="hx-shot" src="img/home/v2/aso-main.webp" alt="" draggable="false"></span>
+      <a class="hx-sl" href="#aezakmiso" style="--bg:#FF4D29">
+        <span class="hx-sl-media"><img class="hx-pv w" src="img/home/pv/aso-w.webp" width="2400" height="1000" alt="" loading="lazy" decoding="async" draggable="false"><img class="hx-pv c" src="img/home/pv/aso-c.webp" width="1600" height="1200" alt="" loading="lazy" decoding="async" draggable="false"><img class="hx-pv t" src="img/home/pv/aso-t.webp" width="1000" height="1250" alt="" loading="lazy" decoding="async" draggable="false"><span class="hx-go" aria-hidden="true"><svg viewBox="0 0 9 7"><use href="#arr"/></svg></span></span>
         <span class="hx-sl-cap">
           <span class="hx-sl-l"><span class="hx-sl-top"><span class="hm-mono">02</span><b class="hx-sl-t">AezakmiSO</b><span class="hm-mono" data-i="hxC1m">Internal tool · live · 2026</span></span><span class="hx-sl-d" data-i="hxC1d">ASO analytics for Google Play and the App Store. I designed and built it on my own initiative.</span></span>
           <span class="hx-sl-r"><b>30+</b><span data-i="hxC1r">people use it every day. It replaced paid ASO services.</span></span>
         </span>
       </a>
-      <a class="hx-sl dk" href="#jks" style="--bg:#151618">
-        <span class="hx-sl-media"><img decoding="async" loading="lazy" class="hx-shot" src="img/home/v2/jks-top.webp" alt="" draggable="false"></span>
+      <a class="hx-sl dk" href="#jks" style="--bg:#0C0C0D">
+        <span class="hx-sl-media"><img class="hx-pv w" src="img/home/pv/jks-w.webp" width="2400" height="1000" alt="" loading="lazy" decoding="async" draggable="false"><img class="hx-pv c" src="img/home/pv/jks-c.webp" width="1600" height="1200" alt="" loading="lazy" decoding="async" draggable="false"><img class="hx-pv t" src="img/home/pv/jks-t.webp" width="1000" height="1250" alt="" loading="lazy" decoding="async" draggable="false"><span class="hx-go" aria-hidden="true"><svg viewBox="0 0 9 7"><use href="#arr"/></svg></span></span>
         <span class="hx-sl-cap">
           <span class="hx-sl-l"><span class="hx-sl-top"><span class="hm-mono">03</span><b class="hx-sl-t">JKS</b><span class="hm-mono" data-i="hxC2m">Website · Elefanto · 2022</span></span><span class="hx-sl-d" data-i="hxC2d">Website of a large media agency, redesigned through 20+ iterations on user data and A/B tests.</span></span>
           <span class="hx-sl-r"><b>+30%</b><span data-i="hxC2r">lead conversion after the redesign</span></span>
         </span>
       </a>
-      <a class="hx-sl" href="#indiedive" style="--bg:#EFE6D8">
-        <span class="hx-sl-media"><img decoding="async" loading="lazy" class="hx-shot" src="img/home/v2/idv-desk.webp" alt="" draggable="false"><span class="hx-ph hx-ov"><img decoding="async" loading="lazy" src="img/home/v2/idv-phone.webp" alt="" draggable="false"></span></span>
+      <a class="hx-sl" href="#indiedive" style="--bg:#E9E3D6">
+        <span class="hx-sl-media"><img class="hx-pv w" src="img/home/pv/idv-w.webp" width="2400" height="1000" alt="" loading="lazy" decoding="async" draggable="false"><img class="hx-pv c" src="img/home/pv/idv-c.webp" width="1600" height="1200" alt="" loading="lazy" decoding="async" draggable="false"><img class="hx-pv t" src="img/home/pv/idv-t.webp" width="1000" height="1250" alt="" loading="lazy" decoding="async" draggable="false"><span class="hx-go" aria-hidden="true"><svg viewBox="0 0 9 7"><use href="#arr"/></svg></span></span>
         <span class="hx-sl-cap">
           <span class="hx-sl-l"><span class="hx-sl-top"><span class="hm-mono">04</span><b class="hx-sl-t">Indie Dive</b><span class="hm-mono" data-i="hxC3m">Website · freelance client · 2025</span></span><span class="hx-sl-d" data-i="hxC3d">News and community for indie games: identity, UI and a full mobile version.</span></span>
           <span class="hx-sl-r"><b>3</b><span data-i="hxC3r">page types plus mobile, designed solo from logo to components</span></span>
         </span>
       </a>
       <a class="hx-sl" href="#kolesa" style="--bg:#E3E8F1">
-        <span class="hx-sl-media"><span class="hx-stage"><span class="hx-ph" style="--r:-4deg;--w:40cqh"><img decoding="async" loading="lazy" src="img/home/ct-kol-a.webp" alt="" draggable="false"></span><span class="hx-ph" style="--r:4deg;--w:40cqh"><img decoding="async" loading="lazy" src="img/home/ct-kol-b.webp" alt="" draggable="false"></span></span></span>
+        <span class="hx-sl-media"><img class="hx-pv w" src="img/home/pv/kolesa-w.webp" width="2400" height="1000" alt="" loading="lazy" decoding="async" draggable="false"><img class="hx-pv c" src="img/home/pv/kolesa-c.webp" width="1600" height="1200" alt="" loading="lazy" decoding="async" draggable="false"><img class="hx-pv t" src="img/home/pv/kolesa-t.webp" width="1000" height="1250" alt="" loading="lazy" decoding="async" draggable="false"><span class="hx-go" aria-hidden="true"><svg viewBox="0 0 9 7"><use href="#arr"/></svg></span></span>
         <span class="hx-sl-cap">
           <span class="hx-sl-l"><span class="hx-sl-top"><span class="hm-mono">05</span><b class="hx-sl-t">Kolesa.kz</b><span class="hm-mono" data-i="hxC5m">Mobile app · UX case · 2026</span></span><span class="hx-sl-d" data-i="hxC5d">Buyer trust on a car marketplace: the chat becomes the deal itself, from first message to review.</span></span>
           <span class="hx-sl-r"><b>4</b><span data-i="hxC5r">steps of a typical car scam, each one answered inside the app</span></span>
@@ -2303,10 +2641,49 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
         <figcaption><span class="mono">For product managers and leads</span><b>Niche &amp; lifetimes</b><span>The finding comes first, as one sentence. The charts under it are the proof.</span></figcaption>
         <div class="aso-br"><div class="bar"><i></i><i></i><i></i><span>aezakmiso / niche</span></div><picture><source media="(max-width:640px)" srcset="img/aso/s-niche-m.webp"><img src="img/aso/s-niche.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Niche and lifetimes: a one-line finding, survival curve and removals chart"></picture></div>
       </figure>
+      <div class="aso-more">
+        <p class="mono aso-more-k">And four more screens</p>
+        <figure class="aso-mi" data-rv>
+          <div class="aso-br"><div class="bar"><i></i><i></i><i></i><span>aezakmiso / my-apps</span></div><img src="img/aso/s-myapps.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="My apps: own apps with text issues, best place, rating, age, status and risk"></div>
+          <figcaption><span class="mono">For leads</span><b>My apps</b><span>What hurts our own apps first: text issues, then best place, rating, age and risk.</span></figcaption>
+        </figure>
+        <figure class="aso-mi" data-rv style="--d:.08s">
+          <div class="aso-br"><div class="bar"><i></i><i></i><i></i><span>aezakmiso / texts</span></div><img src="img/aso/s-texts.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Texts: title and description checks with missing keywords per app"></div>
+          <figcaption><span class="mono">For designers and releasers</span><b>Texts</b><span>Each title is checked against the keys the app ranks for, with a plain note on what is missing.</span></figcaption>
+        </figure>
+        <figure class="aso-mi" data-rv>
+          <div class="aso-br"><div class="bar"><i></i><i></i><i></i><span>aezakmiso / app / graphics</span></div><img src="img/aso/s-meta.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="App card, metadata and graphics: screenshots per device and listings per country"></div>
+          <figcaption><span class="mono">For designers</span><b>App card · Metadata &amp; graphics</b><span>Screenshots per device and listings per country, then the description and store facts.</span></figcaption>
+        </figure>
+        <figure class="aso-mi" data-rv style="--d:.08s">
+          <div class="aso-br"><div class="bar"><i></i><i></i><i></i><span>aezakmiso / models</span></div><img src="img/aso/s-models.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Forecasts and models: three models with status and accuracy against simple rules"></div>
+          <figcaption><span class="mono">For product managers and leads</span><b>Forecasts &amp; models</b><span>Three models, each with a status and a comparison with a simple rule. If the rule wins, the screen says so.</span></figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
-  <section class="aso-sec aso-dark2" id="aso-out">
+  <section class="aso-sec aso-strip-sec" aria-label="Every screen">
+    <div class="wrap">
+      <div class="aso-split">
+        <div class="aso-lbl"><span class="mono">All screens</span><h2 class="aso-h">The tool, screen by screen</h2></div>
+        <div class="aso-body"><p class="aso-p">Ten of the twelve screens, top to bottom. Scroll sideways.</p></div>
+      </div>
+    </div>
+    <ol class="aso-strip" tabindex="0" aria-label="AezakmiSO screens, scroll sideways"><li><div class="aso-br"><div class="bar"><i></i><i></i><i></i></div><div class="vp"><img src="img/aso/st-login.webp" width="640" loading="lazy" decoding="async" alt="Sign in screen"></div></div><p><i class="mono">01</i><b>Sign in</b><span>The company login, nothing else.</span></p></li><li><div class="aso-br"><div class="bar"><i></i><i></i><i></i></div><div class="vp"><img src="img/aso/st-overview.webp" width="640" loading="lazy" decoding="async" alt="Overview screen"></div></div><p><i class="mono">02</i><b>Overview</b><span>Our apps first, then every move in search.</span></p></li><li><div class="aso-br"><div class="bar"><i></i><i></i><i></i></div><div class="vp"><img src="img/aso/st-myapps.webp" width="640" loading="lazy" decoding="async" alt="My apps screen"></div></div><p><i class="mono">03</i><b>My apps</b><span>Issues per own app.</span></p></li><li><div class="aso-br"><div class="bar"><i></i><i></i><i></i></div><div class="vp"><img src="img/aso/st-texts.webp" width="640" loading="lazy" decoding="async" alt="Texts screen"></div></div><p><i class="mono">04</i><b>Texts</b><span>Missing keywords per title.</span></p></li><li><div class="aso-br"><div class="bar"><i></i><i></i><i></i></div><div class="vp"><img src="img/aso/st-positions.webp" width="640" loading="lazy" decoding="async" alt="Positions &amp; search screen"></div></div><p><i class="mono">05</i><b>Positions &amp; search</b><span>Every app’s screenshots in a row.</span></p></li><li><div class="aso-br"><div class="bar"><i></i><i></i><i></i></div><div class="vp"><img src="img/aso/st-card.webp" width="640" loading="lazy" decoding="async" alt="App card screen"></div></div><p><i class="mono">06</i><b>App card</b><span>Place per keyword and country.</span></p></li><li><div class="aso-br"><div class="bar"><i></i><i></i><i></i></div><div class="vp"><img src="img/aso/st-meta.webp" width="640" loading="lazy" decoding="async" alt="Metadata &amp; graphics screen"></div></div><p><i class="mono">07</i><b>Metadata &amp; graphics</b><span>Listings per country.</span></p></li><li><div class="aso-br"><div class="bar"><i></i><i></i><i></i></div><div class="vp"><img src="img/aso/st-history.webp" width="640" loading="lazy" decoding="async" alt="History screen"></div></div><p><i class="mono">08</i><b>History</b><span>Every build and text change.</span></p></li><li><div class="aso-br"><div class="bar"><i></i><i></i><i></i></div><div class="vp"><img src="img/aso/st-niche.webp" width="640" loading="lazy" decoding="async" alt="Niche &amp; lifetimes screen"></div></div><p><i class="mono">09</i><b>Niche &amp; lifetimes</b><span>How long apps survive.</span></p></li><li><div class="aso-br"><div class="bar"><i></i><i></i><i></i></div><div class="vp"><img src="img/aso/st-models.webp" width="640" loading="lazy" decoding="async" alt="Forecasts &amp; models screen"></div></div><p><i class="mono">10</i><b>Forecasts &amp; models</b><span>How sure each forecast is.</span></p></li></ol>
+  </section>
+
+  <section class="aso-sec aso-dark2" aria-label="How the look evolved">
+    <div class="wrap">
+      <div class="aso-split">
+        <div class="aso-lbl"><span class="mono">Visual style</span><h2 class="aso-h">How the look evolved</h2></div>
+        <div class="aso-body"><p class="aso-p">The same Overview in four versions. Each step took colour away until only the answer and the action kept it.</p></div>
+      </div>
+      <div class="aso-ev"><figure data-rv style="--d:0.00s"><div class="aso-br"><img src="img/aso/ev-1.webp" width="1200" height="853" loading="lazy" decoding="async" alt="AezakmiSO Overview, step 1: First version"></div><figcaption><i class="mono">01</i><b>First version</b><span>Light theme, purple accent.</span></figcaption></figure><figure data-rv style="--d:0.06s"><div class="aso-br"><img src="img/aso/ev-2.webp" width="1200" height="853" loading="lazy" decoding="async" alt="AezakmiSO Overview, step 2: Identity"></div><figcaption><i class="mono">02</i><b>Identity</b><span>The company’s dark and orange.</span></figcaption></figure><figure data-rv style="--d:0.12s"><div class="aso-br"><img src="img/aso/ev-3.webp" width="1200" height="853" loading="lazy" decoding="async" alt="AezakmiSO Overview, step 3: Calmer cards"></div><figcaption><i class="mono">03</i><b>Calmer cards</b><span>Neutral surfaces, one orange card.</span></figcaption></figure><figure data-rv style="--d:0.18s"><div class="aso-br"><img src="img/aso/ev-4.webp" width="1200" height="853" loading="lazy" decoding="async" alt="AezakmiSO Overview, step 4: Live"></div><figcaption><i class="mono">04</i><b>Live</b><span>Our apps first, orange only where action is needed.</span></figcaption></figure></div>
+    </div>
+  </section>
+
+  <section class="aso-sec" id="aso-out">
     <div class="wrap">
       <div class="aso-lbl solo"><span class="mono">05 · Result</span><h2 class="aso-h">What changed for the team</h2></div>
       <div class="aso-nums">
@@ -2363,11 +2740,11 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
     </div>
   </header>
 
-  <nav class="hf-toc" aria-label="Case chapters"><div class="in"><button type="button" data-go="hf-problem"><i>01</i>Problem</button><button type="button" data-go="hf-goal"><i>02</i>Goal</button><button type="button" data-go="hf-insight"><i>03</i>Insight</button><button type="button" data-go="hf-ai"><i>04</i>AI chat</button><button type="button" data-go="hf-checkin"><i>05</i>Check-in</button><button type="button" data-go="hf-glance"><i>06</i>Lock screen &amp; watch</button><button type="button" data-go="hf-system"><i>07</i>System</button><button type="button" data-go="hf-measure"><i>08</i>What I’d measure</button></div><div class="bar"></div></nav>
+  <nav class="hf-toc" aria-label="Case chapters"><div class="in"><button type="button" data-go="hf-problem"><i>01</i>Problem</button><button type="button" data-go="hf-goal"><i>02</i>Goal</button><button type="button" data-go="hf-insight"><i>03</i>Insight</button><button type="button" data-go="hf-ai"><i>04</i>AI chat</button><button type="button" data-go="hf-voice"><i>05</i>AI voice</button><button type="button" data-go="hf-state"><i>06</i>Body state</button><button type="button" data-go="hf-checkin"><i>07</i>Check-in</button><button type="button" data-go="hf-alerts"><i>08</i>Alerts</button><button type="button" data-go="hf-watch"><i>09</i>Watch</button><button type="button" data-go="hf-surfaces"><i>10</i>Surfaces</button><button type="button" data-go="hf-safety"><i>11</i>Safety</button><button type="button" data-go="hf-family"><i>12</i>Family</button><button type="button" data-go="hf-states"><i>13</i>States</button><button type="button" data-go="hf-system"><i>14</i>System</button><button type="button" data-go="hf-wall"><i>15</i>Every screen</button><button type="button" data-go="hf-ba"><i>16</i>Before / after</button><button type="button" data-go="hf-measure"><i>17</i>What I’d measure</button></div><div class="bar"></div></nav>
 
   <section class="hf-sec" id="hf-problem">
     <div class="wrap">
-      <p class="hf-k mono" data-rv>01 · Problem</p>
+      <div class="hf-meta mono"><span>01 · Problem</span><span>The first version</span></div>
       <h2 class="hf-h" data-rv>The first version showed numbers but didn’t explain them</h2>
       <figure class="hf-before" data-rv>
         <picture><source media="(max-width:600px)" srcset="img/hf/before-m.webp"><img decoding="async" src="img/hf/before.webp" alt="The first version: six home screens in frosted glass, one per health category, each a grid of big numbers" loading="lazy"></picture>
@@ -2378,19 +2755,43 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
         <p data-rv style="--d:.08s">Every number looked equally important. The same sleep tip sat in four categories.</p>
         <p data-rv style="--d:.16s">Some numbers were wrong: blood oxygen at 88% marked “healthy”, and glucose from a wrist band that can’t measure it.</p>
       </div>
+      <p class="hf-k mono hf-k2" data-rv>What was missing, and what the new version does</p>
+      <div class="hf-gaps">
+        <div class="gap" data-rv><span class="mono">01</span><s>No first run</s><b>Onboarding and a 7-day baseline. No conclusions before there is data.</b></div>
+        <div class="gap" data-rv style="--d:.08s"><span class="mono">02</span><s>Numbers without meaning</s><b>Every insight names the data behind it and how sure it is.</b></div>
+        <div class="gap" data-rv style="--d:.16s"><span class="mono">03</span><s>An AI that could say anything</s><b>Hard rules: no diagnoses, a source on every answer, urgent cases go to a person.</b></div>
+        <div class="gap" data-rv style="--d:.24s"><span class="mono">04</span><s>No way back from an insight</s><b>One action to try, then a check-in to see if it helped.</b></div>
+      </div>
     </div>
   </section>
 
   <section class="hf-sec hf-white" id="hf-goal">
     <div class="wrap">
-      <p class="hf-k mono" data-rv>02 · Goal and hypotheses</p>
+      <div class="hf-meta mono"><span>02 · Goal and hypotheses</span><span>Signal · insight · action · check-in</span></div>
       <h2 class="hf-h" data-rv>Turn a dashboard into an answer: what changed, why, and one thing to try</h2>
-      <ol class="hf-loop" id="hfLoop" data-rv>
-        <li><span class="mono">01</span><b>Signal</b><span>Band data and a 10-second check-in</span></li>
-        <li><span class="mono">02</span><b>Insight</b><span>A pattern, the evidence and how sure the app is</span></li>
-        <li><span class="mono">03</span><b>Action</b><span>One small thing to try for a week</span></li>
-        <li><span class="mono">04</span><b>Check-in</b><span>Did it help? The answer feeds the next signal</span></li>
-      </ol>
+      <div class="hf-orbit" data-anim>
+        <div class="loop" id="loop" aria-hidden="true">
+          <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="#CFCDC5" stroke-width=".35" stroke-dasharray="1 1.4"/></svg>
+            <span class="sat"><i></i></span>
+            <span class="node n1"><b><i>01</i>Signal</b></span>
+            <span class="node n2"><b><i>02</i>Insight</b></span>
+            <span class="node n3"><b><i>03</i>Action</b></span>
+            <span class="node n4"><b><i>04</i>Check-in</b></span>
+          </div>
+          <div class="core"><div class="orb-l"><i></i><i></i><i></i><i></i><i></i></div></div>
+        </div>
+        <div>
+          <ol class="steps-l" id="hfLoop">
+            <li><span class="mono">01</span><b>Signal</b><span>Band data plus a 10-second check-in about how you feel.</span></li>
+            <li><span class="mono">02</span><b>Insight</b><span>A pattern, the evidence behind it and how sure the app is.</span></li>
+            <li><span class="mono">03</span><b>Action</b><span>One small thing to try for a week. Not a list of tips.</span></li>
+            <li><span class="mono">04</span><b>Check-in</b><span>Did it help? The answer feeds the next signal.</span></li>
+          </ol>
+          <p class="hf-urgent"><span class="mono">!!</span><b>Urgent branch</b><span>If a signal is dangerous, the loop stops and the app points to a person.</span></p>
+          <div class="hf-example"><div class="tick lg" data-ticker='["5 headache days in 14. 4 came after a night under 6 hours."]' data-once>5 headache days in 14. 4 came after a night under 6 hours.</div>
+          <p class="mono">The example that runs through every screen · demo data</p></div>
+        </div>
+      </div>
       <div class="hf-hyp">
         <p class="hf-k mono" data-rv>What I bet on</p>
         <ol>
@@ -2404,14 +2805,14 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
 
   <section class="hf-sec" id="hf-insight">
     <div class="wrap">
-      <p class="hf-k mono" data-rv>03 · Insight</p>
+      <div class="hf-meta mono"><span>03 · Insight</span><span>Screens 05 · 06</span></div>
       <h2 class="hf-h" data-rv>Every insight shows why the app thinks so</h2>
       <div class="hf-ann">
         <div class="side l">
           <div data-rv><b>Likely link, never “cause”</b><span>The label says how sure the app is: likely link, possible, or not enough data.</span></div>
           <div data-rv style="--d:.08s"><b>The evidence</b><span>14 nights of sleep with the headache days marked.</span></div>
         </div>
-        <figure class="ph" data-rv><img decoding="async" src="img/hf/06.webp" alt="Why I think so: sleep for 14 nights with headache days marked, what the app looked at, and one thing to try" loading="lazy"></figure>
+        <figure class="ph" data-rv data-par="-0.04"><img decoding="async" src="img/hf/06.webp" alt="Why I think so: sleep for 14 nights with headache days marked, what the app looked at, and one thing to try" loading="lazy"></figure>
         <div class="side r">
           <div data-rv style="--d:.12s"><b>What it ruled out</b><span>Pulse and stress were checked too. No clear link found, and it says so.</span></div>
           <div data-rv style="--d:.2s"><b>One thing to try</b><span>Lights out by 23:00 for 7 nights, then a check-in on day 7.</span></div>
@@ -2421,28 +2822,107 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
         <div class="hd"><span class="mono">The evidence · sleep, 1–14 Nov</span><span class="mono lg"><i></i>Headache day</span></div>
         <div class="bars" id="hfBars" aria-hidden="true"><div class="six"><span class="mono">6 h</span></div></div>
         <div class="xl mono" aria-hidden="true"><span>1 Nov</span><span>7 Nov</span><span>14 Nov</span></div>
-        <figcaption><b>4 of 5</b><span>headache days came after a night under 6 hours</span><span class="mono">Demo data</span></figcaption>
+        <figcaption>
+          <div><b>5 / 14</b><span>days with a headache</span></div>
+          <div><b>4 / 5</b><span>came after a night under 6 hours</span></div>
+          <div><b>−1 h 26</b><span>sleep on headache days vs others</span></div>
+          <span class="mono">Demo data</span>
+        </figcaption>
       </figure>
     </div>
   </section>
 
   <section class="hf-sec hf-white" id="hf-ai">
     <div class="wrap">
-      <p class="hf-k mono" data-rv>04 · AI chat</p>
-      <h2 class="hf-h" data-rv>An AI that answers from your data and knows its limits</h2>
-      <div class="hf-duo">
-        <figure data-rv><div class="ph"><img decoding="async" src="img/hf/07.webp" alt="AI answer: five headaches in fourteen days, the sleep comparison, the source and one action" loading="lazy"></div><figcaption>Answers with the number, the comparison and the source.</figcaption></figure>
-        <figure data-rv style="--d:.1s"><div class="ph"><img decoding="async" src="img/hf/c3.webp" alt="The AI declines a medicine question and offers a summary for the doctor instead" loading="lazy"></div><figcaption>No medicine advice. It prepares a summary for the doctor instead.</figcaption></figure>
+      <div class="hf-meta mono"><span>04 · AI conversation</span><span>Screens C1–C4 · 07 · W6–W7</span></div>
+      <h2 class="hf-h" data-rv>Questions in your own words, answers from your data</h2>
+      <p class="hf-p" data-rv style="--d:.08s">The chat has rules: it starts from questions your data can answer, names its source and how sure it is, and hands off to a person when a question is outside its lane.</p>
+      <div class="alerts">
+        <figure data-rv><div class="ph"><img decoding="async" src="img/hf/c1.webp" alt="AI start screen: ask me about your body, suggested questions and the last conversation" loading="lazy"></div><figcaption><span class="mono">C1</span><b>Start from your data</b><span>Suggested questions come from what changed this week, not from a generic list.</span></figcaption></figure>
+        <figure data-rv style="--d:.08s"><div class="ph"><img decoding="async" src="img/hf/07.webp" alt="AI answer: five headaches in fourteen days, sleep comparison, source and two actions" loading="lazy"></div><figcaption><span class="mono">07</span><b>Answer with evidence</b><span>The number, the comparison, the source and the dates, then one action.</span></figcaption></figure>
+        <figure data-rv style="--d:.16s"><div class="ph"><img decoding="async" src="img/hf/c2.webp" alt="Follow-up conversation: sleep 42 minutes longer since the plan, no headache for 3 days, too early to tell" loading="lazy"></div><figcaption><span class="mono">C2</span><b>Follow-ups keep the thread</b><span><q class="ai">Too early to tell</q> is a real answer. It names the day it will check again.</span></figcaption></figure>
+        <figure data-rv style="--d:.24s"><div class="ph"><img decoding="async" src="img/hf/c3.webp" alt="The AI declines a medicine question and offers a summary for the doctor instead" loading="lazy"></div><figcaption><span class="mono">C3</span><b>Knows its limits</b><span>No medicine advice. It prepares the doctor summary and adds the question to the visit.</span></figcaption></figure>
       </div>
-      <p class="hf-note" data-rv>Danger signs, like chest pain or a long run of high pulse, skip the chat. The app opens a safety screen with emergency and family contacts.</p>
+      <div class="hf-voice">
+        <figure class="ph" data-rv data-par="-0.04"><img decoding="async" src="img/hf/c4.webp" alt="Voice mode: the orb listens, live transcript, mute, end and keyboard controls" loading="lazy"></figure>
+        <div>
+          <h3 class="hf-h3" data-rv>Voice on the phone and on the wrist.</h3>
+          <p class="hf-p" data-rv style="--d:.08s">The orb becomes the microphone. On the watch: raise your wrist, ask, get one line.</p>
+          <div class="hf-voice-w" data-anim>
+            <figure class="wch fl" style="--fd:0s"><span class="bd t"></span><span class="bd b"></span><div class="cs"><img decoding="async" src="img/hf/w6.webp" alt="Watch: ask Healthify by voice, listening" loading="lazy"></div><span class="cr"></span><span class="sb"></span></figure>
+            <figure class="wch fl" style="--fd:-1.6s"><span class="bd t"></span><span class="bd b"></span><div class="cs"><img decoding="async" src="img/hf/w7.webp" alt="Watch: short nights, under 6 hours on 3 of the last 5 nights, set reminder" loading="lazy"></div><span class="cr"></span><span class="sb"></span></figure>
+          </div>
+        </div>
+      </div>
+      <div class="arules">
+        <div data-rv><span class="mono">Source</span><b>Always</b><span>Every answer shows the data and the dates it used.</span></div>
+        <div data-rv style="--d:.06s"><span class="mono">Confidence</span><b>3 levels</b><span>Likely link, possible, not enough data. Never “cause”.</span></div>
+        <div data-rv style="--d:.12s"><span class="mono">Medicine</span><b>Never</b><span>No doses, no drugs, no diagnoses. A person and a summary instead.</span></div>
+        <div data-rv style="--d:.18s"><span class="mono">Urgent</span><b>Skip chat</b><span>Danger signs open the safety screen, not a conversation.</span></div>
+      </div>
     </div>
   </section>
 
-  <section class="hf-sec" id="hf-checkin">
+  <section class="hf-sec hf-ink" id="hf-voice">
     <div class="wrap">
-      <p class="hf-k mono" data-rv>05 · Check-in</p>
-      <h2 class="hf-h" data-rv>Point at where it hurts. Done in 10 seconds.</h2>
-      <p class="hf-p" data-rv style="--d:.06s">Tap the spot and set how strong it is. Each area keeps its own history, so the app can link it to sleep or long sitting days.</p>
+      <div class="hf-meta mono"><span>05 · How the AI talks</span><span>Away from the default iOS look</span></div>
+      <h2 class="hf-h" data-rv>Rules for how the AI talks</h2>
+      <div class="voice">
+        <div data-rv data-anim><div class="tick lg wt" data-ticker='["Headache days follow short nights","Learning you · day 2 of 7","Saved · 5th headache in 14 days","Band offline"]'>Headache days follow short nights</div></div>
+        <ul class="rules" data-rv style="--d:.1s">
+          <li><span class="mono">01</span><span>Short. One line, then the details on tap.</span></li>
+          <li><span class="mono">02</span><span>Names the number it is talking about.</span></li>
+          <li><span class="mono">03</span><span>Says how sure it is: likely, possible, not enough data.</span></li>
+          <li><span class="mono">04</span><span>Never diagnoses, never sounds alarmed for effect.</span></li>
+        </ul>
+      </div>
+      <div class="type-spec">
+        <div class="spec" data-rv><span class="mono">Archivo · interface and headlines</span><span class="s a">Aa 5:48</span></div>
+        <div class="spec" data-rv style="--d:.08s"><span class="mono">Martian Mono · labels and data</span><span class="s m">Sleep · 14 nights</span></div>
+        <div class="spec" data-rv style="--d:.16s"><span class="mono">Doto · only the AI</span><span class="s d">Saved</span></div>
+      </div>
+      <div class="palette">
+        <div class="sw" style="background:#F2F2EE;color:#0F0F12" data-rv><span class="mono">#F2F2EE</span><b>Paper</b></div>
+        <div class="sw" style="background:#17171B;color:#fff;border:1px solid #26262B;--d:.06s" data-rv><span class="mono">#0F0F12</span><b>Ink</b></div>
+        <div class="sw" style="background:#2E44FF;color:#fff;--d:.12s" data-rv><span class="mono">#2E44FF</span><b>Action</b></div>
+        <div class="sw" style="background:#FF5B2E;color:#fff;--d:.18s" data-rv><span class="mono">#FF5B2E</span><b>Attention</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hf-sec" id="hf-state">
+    <div class="wrap">
+      <div class="hf-meta mono"><span>06 · Body state</span><span>Four states of the orb</span></div>
+      <h2 class="hf-h" data-rv>The orb shows the body’s state before any numbers</h2>
+      <p class="hf-p" data-rv style="--d:.08s">In the first version the orb was decoration. Now its colour and motion show the body’s state before you read a number.</p>
+      <div class="moods" data-anim>
+        <div class="mood" data-rv><div class="box"><div class="orb-l"><i></i><i></i><i></i><i></i><i></i></div></div><b>Calm</b><span>Everything in your usual range.</span></div>
+        <div class="mood" data-rv style="--d:.08s"><div class="box"><div class="orb-l alert"><i></i><i></i><i></i><i></i><i></i></div></div><b>Attention</b><span>A pattern worth a look, with one action.</span></div>
+        <div class="mood" data-rv style="--d:.16s"><div class="box"><div class="orb-l learn"><i></i><i></i><i></i><i></i><i></i></div></div><b>Learning</b><span>First 7 days. No conclusions yet.</span></div>
+        <div class="mood" data-rv style="--d:.24s"><div class="box"><div class="orb-l off"><i></i><i></i><i></i><i></i><i></i></div></div><b>Offline</b><span>Band not connected. Insights paused.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hf-sec hf-ink" id="hf-checkin">
+    <div class="wrap">
+      <div class="hf-meta mono"><span>07 · Check-in</span><span>Screens 08 · 09 · B1–B3</span></div>
+      <h2 class="hf-h" data-rv>A 10-second check-in on how you feel</h2>
+      <div class="pair">
+        <figure class="ph" data-rv data-par="-0.04"><img decoding="async" src="img/hf/08.webp" alt="Check-in: type of pain, since when, and a possible cause suggested from the data" loading="lazy"></figure>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <figure class="ph" data-rv style="--d:.12s" data-par="0.04"><img decoding="async" src="img/hf/09.webp" alt="Saved: your fifth headache in fourteen days, four of them after a night under six hours" loading="lazy"></figure>
+      </div>
+      <div class="cap3">
+        <div data-rv><span class="mono">01</span><b>Three taps</b><span>Type, since when, maybe because. No free text required.</span></div>
+        <div data-rv style="--d:.08s"><span class="mono">02</span><b>The data suggests, you decide</b><span>“Short sleep” is pre-suggested from last night and marked as such. You can ignore it.</span></div>
+        <div data-rv style="--d:.16s"><span class="mono">03</span><b>Instant payoff</b><span>Saving a check-in shows the pattern it adds to, not a generic “thank you”.</span></div>
+      </div>
+      <div class="bm-head">
+        <span class="mono">Body map · part of the check-in</span>
+        <h3 class="hf-h3" data-rv>Not only headaches. Point at the exact spot.</h3>
+        <p class="hf-p" data-rv style="--d:.06s">Tap where it hurts and set how strong. Each area keeps its own history, so the app can say <q class="ai">lower back after long sitting days</q>.</p>
+      </div>
       <div class="bm">
         <div class="bm-stage" data-rv>
           <canvas id="bmCanvas" data-theme="dark" aria-label="3D body. Drag to turn, tap to mark where it hurts"></canvas>
@@ -2455,30 +2935,136 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
           <p class="bm-note" id="bmNote" hidden>Chest pain skips the check-in. The app opens the safety check with emergency and family contacts.</p>
         </div>
       </div>
+      <div class="alerts bm-shots">
+        <figure data-rv><div class="ph"><img decoding="async" src="img/hf/b1.webp" alt="Check-in starts on a 3D body: where does it hurt, with past spots on the head, stomach and knee" loading="lazy"></div><figcaption><span class="mono">B1</span><b>Where does it hurt?</b><span>Front and back, past spots marked, recent areas one tap away.</span></figcaption></figure>
+        <figure data-rv style="--d:.08s"><div class="ph"><img decoding="async" src="img/hf/b2.webp" alt="Lower back marked on the back of the body, intensity 6 of 10, feels like a dull ache" loading="lazy"></div><figcaption><span class="mono">B2</span><b>How strong, what it feels like</b><span>A 10-step scale and three words. The spot vibrates with the chosen intensity.</span></figcaption></figure>
+        <figure data-rv style="--d:.16s"><div class="ph"><img decoding="async" src="img/hf/b3.webp" alt="Body map for 14 days: head 5 days, lower back 3, stomach 2, right knee 1, each with how sure the app is" loading="lazy"></div><figcaption><span class="mono">B3</span><b>Where it hurt in 14 days</b><span>Each area with its count and its own confidence level.</span></figcaption></figure>
+      </div>
     </div>
   </section>
 
-  <section class="hf-sec hf-white" id="hf-glance">
+  <section class="hf-sec hf-white" id="hf-alerts">
     <div class="wrap">
-      <p class="hf-k mono" data-rv>06 · Lock screen &amp; watch</p>
-      <h2 class="hf-h" data-rv>Most of the loop happens without opening the app</h2>
-      <p class="hf-p" data-rv style="--d:.06s">At most one insight a day. A check-in is one press on the notification or one tap on the wrist.</p>
-      <div class="hf-glance">
-        <figure class="ph" data-rv data-par="-0.04"><img decoding="async" src="img/hf/14.webp" alt="Lock screen with three native notifications: an insight, a check-in reminder and a time-sensitive alert about Mom" loading="lazy"></figure>
-        <div class="hf-wr">
-          <figure class="wch" data-rv style="--d:.1s"><span class="bd t"></span><span class="bd b"></span><div class="cs"><img decoding="async" src="img/hf/w2.webp" alt="Watch insight: headache days follow short nights, with a lights out button" loading="lazy"></div><span class="cr"></span><span class="sb"></span></figure>
-          <figure class="wch" data-rv style="--d:.18s"><span class="bd t"></span><span class="bd b"></span><div class="cs"><img decoding="async" src="img/hf/w3.webp" alt="Watch check-in: how is your head, fine, not good or bad" loading="lazy"></div><span class="cr"></span><span class="sb"></span></figure>
-        </div>
+      <div class="hf-meta mono"><span>08 · Alerts</span><span>Screens 14–17 · native iOS lock screen</span></div>
+      <h2 class="hf-h" data-rv>Notifications only when there’s a reason</h2>
+      <p class="hf-p" data-rv style="--d:.08s">People rarely open a health app twice a day, so the lock screen does the work. Each notification shows what changed, the evidence and one action, and most can be answered without unlocking.</p>
+      <div class="alerts">
+        <figure data-rv><div class="ph"><img decoding="async" src="img/hf/14.webp" alt="Lock screen with three native notifications: an insight, a check-in reminder and a time-sensitive alert about Mom" loading="lazy"></div><figcaption><span class="mono">14</span><b>Native, not loud</b><span>Standard iOS banners with the app icon: one insight, one check-in reminder, one family alert.</span></figcaption></figure>
+        <figure data-rv style="--d:.08s"><div class="ph"><img decoding="async" src="img/hf/15.webp" alt="Expanded notification with a 14-night sleep chart, the AI line and a native action menu" loading="lazy"></div><figcaption><span class="mono">15</span><b>Long press = the evidence</b><span>Custom content only inside the expanded view: the 14 nights, then a native action menu.</span></figcaption></figure>
+        <figure data-rv style="--d:.16s"><div class="ph"><img decoding="async" src="img/hf/16.webp" alt="Night lock screen with a compact live activity and Dynamic Island counting down to lights out, night 3 of 7" loading="lazy"></div><figcaption><span class="mono">16</span><b>The plan, live</b><span>A compact live activity and the Dynamic Island count down to lights out: night 3 of 7.</span></figcaption></figure>
+        <figure data-rv style="--d:.24s"><div class="ph"><img decoding="async" src="img/hf/17.webp" alt="Urgent lock screen alert: pulse above 120 for 20 minutes, call emergency services, call Arsen, I am OK" loading="lazy"></div><figcaption><span class="mono">17</span><b>Urgent breaks through</b><span>Time-sensitive, shown even in Focus. No advice, only the people who can help.</span></figcaption></figure>
       </div>
+      <div class="arules">
+        <div data-rv><span class="mono">Insights</span><b>≤ 1 a day</b><span>Only when a pattern is new and worth acting on. No “great job!” pushes.</span></div>
+        <div data-rv style="--d:.06s"><span class="mono">Reminders</span><b>Opt-in</b><span>Only for an action you chose, at the time you chose.</span></div>
+        <div data-rv style="--d:.12s"><span class="mono">Check-ins</span><b>1 press</b><span>Press and hold the reminder to log it. No need to open the app.</span></div>
+        <div data-rv style="--d:.18s"><span class="mono">Urgent</span><b>Always</b><span>Breaks through Focus. Goes to the person and to the family they picked.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hf-sec hf-watch" id="hf-watch" data-anim>
+    <div class="glow" aria-hidden="true"><div class="orb-l"><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="wrap">
+      <div class="hf-meta mono"><span>09 · Watch</span><span>Screens W1–W5 · voice in chapter 04</span></div>
+      <h2 class="hf-h" data-rv>The watch: one line and one button</h2>
+      <p class="hf-p" data-rv style="--d:.08s">The shortest version of the same system: one AI line, one big button, nothing to scroll.</p>
+      <div class="watches">
+        <figure class="wch fl" style="--fd:0s"><span class="bd t"></span><span class="bd b"></span><div class="cs"><img decoding="async" src="img/hf/w1.webp" alt="Watch face: 9:41 with a short night complication, 45 minutes under usual" loading="lazy"></div><span class="cr"></span><span class="sb"></span><figcaption><span class="mono">W1</span><b>Face</b><span>Last night at a glance.</span></figcaption></figure>
+        <figure class="wch fl" style="--fd:-1.2s"><span class="bd t"></span><span class="bd b"></span><div class="cs"><img decoding="async" src="img/hf/w2.webp" alt="Watch insight: headache days follow short nights, with a lights out button" loading="lazy"></div><span class="cr"></span><span class="sb"></span><figcaption><span class="mono">W2</span><b>Insight</b><span>One line, one action.</span></figcaption></figure>
+        <figure class="wch fl big" style="--fd:-2.4s"><span class="bd t"></span><span class="bd b"></span><div class="cs"><img decoding="async" src="img/hf/w3.webp" alt="Watch check-in: how is your head, fine, not good or bad" loading="lazy"></div><span class="cr"></span><span class="sb"></span><figcaption><span class="mono">W3</span><b>Check-in</b><span>Three big taps.</span></figcaption></figure>
+        <figure class="wch fl" style="--fd:-3.6s"><span class="bd t"></span><span class="bd b"></span><div class="cs"><img decoding="async" src="img/hf/w4.webp" alt="Watch bedtime ring: 20 minutes to lights out, day 3 of 7" loading="lazy"></div><span class="cr"></span><span class="sb"></span><figcaption><span class="mono">W4</span><b>Bedtime</b><span>The plan, counting down.</span></figcaption></figure>
+        <figure class="wch fl" style="--fd:-4.8s"><span class="bd t"></span><span class="bd b"></span><div class="cs"><img decoding="async" src="img/hf/w5.webp" alt="Urgent watch alert in orange: pulse 124 for 20 minutes, emergency and I am OK buttons" loading="lazy"></div><span class="cr"></span><span class="sb"></span><figcaption><span class="mono">W5</span><b>Urgent</b><span>The wrist taps first.</span></figcaption></figure>
+      </div>
+      <div class="watch-notes">
+        <div data-rv><span class="mono">01</span><b>Same voice, smaller</b><span>The ticker line is the whole message. Everything else is a button.</span></div>
+        <div data-rv style="--d:.08s"><span class="mono">02</span><b>Big targets</b><span>Every tap target is at least 42 pt high, full width.</span></div>
+        <div data-rv style="--d:.16s"><span class="mono">03</span><b>Orange means act</b><span>Only urgent screens turn orange. If the wrist is orange, look now.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hf-sec" id="hf-surfaces">
+    <div class="wrap">
+      <div class="hf-meta mono"><span>10 · One insight, every surface</span><span>How the 14-day story travels</span></div>
+      <h2 class="hf-h" data-rv>How one insight moves across devices</h2>
+      <div class="eco" data-anim>
+        <span class="line" aria-hidden="true"><i></i></span>
+        <div class="st" data-rv><div class="th"><span class="band" aria-hidden="true"></span></div><span class="mono">Band · nightly</span><b>Notices 5 short nights</b><span>Sleep and pulse, all day, no taps.</span></div>
+        <div class="st" data-rv style="--d:.08s"><div class="th"><div class="ph"><img decoding="async" src="img/hf/14.webp" alt="" loading="lazy"></div></div><span class="mono">Phone · morning</span><b>Explains and suggests</b><span>The insight, the evidence, one action.</span></div>
+        <div class="st" data-rv style="--d:.16s"><div class="th"><figure class="wch"><span class="bd t"></span><span class="bd b"></span><div class="cs"><img decoding="async" src="img/hf/w4.webp" alt="" loading="lazy"></div><span class="cr"></span><span class="sb"></span></figure></div><span class="mono">Watch · 22:40</span><b>Nudges at bedtime</b><span>Only because you added the action.</span></div>
+        <div class="st" data-rv style="--d:.24s"><div class="th"><div class="ph"><img decoding="async" src="img/hf/11.webp" alt="" loading="lazy"></div></div><span class="mono">Family · if shared</span><b>Keeps them calm</b><span>A daily line, or alerts only. You choose.</span></div>
+        <div class="st" data-rv style="--d:.32s"><div class="th"><div class="ph"><img decoding="async" src="img/hf/10.webp" alt="" loading="lazy"></div></div><span class="mono">Doctor · 24 Nov</span><b>Gets the summary</b><span>14 days of log, sleep and what you tried, as a PDF.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hf-sec hf-hot" id="hf-safety">
+    <div class="wrap">
+      <div class="hf-meta mono"><span>11 · Safety</span><span>Screen 12</span></div>
+      <div class="safe">
+        <div>
+          <h2 class="hf-h" data-rv>Safety rules: no diagnoses, the source is always visible</h2>
+          <ol data-rv style="--d:.1s">
+            <li>No diagnoses. The app talks about patterns in your data, never about conditions.</li>
+            <li>Every answer shows its source and the dates it used.</li>
+            <li>Confidence is always visible: likely link, possible, not enough data.</li>
+            <li>Chest pain, fainting or a long run of very high pulse skip the chat and go straight to emergency and family contacts.</li>
+            <li>No numbers the band cannot measure.</li>
+          </ol>
+        </div>
+        <figure class="ph" data-rv data-par="-0.05"><img decoding="async" src="img/hf/12.webp" alt="Urgent screen: this needs a doctor today, with buttons to call emergency services or a family member" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="hf-sec" id="hf-family">
+    <div class="wrap">
+      <div class="hf-meta mono"><span>12 · Family</span><span>Screen 11</span></div>
+      <div class="split">
+        <div>
+          <h2 class="hf-h" data-rv>Access for family without private details</h2>
+          <p class="hf-p" data-rv style="--d:.08s">Each person chooses what to share, and the family screen starts with who needs attention.</p>
+          <div class="levels">
+            <div class="lv" data-rv><div class="bar"><i style="width:100%"></i></div><b>Everything</b><span>All metrics and check-ins.</span></div>
+            <div class="lv" data-rv style="--d:.08s"><div class="bar"><i style="width:45%"></i></div><b>Daily summary</b><span>One line a day, no details.</span></div>
+            <div class="lv" data-rv style="--d:.16s"><div class="bar"><i style="width:12%;background:var(--hot)"></i></div><b>Alerts only</b><span>Only when something is urgent.</span></div>
+          </div>
+        </div>
+        <figure class="ph" data-rv data-par="-0.04"><img decoding="async" src="img/hf/11.webp" alt="Family: Mom needs attention with a call button, Arsen is all good, you share alerts only" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="hf-sec hf-white hf-states" id="hf-states">
+    <div class="wrap">
+      <div class="hf-meta mono"><span>13 · Onboarding and edge states</span><span>Scroll sideways</span></div>
+      <h2 class="hf-h" data-rv>Edge states: empty, learning, offline, urgent</h2>
+    </div>
+    <div class="strip" tabindex="0" role="region" aria-label="Screens for every state, scroll sideways">
+      <figure><div class="ph"><img decoding="async" src="img/hf/01.webp" alt="Welcome screen: your body, explained" loading="lazy"></div><figcaption><span class="mono">01</span><b>Welcome</b></figcaption></figure>
+      <figure><div class="ph"><img decoding="async" src="img/hf/02.webp" alt="Choose where your data comes from: Healthify Band, Apple Health or no device yet" loading="lazy"></div><figcaption><span class="mono">02</span><b>Connect a source</b></figcaption></figure>
+      <figure><div class="ph"><img decoding="async" src="img/hf/03.webp" alt="Pick up to three areas to keep an eye on" loading="lazy"></div><figcaption><span class="mono">03</span><b>Pick a focus</b></figcaption></figure>
+      <figure><div class="ph"><img decoding="async" src="img/hf/04.webp" alt="Home during the first days: learning you, day 2 of 7" loading="lazy"></div><figcaption><span class="mono">04</span><b>Learning, day 2 of 7</b></figcaption></figure>
+      <figure><div class="ph"><img decoding="async" src="img/hf/13.webp" alt="Home when the band is offline: numbers dimmed, insights paused" loading="lazy"></div><figcaption><span class="mono">13</span><b>Band offline</b></figcaption></figure>
+      <figure><div class="ph"><img decoding="async" src="img/hf/10.webp" alt="Health status: recurring headache, what you are trying, and a summary for your doctor" loading="lazy"></div><figcaption><span class="mono">10</span><b>Summary for a doctor</b></figcaption></figure>
+      <figure><div class="ph"><img decoding="async" src="img/hf/12.webp" alt="Urgent screen: this needs a doctor today" loading="lazy"></div><figcaption><span class="mono">12</span><b>Urgent</b></figcaption></figure>
     </div>
   </section>
 
   <section class="hf-sec" id="hf-system">
     <div class="wrap">
-      <p class="hf-k mono" data-rv>07 · Design system</p>
-      <h2 class="hf-h" data-rv>A small system with written rules</h2>
-      <p class="hf-p" data-rv style="--d:.06s">Components for the phone, lock screen and watch, plus guidelines in 9 areas, so a new screen fits without a review.</p>
-      <figure class="hf-sys" data-rv><img decoding="async" src="img/hf/system-top.webp" alt="Part of the Figma component sheet: orb states, buttons, action buttons, AI ticker, metric, device card and chips" loading="lazy"></figure>
+      <div class="hf-meta mono"><span>14 · Design system</span><span>Foundations · components · guidelines in Figma</span></div>
+      <h2 class="hf-h" data-rv>A design system for three screen sizes</h2>
+      <p class="hf-p" data-rv style="--d:.08s">Every screen is built from the same variables, text styles and components, with guidelines for each, so a new screen fits without a review.</p>
+      <div class="sys" data-rv><img decoding="async" src="img/hf/system.webp" alt="Figma component sheet: orb states, buttons in seven styles and three sizes, action buttons, AI ticker, chips, metric card, options, tab bar, status bar, notifications, menu rows, watch buttons and input bar" loading="lazy"></div>
+      <div class="sys" data-rv><img decoding="async" src="img/hf/guidelines.webp" alt="Guidelines: principles, layout, type, colour, buttons, AI voice, notifications, watch and accessibility" loading="lazy"></div>
+      <div class="sys-notes">
+        <div data-rv><b>3</b><span>typefaces with one job each: interface, data, AI voice</span></div>
+        <div data-rv style="--d:.06s"><b>2</b><span>accent colours: blue for actions, orange for attention</span></div>
+        <div data-rv style="--d:.12s"><b>4</b><span>orb states: calm, attention, learning, offline</span></div>
+        <div data-rv style="--d:.18s"><b>9</b><span>guideline areas, from layout to the AI voice</span></div>
+      </div>
       <ul class="hf-rules">
         <li data-rv>One primary action per screen.</li>
         <li data-rv style="--d:.06s">Orange only when a person needs to act.</li>
@@ -2488,9 +3074,31 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
     </div>
   </section>
 
-  <section class="hf-sec hf-white" id="hf-measure">
+  <section class="hf-wall" id="hf-wall" aria-label="All screens" data-anim>
+    <div class="wrap"><div class="hf-meta mono"><span>15 · Every screen</span><span>Hover to pause</span></div></div>
+    <h2 class="ttl" data-rv>Every screen.<span>Four surfaces, one system</span></h2>
+    <div class="rows" aria-hidden="true"><div class="rw-l"><img decoding="async" src="img/hf/05.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/07.webp" alt="" loading="lazy"><img decoding="async" class="w" src="img/hf/w1.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/14.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/06.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/c4.webp" alt="" loading="lazy"><img decoding="async" class="w" src="img/hf/w6.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/b1.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/08.webp" alt="" loading="lazy"><img decoding="async" class="w" src="img/hf/w2.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/15.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/09.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/c1.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/11.webp" alt="" loading="lazy"><img decoding="async" class="w" src="img/hf/w3.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/17.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/05.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/07.webp" alt="" loading="lazy"><img decoding="async" class="w" src="img/hf/w1.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/14.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/06.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/c4.webp" alt="" loading="lazy"><img decoding="async" class="w" src="img/hf/w6.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/b1.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/08.webp" alt="" loading="lazy"><img decoding="async" class="w" src="img/hf/w2.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/15.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/09.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/c1.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/11.webp" alt="" loading="lazy"><img decoding="async" class="w" src="img/hf/w3.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/17.webp" alt="" loading="lazy"></div><div class="rw-l r"><img decoding="async" src="img/hf/17.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/01.webp" alt="" loading="lazy"><img decoding="async" class="w" src="img/hf/w4.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/03.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/b2.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/16.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/04.webp" alt="" loading="lazy"><img decoding="async" class="w" src="img/hf/w5.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/10.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/b3.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/12.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/c2.webp" alt="" loading="lazy"><img decoding="async" class="w" src="img/hf/w7.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/c3.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/02.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/13.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/17.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/01.webp" alt="" loading="lazy"><img decoding="async" class="w" src="img/hf/w4.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/03.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/b2.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/16.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/04.webp" alt="" loading="lazy"><img decoding="async" class="w" src="img/hf/w5.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/10.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/b3.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/12.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/c2.webp" alt="" loading="lazy"><img decoding="async" class="w" src="img/hf/w7.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/c3.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/02.webp" alt="" loading="lazy"><img decoding="async" src="img/hf/13.webp" alt="" loading="lazy"></div></div>
+  </section>
+
+  <section class="hf-sec" id="hf-ba">
     <div class="wrap">
-      <p class="hf-k mono" data-rv>08 · What I’d measure</p>
+      <div class="hf-meta mono"><span>16 · Before and after</span><span>Same product, new language</span></div>
+      <h2 class="hf-h" data-rv>Before and after the redesign</h2>
+      <div class="ba">
+        <div class="old" data-rv><span class="lbl mono">Before</span><img decoding="async" src="img/healthify.jpg" alt="The first version: six home screens in frosted glass, one per health category" loading="lazy"></div>
+        <div class="new" data-rv style="--d:.1s"><span class="lbl mono">After</span><figure class="ph"><img decoding="async" src="img/hf/05.webp" alt="The new home screen with the AI ticker and the body-state orb" loading="lazy"></figure></div>
+      </div>
+      <div class="ba-notes">
+        <div data-rv><b>Kept</b>Numbered categories, big numbers, the orb and the dark sensation screens.</div>
+        <div data-rv style="--d:.08s"><b>Dropped</b>Frosted glass and system type. They made it look like every other health app on iOS.</div>
+        <div data-rv style="--d:.16s"><b>Added</b>A voice for the AI, one action colour, one attention colour, and states for every situation.</div>
+      </div>
+    </div>
+  </section>
+
+<section class="hf-sec hf-white" id="hf-measure">
+    <div class="wrap">
+      <div class="hf-meta mono"><span>17 · What I’d measure</span><span>Result · metrics to watch</span></div>
       <h2 class="hf-h" data-rv>Before launch: how I’ll know it works.</h2>
       <p class="hf-plan mono" data-rv><i></i>Planned · not tested yet</p>
       <div class="hf-met" role="table" aria-label="Metrics I would watch">
@@ -2627,6 +3235,10 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
           <ol class="idv-stops"><li><button type="button" data-y="0" aria-pressed="true"><i>01</i><b>Write a post</b><span>The page’s main action sits in the header.</span></button></li><li><button type="button" data-y="373" aria-pressed="false"><i>02</i><b>Hashtag shelves</b><span>#devlogs, #guides, #mods as tiles.</span></button></li><li><button type="button" data-y="733" aria-pressed="false"><i>03</i><b>Post</b><span>Author, follow, gallery, reactions.</span></button></li><li><button type="button" data-y="3000" aria-pressed="false"><i>04</i><b>Premium</b><span>The one ad slot sells removing ads.</span></button></li></ol>
         </div>
       </div>
+      <p class="idv-sub mono" data-rv>Desktop, screen by screen · scroll sideways</p>
+    </div>
+    <ol class="idv-strip" tabindex="0" aria-label="Desktop screens, scroll sideways"><li><div class="idv-br"><img src="img/id/w-home.webp" width="960" height="600" loading="lazy" decoding="async" alt="Indie Dive desktop, Home · top"></div><p><b>Home · top</b><span>Your avatar in the logo, then collections by game.</span></p></li><li><div class="idv-br"><img src="img/id/w-home2.webp" width="960" height="600" loading="lazy" decoding="async" alt="Indie Dive desktop, Home · articles"></div><p><b>Home · articles</b><span>One feature, two popular pieces, then rows.</span></p></li><li><div class="idv-br"><img src="img/id/w-home3.webp" width="960" height="600" loading="lazy" decoding="async" alt="Indie Dive desktop, Home · news"></div><p><b>Home · news</b><span>Rows and a grid of short news, by tag.</span></p></li><li><div class="idv-br"><img src="img/id/w-news.webp" width="960" height="600" loading="lazy" decoding="async" alt="Indie Dive desktop, Article · top"></div><p><b>Article · top</b><span>Author, tag and a loud pixel title.</span></p></li><li><div class="idv-br"><img src="img/id/w-news2.webp" width="960" height="600" loading="lazy" decoding="async" alt="Indie Dive desktop, Article · story"></div><p><b>Article · story</b><span>Calm text with a gallery inside.</span></p></li><li><div class="idv-br"><img src="img/id/w-posts.webp" width="960" height="600" loading="lazy" decoding="async" alt="Indie Dive desktop, Community · top"></div><p><b>Community · top</b><span>The alien avatar in the logo, hashtag shelves.</span></p></li><li><div class="idv-br"><img src="img/id/w-posts2.webp" width="960" height="600" loading="lazy" decoding="async" alt="Indie Dive desktop, Community · post"></div><p><b>Community · post</b><span>A reader post with a big image and reactions.</span></p></li><li><div class="idv-br"><img src="img/id/w-posts3.webp" width="960" height="600" loading="lazy" decoding="async" alt="Indie Dive desktop, Community · feed"></div><p><b>Community · feed</b><span>Posts with follow, reactions and shares.</span></p></li></ol>
+    <div class="wrap">
     </div>
   </section>
 
@@ -2654,6 +3266,8 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
           </ul><p class="idv-cap mono">News of the week · tap a tag. One colour per category, dark text on every one</p></div>
         <div data-rv style="--d:.08s"><button type="button" class="idv-like" id="idvLike" aria-pressed="false" aria-label="Like this article"><svg viewBox="0 0 14 12" aria-hidden="true"><path d="M2 1h3v1h1v1h2V2h1V1h3v1h1v4h-1v1h-1v1h-1v1H9v1H8v1H6v-1H5V9H4V8H3V7H2V6H1V2h1z"/></svg><span id="idvLikeN">543</span></button><p class="idv-cap mono">Orange is for your actions: like, write, save</p></div>
       </div>
+      <h3 class="idv-h3 idv-kith" data-rv>The parts every page is built from</h3>
+      <div class="idv-kit"><figure class="w2" data-rv><div class="pic"><img src="img/id/c-feature.webp" loading="lazy" decoding="async" alt="Feature pair"></div><figcaption><b>Feature pair</b><span>Image first, tag on top, title over a dark fade.</span></figcaption></figure><figure class="tall" data-rv><div class="pic"><img src="img/id/card1.webp" loading="lazy" decoding="async" alt="Collection card"></div><figcaption><b>Collection card</b><span>Cover, heart in the corner, game name and count.</span></figcaption></figure><figure class="w2" data-rv><div class="pic"><img src="img/id/c-gallery.webp" loading="lazy" decoding="async" alt="Article gallery"></div><figcaption><b>Article gallery</b><span>Cover plus three related pieces you can flip.</span></figcaption></figure><figure class="" data-rv><div class="pic"><img src="img/id/c-news.webp" loading="lazy" decoding="async" alt="News item"></div><figcaption><b>News item</b><span>Tag, title, two lines of lead. The left column is made of them.</span></figcaption></figure><figure class="w2" data-rv><div class="pic"><img src="img/id/c-row.webp" loading="lazy" decoding="async" alt="Article row"></div><figcaption><b>Article row</b><span>Image, title, lead, author in orange, time on the right.</span></figcaption></figure><figure class="" data-rv><div class="pic"><img src="img/id/c-author.webp" loading="lazy" decoding="async" alt="Side post"></div><figcaption><b>Side post</b><span>The compact version for the side column.</span></figcaption></figure><figure class="w2" data-rv><div class="pic"><img src="img/id/c-premium.webp" loading="lazy" decoding="async" alt="Premium banner"></div><figcaption><b>Premium banner</b><span>The one illustrated ad slot, and it sells removing ads.</span></figcaption></figure><figure class="" data-rv><div class="pic"><img src="img/id/c-userpost.webp" loading="lazy" decoding="async" alt="Reader post"></div><figcaption><b>Reader post</b><span>Avatar, posts count, hashtag, preview, reactions.</span></figcaption></figure><figure class="w2" data-rv><div class="pic"><img src="img/id/c-post.webp" loading="lazy" decoding="async" alt="Community post"></div><figcaption><b>Community post</b><span>Author with follow, gallery, text, reactions, actions.</span></figcaption></figure><figure class="" data-rv><div class="pic"><div class="idv-acts"><img src="img/id/c-write.webp" width="297" height="60" loading="lazy" decoding="async" alt="Write a post button"><img src="img/id/c-like.webp" width="167" height="60" loading="lazy" decoding="async" alt="Like button with a count"><img src="img/id/c-follow.webp" width="159" height="50" loading="lazy" decoding="async" alt="Follow button"></div></div><figcaption><b>Header actions</b><span>Orange is for “yours”: write, like. Grey outline for following.</span></figcaption></figure><figure class="w3" data-rv><div class="pic"><img src="img/id/c-composer.webp" loading="lazy" decoding="async" alt="Hashtags and composer"></div><figcaption><b>Hashtags and composer</b><span>Topics as tiles, then one line to start a post.</span></figcaption></figure></div>
     </div>
   </section>
 
@@ -2668,6 +3282,8 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
         <figure data-rv style="--d:.16s"><div class="idv-ph"><div class="scr"><div class="roll" tabindex="0" aria-label="Mobile community, scroll inside the phone"><img decoding="async" src="img/id/ml3.webp" alt="Mobile community page: alien avatar in the logo, hashtag shelves, composer and posts" loading="lazy"></div><img decoding="async" class="ov-sb" src="img/id/sb-community.webp" alt=""><img decoding="async" class="ov-tb" src="img/id/tb-community.webp" alt=""><i class="ov-hi"></i></div></div><figcaption class="mono">Community</figcaption></figure>
       </div>
       <p class="idv-cap mono idv-phint" data-rv>Scroll inside a phone</p>
+      <p class="idv-sub mono" data-rv>One reading flow, four screens</p>
+      <div class="idv-phrow"><figure data-rv style="--d:0.00s"><div class="idv-ph"><div class="scr"><img src="img/id/m1.webp" width="750" height="1624" loading="lazy" decoding="async" alt="Mobile home screen"></div></div><figcaption><b>Home</b><span>Shelf of collections and the tab bar.</span></figcaption></figure><figure data-rv style="--d:0.06s"><div class="idv-ph"><div class="scr"><img src="img/id/m2.webp" width="750" height="1624" loading="lazy" decoding="async" alt="Mobile article screen"></div></div><figcaption><b>Article</b><span>Author first, then the tag and title.</span></figcaption></figure><figure data-rv style="--d:0.12s"><div class="idv-ph"><div class="scr"><img src="img/id/m2b.webp" width="750" height="1624" loading="lazy" decoding="async" alt="Mobile like screen"></div></div><figcaption><b>Like</b><span>A full-width button on small screens.</span></figcaption></figure><figure data-rv style="--d:0.18s"><div class="idv-ph"><div class="scr"><img src="img/id/m3.webp" width="750" height="1624" loading="lazy" decoding="async" alt="Mobile community screen"></div></div><figcaption><b>Community</b><span>The alien avatar takes over the logo.</span></figcaption></figure></div>
     </div>
   </section>
 
@@ -2760,7 +3376,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
   </header>
 
   <nav class="jk-toc" aria-label="Case chapters"><div class="in">
-    <button type="button" data-go="jk-x1"><i>01</i>2022</button><button type="button" data-go="jk-x2"><i>02</i>Problem</button><button type="button" data-go="jk-x3"><i>03</i>Directions</button><button type="button" data-go="jk-x4"><i>04</i>Projects</button><button type="button" data-go="jk-x5"><i>05</i>Services</button><button type="button" data-go="jk-x6"><i>06</i>Bloggers</button><button type="button" data-go="jk-x8"><i>07</i>Full page</button>
+    <button type="button" data-go="jk-x1"><i>01</i>2022</button><button type="button" data-go="jk-x2"><i>02</i>Problem</button><button type="button" data-go="jk-x3"><i>03</i>Directions</button><button type="button" data-go="jk-x4"><i>04</i>Projects</button><button type="button" data-go="jk-x5"><i>05</i>Services</button><button type="button" data-go="jk-x6"><i>06</i>Bloggers</button><button type="button" data-go="jk-x7"><i>07</i>Sections</button><button type="button" data-go="jk-x8"><i>08</i>Full page</button>
   </div></nav>
 
   <section class="jk-sec white" id="jk-x1">
@@ -2885,9 +3501,18 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
     </div>
   </section>
 
+  <section class="jk-sec white" id="jk-x7">
+    <div class="wrap">
+      <div class="jk-meta mono"><span>07 · Sections</span><span>Figma · 1440</span></div>
+      <h2 class="jk-h" data-rv>Section by section</h2>
+      <p class="jk-p" data-rv>Eight sections on one grid, dark and white in turn. Scroll sideways.</p>
+    </div>
+    <ol class="jk-strip" tabindex="0" aria-label="Home page sections, scroll sideways"><li><div class="jk-br "><img src="img/jks/sec/hero.webp" width="1200" height="750" loading="lazy" decoding="async" alt="2026 redesign, Home section"></div><p><i class="mono">01</i><b>Home</b><span>The arc of work around one line and one button.</span></p></li><li><div class="jk-br "><img src="img/jks/sec/projects.webp" width="1200" height="750" loading="lazy" decoding="async" alt="2026 redesign, Projects section"></div><p><i class="mono">02</i><b>Projects</b><span>28 cases as a strip of pictures.</span></p></li><li><div class="jk-br "><img src="img/jks/sec/services.webp" width="1200" height="750" loading="lazy" decoding="async" alt="2026 redesign, Services section"></div><p><i class="mono">03</i><b>Services</b><span>Six rows, one open at a time.</span></p></li><li><div class="jk-br "><img src="img/jks/sec/bloggers.webp" width="1200" height="750" loading="lazy" decoding="async" alt="2026 redesign, Bloggers section"></div><p><i class="mono">04</i><b>Bloggers</b><span>Faces on a slow carousel.</span></p></li><li><div class="jk-br "><img src="img/jks/sec/production.webp" width="1200" height="750" loading="lazy" decoding="async" alt="2026 redesign, Production section"></div><p><i class="mono">05</i><b>Production</b><span>Four formats as tall cards.</span></p></li><li><div class="jk-br "><img src="img/jks/sec/series.webp" width="1200" height="750" loading="lazy" decoding="async" alt="2026 redesign, Series and scripts section"></div><p><i class="mono">06</i><b>Series and scripts</b><span>Two more teams, one row each.</span></p></li><li><div class="jk-br "><img src="img/jks/sec/about.webp" width="1200" height="750" loading="lazy" decoding="async" alt="2026 redesign, About section"></div><p><i class="mono">07</i><b>About</b><span>Four numbers and the client list.</span></p></li><li><div class="jk-br "><img src="img/jks/sec/contact.webp" width="1200" height="750" loading="lazy" decoding="async" alt="2026 redesign, Contact section"></div><p><i class="mono">08</i><b>Contact</b><span>Pick a service, leave a phone.</span></p></li></ol>
+  </section>
+
   <section class="jk-sec" id="jk-x8">
     <div class="wrap">
-      <div class="jk-meta mono"><span>07 · Full page</span><span>Desktop · 1440</span></div>
+      <div class="jk-meta mono"><span>08 · Full page</span><span>Desktop · 1440</span></div>
       <h2 class="jk-h" data-rv>The whole home page</h2>
       <p class="jk-p" data-rv>Top to bottom, in three parts.</p>
       <div class="jk-full" data-rv style="--d:.08s">
@@ -2958,6 +3583,9 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
       <h2 class="kl-h2" data-rv>I sat down with the app as a buyer. Four places stopped me.</h2>
       <p class="kl-p" data-rv style="--d:.08s">I opened a Toyota Camry listing, wrote to the seller, looked for the car’s history and tried the filters. The red marks are mine.</p>
 
+      <p class="kl-lbl mono kl-rowk" data-rv>The live app, five screens I went through</p>
+      <div class="kl-row" data-rv><figure><div class="kl-ph"><img decoding="async" loading="lazy" src="img/kolesa/b-login.webp" alt="Live Kolesa app, sign in screen"></div><figcaption><b>Sign in</b><span>Phone number first.</span></figcaption></figure><figure><div class="kl-ph"><img decoding="async" loading="lazy" src="img/kolesa/b-listing.webp" alt="Live Kolesa app, listing screen"></div><figcaption><b>Listing</b><span>Credit under the price.</span></figcaption></figure><figure><div class="kl-ph"><img decoding="async" loading="lazy" src="img/kolesa/b-chat.webp" alt="Live Kolesa app, chat screen"></div><figcaption><b>Chat</b><span>A banner on every chat.</span></figcaption></figure><figure><div class="kl-ph"><img decoding="async" loading="lazy" src="img/kolesa/b-history.webp" alt="Live Kolesa app, car history screen"></div><figcaption><b>Car history</b><span>Waits for the seller.</span></figcaption></figure><figure><div class="kl-ph"><img decoding="async" loading="lazy" src="img/kolesa/b-filter.webp" alt="Live Kolesa app, filters screen"></div><figcaption><b>Filters</b><span>Below-average price is PLUS.</span></figcaption></figure></div>
+      <p class="kl-lbl mono kl-rowk" data-rv>Where I stopped</p>
       <div class="kl-finds">
         <article class="kl-find" data-rv>
           <figure class="kl-shot" style="aspect-ratio:780/680"><img decoding="async" loading="lazy" src="img/kolesa/au-listing.webp" alt="Live listing: price, a PLUS label on price history, a monthly payment and a red credit button, specs below">
@@ -3019,6 +3647,8 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
         <figure><div class="kl-ph"><img decoding="async" loading="lazy" src="img/kolesa/a09.webp" alt="Safe deal with Kaspi installment"></div><figcaption class="mono"><i>4</i>Payment</figcaption></figure>
         <figure><div class="kl-ph"><img decoding="async" loading="lazy" src="img/kolesa/a10.webp" alt="Review after the deal"></div><figcaption class="mono"><i>5</i>Seller review</figcaption></figure>
       </div>
+      <p class="kl-lbl mono" data-rv>Before and after, screen for screen</p>
+      <div class="kl-pairs"><div class="kl-pair" data-rv><p class="mono kl-pk">Listing</p><figure class="kl-bef"><div class="kl-ph"><img decoding="async" loading="lazy" src="img/kolesa/b-listing.webp" alt="Listing in the live app"></div><figcaption><b>Today</b><span>Credit first, specs below.</span></figcaption></figure><span class="kl-arr" aria-hidden="true">→</span><figure><div class="kl-ph"><img decoding="async" loading="lazy" src="img/kolesa/a02.webp" alt="Listing in my version"></div><figcaption><b>My version</b><span>Specs, price history and three questions first.</span></figcaption></figure></div><div class="kl-pair" data-rv><p class="mono kl-pk">Chat</p><figure class="kl-bef"><div class="kl-ph"><img decoding="async" loading="lazy" src="img/kolesa/b-chat.webp" alt="Chat in the live app"></div><figcaption><b>Today</b><span>A banner nobody reads, then a push to call.</span></figcaption></figure><span class="kl-arr" aria-hidden="true">→</span><figure><div class="kl-ph"><img decoding="async" loading="lazy" src="img/kolesa/a04.webp" alt="Chat in my version"></div><figcaption><b>My version</b><span>Deal progress on top, the warning when WhatsApp comes up.</span></figcaption></figure></div><div class="kl-pair" data-rv><p class="mono kl-pk">Car history</p><figure class="kl-bef"><div class="kl-ph"><img decoding="async" loading="lazy" src="img/kolesa/b-history.webp" alt="Car history in the live app"></div><figcaption><b>Today</b><span>Under the credit button, waits for the seller.</span></figcaption></figure><span class="kl-arr" aria-hidden="true">→</span><figure><div class="kl-ph"><img decoding="async" loading="lazy" src="img/kolesa/a03.webp" alt="Car history in my version"></div><figcaption><b>My version</b><span>A checked history with a price forecast.</span></figcaption></figure></div></div>
     </div>
   </section>
 
@@ -3148,6 +3778,15 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
         <div><dt class="mono">How I’d test</dt><dd>5-second test with 5 people: show the screen, hide it, ask “What happened, and what would you do next?” Compare both versions.</dd></div>
       </dl>
     </div>
+  </section>
+
+  <section class="kl-sec kl-nb kl-all" aria-label="All screens of the deal">
+    <div class="wrap">
+      <div class="kl-meta mono"><span>All screens</span><span>In deal order</span></div>
+      <h2 class="kl-h2" data-rv>The deal, screen by screen</h2>
+      <p class="kl-p" data-rv style="--d:.08s">From the listing to the seller’s profile. Scroll sideways.</p>
+    </div>
+    <ol class="kl-strip" tabindex="0" aria-label="Deal screens, scroll sideways"><li><div class="kl-ph"><img decoding="async" loading="lazy" src="img/kolesa/a02.webp" alt="My version, listing screen"></div><p><i class="mono">01</i><b>Listing</b><span>Specs, price history, three questions.</span></p></li><li><div class="kl-ph"><img decoding="async" loading="lazy" src="img/kolesa/a03.webp" alt="My version, car history screen"></div><p><i class="mono">02</i><b>Car history</b><span>Checked on 25+ points.</span></p></li><li><div class="kl-ph"><img decoding="async" loading="lazy" src="img/kolesa/a04.webp" alt="My version, chat screen"></div><p><i class="mono">03</i><b>Chat</b><span>Deal progress on top.</span></p></li><li><div class="kl-ph"><img decoding="async" loading="lazy" src="img/kolesa/a05.webp" alt="My version, call screen"></div><p><i class="mono">04</i><b>Call</b><span>Through Kolesa, numbers hidden.</span></p></li><li><div class="kl-ph"><img decoding="async" loading="lazy" src="img/kolesa/a06.webp" alt="My version, inspection screen"></div><p><i class="mono">05</i><b>Inspection</b><span>Day, time, place. No booking fee.</span></p></li><li><div class="kl-ph"><img decoding="async" loading="lazy" src="img/kolesa/a07.webp" alt="My version, on-site check screen"></div><p><i class="mono">06</i><b>On-site check</b><span>The VIN matches the history.</span></p></li><li><div class="kl-ph"><img decoding="async" loading="lazy" src="img/kolesa/a08.webp" alt="My version, documents screen"></div><p><i class="mono">07</i><b>Documents</b><span>Checked in the app, not in messengers.</span></p></li><li><div class="kl-ph"><img decoding="async" loading="lazy" src="img/kolesa/a09.webp" alt="My version, payment screen"></div><p><i class="mono">08</i><b>Payment</b><span>Safe deal, Kaspi installment.</span></p></li><li><div class="kl-ph"><img decoding="async" loading="lazy" src="img/kolesa/a10.webp" alt="My version, deal review screen"></div><p><i class="mono">09</i><b>Deal review</b><span>Only after a finished deal.</span></p></li><li><div class="kl-ph"><img decoding="async" loading="lazy" src="img/kolesa/a11.webp" alt="My version, seller screen"></div><p><i class="mono">10</i><b>Seller</b><span>A profile built from real deals.</span></p></li></ol>
   </section>
 
   <section class="kl-sec kl-dark" id="kl-s7">
@@ -3326,7 +3965,71 @@ window.CASE_RU = Object.assign(window.CASE_RU || {}, {
   "Moves in search that lead to opening the app card": "Движения в выдаче, после которых открывают карточку",
   "should go up": "должно расти",
   "Screens show demo data with invented app names. AezakmiSO is an internal tool, so the case shows the design, not the company’s data.": "На экранах демо-данные с вымышленными названиями. AezakmiSO — внутренний сервис, поэтому кейс показывает дизайн, а не данные компании.",
-  "Case study · Internal tool · Design + build": "Кейс · Внутренний сервис · Дизайн и разработка"
+  "Case study · Internal tool · Design + build": "Кейс · Внутренний сервис · Дизайн и разработка",
+  "And four more screens": "И ещё четыре экрана",
+  "For leads": "Для лидов",
+  "What hurts our own apps first: text issues, then best place, rating, age and risk.": "Сначала то, что мешает нашим приложениям: проблемы в текстах, затем лучшее место, рейтинг, возраст и риск.",
+  "For designers and releasers": "Для дизайнеров и релизеров",
+  "Each title is checked against the keys the app ranks for, with a plain note on what is missing.": "Каждое название сверяется с ключами, по которым приложение в выдаче, и простым текстом сказано, чего не хватает.",
+  "For designers": "Для дизайнеров",
+  "For product managers and leads": "Для продакт-менеджеров и лидов",
+  "My apps": "Мои приложения",
+  "Texts": "Тексты",
+  "App card · Metadata & graphics": "Карточка · Метаданные и графика",
+  "Screenshots per device and listings per country, then the description and store facts.": "Скриншоты по устройствам и листинги по странам, затем описание и сведения из стора.",
+  "Forecasts & models": "Прогнозы и модели",
+  "Three models, each with a status and a comparison with a simple rule. If the rule wins, the screen says so.": "Три модели, у каждой статус и сравнение с простым правилом. Если правило точнее, экран так и пишет.",
+  "All screens": "Все экраны",
+  "The tool, screen by screen": "Сервис, экран за экраном",
+  "Ten of the twelve screens, top to bottom. Scroll sideways.": "Десять из двенадцати экранов, сверху вниз. Листайте вбок.",
+  "Sign in": "Вход",
+  "The company login, nothing else.": "Вход через аккаунт компании, больше ничего.",
+  "Overview": "Сводка",
+  "Our apps first, then every move in search.": "Сначала наши приложения, затем все движения в выдаче.",
+  "Issues per own app.": "Проблемы по каждому своему приложению.",
+  "Missing keywords per title.": "Недостающие ключи в каждом названии.",
+  "Positions & search": "Позиции и выдача",
+  "Every app’s screenshots in a row.": "Скриншоты каждого приложения в ряд.",
+  "App card": "Карточка",
+  "Place per keyword and country.": "Место по каждому ключу и стране.",
+  "Metadata & graphics": "Метаданные и графика",
+  "Listings per country.": "Листинги по странам.",
+  "History": "История",
+  "Every build and text change.": "Каждая сборка и правка текста.",
+  "Niche & lifetimes": "Ниша и сроки жизни",
+  "How long apps survive.": "Сколько живут приложения.",
+  "How sure each forecast is.": "Насколько уверен каждый прогноз.",
+  "Visual style": "Визуальный стиль",
+  "How the look evolved": "Как менялся внешний вид",
+  "The same Overview in four versions. Each step took colour away until only the answer and the action kept it.": "Одна и та же Сводка в четырёх версиях. С каждым шагом цвета становилось меньше, пока он не остался только у ответа и действия.",
+  "First version": "Первая версия",
+  "Light theme, purple accent.": "Светлая тема, фиолетовый акцент.",
+  "Identity": "Фирменный стиль",
+  "The company’s dark and orange.": "Тёмный и оранжевый цвета компании.",
+  "Calmer cards": "Спокойнее карточки",
+  "Neutral surfaces, one orange card.": "Нейтральные поверхности, одна оранжевая карточка.",
+  "Live": "Рабочая версия",
+  "Our apps first, orange only where action is needed.": "Сначала наши приложения, оранжевый только там, где нужно действие.",
+  "My apps: own apps with text issues, best place, rating, age, status and risk": "Мои приложения: свои приложения с проблемами в текстах, лучшим местом, рейтингом, возрастом, статусом и риском",
+  "Texts: title and description checks with missing keywords per app": "Тексты: проверка названий и описаний с недостающими ключами по приложениям",
+  "App card, metadata and graphics: screenshots per device and listings per country": "Карточка, метаданные и графика: скриншоты по устройствам и листинги по странам",
+  "Forecasts and models: three models with status and accuracy against simple rules": "Прогнозы и модели: три модели со статусом и точностью против простых правил",
+  "Every screen": "Все экраны",
+  "AezakmiSO screens, scroll sideways": "Экраны AezakmiSO, листайте вбок",
+  "Sign in screen": "Экран входа",
+  "Overview screen": "Экран «Сводка»",
+  "My apps screen": "Экран «Мои приложения»",
+  "Texts screen": "Экран «Тексты»",
+  "Positions & search screen": "Экран «Позиции и выдача»",
+  "App card screen": "Экран карточки",
+  "Metadata & graphics screen": "Экран «Метаданные и графика»",
+  "History screen": "Экран «История»",
+  "Niche & lifetimes screen": "Экран «Ниша и сроки жизни»",
+  "Forecasts & models screen": "Экран «Прогнозы и модели»",
+  "AezakmiSO Overview, step 1: First version": "Сводка AezakmiSO, шаг 1: первая версия",
+  "AezakmiSO Overview, step 2: Identity": "Сводка AezakmiSO, шаг 2: фирменный стиль",
+  "AezakmiSO Overview, step 3: Calmer cards": "Сводка AezakmiSO, шаг 3: спокойнее карточки",
+  "AezakmiSO Overview, step 4: Live": "Сводка AezakmiSO, шаг 4: рабочая версия"
 });
 </script>
 <script>
@@ -3338,7 +4041,6 @@ window.CASE_RU = Object.assign(window.CASE_RU || {}, {
   "All work": "Все работы",
   "Own product · 2026": "Проект для клиента · 2026",
   "A health tracker that explains your data": "Трекер здоровья, который объясняет твои данные",
-  "My own product. The first version of my health tracker showed numbers and nothing else. I rebuilt the product logic, the rules for the AI and the visual language.": "Проект для клиента. Первая версия приложения показывала цифры и ничего больше. Новую я спроектировал в одиночку: логику продукта, правила для ИИ, интерфейс и дизайн-систему.",
   "Home screen with the insight of the day: headache days follow short nights, with one action to try, lights out by 23:00": "Главный экран с инсайтом дня: головные боли идут после коротких ночей, и одно действие — отбой до 23:00",
   "Home · insight of the day": "Главная · инсайт дня",
   "Demo data": "Демо-данные",
@@ -3473,7 +4175,57 @@ window.CASE_RU = Object.assign(window.CASE_RU || {}, {
   "7 Nov": "7 ноя",
   "14 Nov": "14 ноя",
   "4 of 5": "4 из 5",
-  "headache days came after a night under 6 hours": "дней с головной болью шли после ночи короче 6 часов"
+  "headache days came after a night under 6 hours": "дней с головной болью шли после ночи короче 6 часов",
+  "AI voice": "Голос ИИ",
+  "The first version": "Первая версия",
+  "What was missing, and what the new version does": "Чего не хватало и что делает новая версия",
+  "The chat has rules: it starts from questions your data can answer, names its source and how sure it is, and hands off to a person when a question is outside its lane.": "У чата есть правила: он начинает с вопросов, на которые могут ответить твои данные, называет источник и уверенность и передаёт вопрос человеку, когда он вне его компетенции.",
+  "Too early to tell": "Пока рано судить",
+  "is a real answer. It names the day it will check again.": "— это настоящий ответ. Он называет день, когда проверит снова.",
+  "05 · How the AI talks": "05 · Как говорит ИИ",
+  "Four states of the orb": "Четыре состояния шара",
+  "In the first version the orb was decoration. Now its colour and motion show the body’s state before you read a number.": "В первой версии шар был украшением. Теперь его цвет и движение показывают состояние тела раньше, чем ты прочитаешь цифру.",
+  "Screens 08 · 09 · B1–B3": "Экраны 08 · 09 · B1–B3",
+  "Body map · part of the check-in": "Карта тела · часть отметки",
+  "Tap where it hurts and set how strong. Each area keeps its own history, so the app can say": "Нажми, где болит, и укажи силу. У каждой зоны своя история, поэтому приложение может сказать",
+  "lower back after long sitting days": "поясница после долгих сидячих дней",
+  "A daily line, or alerts only. You choose.": "Строка в день или только тревоги. Выбираешь ты.",
+  "13 · Onboarding and edge states": "13 · Онбординг и пограничные состояния",
+  "guideline areas, from layout to the AI voice": "разделов гайдлайнов, от сетки до голоса ИИ",
+  "15 · Every screen": "15 · Все экраны",
+  "17 · What I’d measure": "17 · Что я бы измерял",
+  "Result · metrics to watch": "Результат · метрики, за которыми следить",
+  "AI start screen: ask me about your body, suggested questions and the last conversation": "Стартовый экран ИИ: спроси меня о своём теле, подсказанные вопросы и последний разговор",
+  "AI answer: five headaches in fourteen days, sleep comparison, source and two actions": "Ответ ИИ: пять головных болей за четырнадцать дней, сравнение сна, источник и два действия",
+  "Follow-up conversation: sleep 42 minutes longer since the plan, no headache for 3 days, too early to tell": "Продолжение разговора: сон на 42 минуты дольше с начала плана, 3 дня без головной боли, пока рано судить",
+  "Voice mode: the orb listens, live transcript, mute, end and keyboard controls": "Голосовой режим: шар слушает, живая расшифровка, кнопки звука, завершения и клавиатуры",
+  "Watch: ask Healthify by voice, listening": "Часы: спроси Healthify голосом, идёт запись",
+  "Watch: short nights, under 6 hours on 3 of the last 5 nights, set reminder": "Часы: короткие ночи, меньше 6 часов в 3 из последних 5 ночей, поставить напоминание",
+  "Check-in: type of pain, since when, and a possible cause suggested from the data": "Отметка: тип боли, с какого времени и возможная причина, подсказанная данными",
+  "Saved: your fifth headache in fourteen days, four of them after a night under six hours": "Сохранено: пятая головная боль за четырнадцать дней, четыре из них после ночи меньше шести часов",
+  "Check-in starts on a 3D body: where does it hurt, with past spots on the head, stomach and knee": "Отметка начинается с 3D-тела: где болит, с прошлыми точками на голове, животе и колене",
+  "Lower back marked on the back of the body, intensity 6 of 10, feels like a dull ache": "Поясница отмечена на спине, сила 6 из 10, ноющая боль",
+  "Body map for 14 days: head 5 days, lower back 3, stomach 2, right knee 1, each with how sure the app is": "Карта тела за 14 дней: голова 5 дней, поясница 3, живот 2, правое колено 1, у каждой — уверенность приложения",
+  "Expanded notification with a 14-night sleep chart, the AI line and a native action menu": "Раскрытое уведомление с графиком сна за 14 ночей, строкой ИИ и системным меню действий",
+  "Night lock screen with a compact live activity and Dynamic Island counting down to lights out, night 3 of 7": "Ночной экран блокировки с компактной Live Activity и Dynamic Island: отсчёт до отбоя, ночь 3 из 7",
+  "Urgent lock screen alert: pulse above 120 for 20 minutes, call emergency services, call Arsen, I am OK": "Срочное уведомление на экране блокировки: пульс выше 120 уже 20 минут, вызвать скорую, позвонить Арсену, я в порядке",
+  "Watch face: 9:41 with a short night complication, 45 minutes under usual": "Циферблат: 9:41 с усложнением «короткая ночь», на 45 минут меньше обычного",
+  "Watch bedtime ring: 20 minutes to lights out, day 3 of 7": "Кольцо отбоя на часах: 20 минут до отбоя, день 3 из 7",
+  "Urgent watch alert in orange: pulse 124 for 20 minutes, emergency and I am OK buttons": "Срочное оранжевое уведомление на часах: пульс 124 уже 20 минут, кнопки «Скорая» и «Я в порядке»",
+  "Urgent screen: this needs a doctor today, with buttons to call emergency services or a family member": "Срочный экран: нужен врач сегодня, кнопки вызова скорой и звонка близкому",
+  "Family: Mom needs attention with a call button, Arsen is all good, you share alerts only": "Семья: маме нужно внимание, есть кнопка звонка, у Арсена всё хорошо, ты делишься только тревогами",
+  "Screens for every state, scroll sideways": "Экраны для каждого состояния, листай вбок",
+  "Welcome screen: your body, explained": "Экран приветствия: твоё тело, объяснённое",
+  "Choose where your data comes from: Healthify Band, Apple Health or no device yet": "Выбор источника данных: Healthify Band, Apple Health или пока без устройства",
+  "Pick up to three areas to keep an eye on": "Выбери до трёх областей, за которыми следить",
+  "Home during the first days: learning you, day 2 of 7": "Главная в первые дни: изучаю тебя, день 2 из 7",
+  "Home when the band is offline: numbers dimmed, insights paused": "Главная, когда браслет офлайн: цифры приглушены, инсайты на паузе",
+  "Health status: recurring headache, what you are trying, and a summary for your doctor": "Статус здоровья: повторяющаяся головная боль, что ты пробуешь, и сводка для врача",
+  "Urgent screen: this needs a doctor today": "Срочный экран: нужен врач сегодня",
+  "Figma component sheet: orb states, buttons in seven styles and three sizes, action buttons, AI ticker, chips, metric card, options, tab bar, status bar, notifications, menu rows, watch buttons and input bar": "Лист компонентов в Figma: состояния шара, кнопки в семи стилях и трёх размерах, кнопки действий, строка ИИ, чипсы, карточка метрики, опции, таббар, статус-бар, уведомления, строки меню, кнопки часов и поле ввода",
+  "Guidelines: principles, layout, type, colour, buttons, AI voice, notifications, watch and accessibility": "Гайдлайны: принципы, сетка, шрифты, цвет, кнопки, голос ИИ, уведомления, часы и доступность",
+  "The first version: six home screens in frosted glass, one per health category": "Первая версия: шесть главных экранов с матовым стеклом, по одному на категорию здоровья",
+  "The new home screen with the AI ticker and the body-state orb": "Новая главная со строкой ИИ и шаром состояния тела"
 });
 </script>
 <script>
@@ -3636,7 +4388,72 @@ window.CASE_RU = Object.assign(window.CASE_RU || {}, {
   "News of the week · tap a tag. One colour per category, dark text on every one": "Новости недели · нажми на тег. Один цвет на категорию, тёмный текст на каждом",
   "All screens": "Все экраны",
   "Every page.": "Все страницы.",
-  "Desktop and phone.": "Десктоп и телефон."
+  "Desktop and phone.": "Десктоп и телефон.",
+  "Desktop, screen by screen · scroll sideways": "Десктоп, экран за экраном · листайте вбок",
+  "Desktop screens, scroll sideways": "Экраны десктопа, листайте вбок",
+  "Home · top": "Главная · верх",
+  "Your avatar in the logo, then collections by game.": "Ваш аватар в логотипе, затем коллекции по играм.",
+  "Home · articles": "Главная · статьи",
+  "One feature, two popular pieces, then rows.": "Один главный материал, два популярных, затем строки.",
+  "Home · news": "Главная · новости",
+  "Rows and a grid of short news, by tag.": "Строки и сетка коротких новостей по тегам.",
+  "Article · top": "Статья · верх",
+  "Author, tag and a loud pixel title.": "Автор, тег и громкий пиксельный заголовок.",
+  "Article · story": "Статья · текст",
+  "Calm text with a gallery inside.": "Спокойный текст с галереей внутри.",
+  "Community · top": "Сообщество · верх",
+  "The alien avatar in the logo, hashtag shelves.": "Аватар-пришелец в логотипе, полки хэштегов.",
+  "Community · post": "Сообщество · пост",
+  "A reader post with a big image and reactions.": "Пост читателя с большой картинкой и реакциями.",
+  "Community · feed": "Сообщество · лента",
+  "Posts with follow, reactions and shares.": "Посты с подпиской, реакциями и репостами.",
+  "The parts every page is built from": "Детали, из которых собрана каждая страница",
+  "One reading flow, four screens": "Один путь читателя, четыре экрана",
+  "Home": "Главная",
+  "Article": "Статья",
+  "Like": "Лайк",
+  "Community": "Сообщество",
+  "Write a post button": "Кнопка «Написать пост»",
+  "Like button with a count": "Кнопка лайка со счётчиком",
+  "Follow button": "Кнопка «Подписаться»",
+  "Mobile home screen": "Мобильная главная",
+  "Mobile article screen": "Мобильная статья",
+  "Mobile like screen": "Мобильная статья с лайком",
+  "Mobile community screen": "Мобильное сообщество",
+  "Feature pair": "Пара фичеров",
+  "Image first, tag on top, title over a dark fade.": "Сначала картинка, тег сверху, заголовок на тёмном затемнении.",
+  "Collection card": "Карточка коллекции",
+  "Cover, heart in the corner, game name and count.": "Обложка, сердце в углу, название игры и счётчик.",
+  "Article gallery": "Галерея статьи",
+  "Cover plus three related pieces you can flip.": "Обложка и три связанных материала, которые можно листать.",
+  "News item": "Новость",
+  "Tag, title, two lines of lead. The left column is made of them.": "Тег, заголовок, две строки лида. Из них состоит левая колонка.",
+  "Article row": "Строка статьи",
+  "Image, title, lead, author in orange, time on the right.": "Картинка, заголовок, лид, автор оранжевым, время справа.",
+  "Side post": "Пост сбоку",
+  "The compact version for the side column.": "Компактная версия для боковой колонки.",
+  "Premium banner": "Премиум-баннер",
+  "The one illustrated ad slot, and it sells removing ads.": "Единственный иллюстрированный рекламный слот — и он продаёт отключение рекламы.",
+  "Reader post": "Пост читателя",
+  "Avatar, posts count, hashtag, preview, reactions.": "Аватар, число постов, хэштег, превью, реакции.",
+  "Community post": "Пост в сообществе",
+  "Author with follow, gallery, text, reactions, actions.": "Автор с подпиской, галерея, текст, реакции, действия.",
+  "Header actions": "Действия в шапке",
+  "Orange is for “yours”: write, like. Grey outline for following.": "Оранжевый — для «твоего»: написать, лайкнуть. Серая обводка — для подписки.",
+  "Hashtags and composer": "Хэштеги и редактор",
+  "Topics as tiles, then one line to start a post.": "Темы плитками, затем строка, чтобы начать пост.",
+  "Shelf of collections and the tab bar.": "Полка коллекций и панель вкладок.",
+  "Author first, then the tag and title.": "Сначала автор, затем тег и заголовок.",
+  "A full-width button on small screens.": "Кнопка во всю ширину на маленьких экранах.",
+  "The alien avatar takes over the logo.": "Аватар пришельца занимает логотип.",
+  "Indie Dive desktop, Home · top": "Indie Dive, десктоп, главная · верх",
+  "Indie Dive desktop, Home · articles": "Indie Dive, десктоп, главная · статьи",
+  "Indie Dive desktop, Home · news": "Indie Dive, десктоп, главная · новости",
+  "Indie Dive desktop, Article · top": "Indie Dive, десктоп, статья · верх",
+  "Indie Dive desktop, Article · story": "Indie Dive, десктоп, статья · текст",
+  "Indie Dive desktop, Community · top": "Indie Dive, десктоп, сообщество · верх",
+  "Indie Dive desktop, Community · post": "Indie Dive, десктоп, сообщество · пост",
+  "Indie Dive desktop, Community · feed": "Indie Dive, десктоп, сообщество · лента"
 });
 </script>
 <script>
@@ -3727,7 +4544,38 @@ window.CASE_RU = Object.assign(window.CASE_RU || {}, {
   "The whole home page": "Вся главная страница",
   "Top to bottom, in three parts.": "Сверху вниз, в трёх частях.",
   "2022: designed at Elefanto, in a team. 2026: my own redesign, not commissioned by JKS. Copy, numbers, logos and photos come from jks.kz and are used with permission. Tiles in the Figma mockups are colour placeholders.": "2022: дизайн в Elefanto, в команде. 2026: мой собственный редизайн, JKS его не заказывал. Тексты, цифры, логотипы и фото — с jks.kz, используются с разрешения. Плитки в макетах Figma — цветные заглушки.",
-  "Next case: Kolesa.kz": "Следующий кейс: Kolesa.kz"
+  "Next case: Kolesa.kz": "Следующий кейс: Kolesa.kz",
+  "07 · Sections": "07 · Секции",
+  "Figma · 1440": "Figma · 1440",
+  "Section by section": "Секция за секцией",
+  "Eight sections on one grid, dark and white in turn. Scroll sideways.": "Восемь секций на одной сетке, тёмные и белые по очереди. Листайте вбок.",
+  "Sections": "Секции",
+  "08 · Full page": "08 · Вся страница",
+  "Home": "Главная",
+  "The arc of work around one line and one button.": "Дуга из работ вокруг одной строки и одной кнопки.",
+  "Projects": "Проекты",
+  "28 cases as a strip of pictures.": "28 кейсов лентой из картинок.",
+  "Services": "Услуги",
+  "Six rows, one open at a time.": "Шесть строк, открыта одна.",
+  "Bloggers": "Блогеры",
+  "Faces on a slow carousel.": "Лица на медленной карусели.",
+  "Production": "Продакшн",
+  "Four formats as tall cards.": "Четыре формата высокими карточками.",
+  "Series and scripts": "Сериалы и сценарии",
+  "Two more teams, one row each.": "Ещё две команды, по строке на каждую.",
+  "About": "О нас",
+  "Four numbers and the client list.": "Четыре цифры и список клиентов.",
+  "Contact": "Контакты",
+  "Pick a service, leave a phone.": "Выбрать услугу, оставить телефон.",
+  "Home page sections, scroll sideways": "Секции главной, листайте вбок",
+  "2026 redesign, Home section": "Редизайн 2026, секция «Главная»",
+  "2026 redesign, Projects section": "Редизайн 2026, секция «Проекты»",
+  "2026 redesign, Services section": "Редизайн 2026, секция «Услуги»",
+  "2026 redesign, Bloggers section": "Редизайн 2026, секция «Блогеры»",
+  "2026 redesign, Production section": "Редизайн 2026, секция «Продакшн»",
+  "2026 redesign, Series and scripts section": "Редизайн 2026, секция «Сериалы и сценарии»",
+  "2026 redesign, About section": "Редизайн 2026, секция «О нас»",
+  "2026 redesign, Contact section": "Редизайн 2026, секция «Контакты»"
 });
 </script>
 <script>
@@ -3890,7 +4738,72 @@ window.CASE_RU = Object.assign(window.CASE_RU || {}, {
 "Pilot in one city": "Пилот в одном городе",
 "Inspections and the safe deal": "Осмотры и безопасная сделка",
 "My screens use sample data: names, reviews and response times are invented. The safe deal and inspections at a service station are my proposals, not something Kolesa offers today. Screenshots of the live app were taken on 16 Nov 2026; the seller ID is cropped out.": "На моих экранах демо-данные: имена, отзывы и время ответа выдуманы. Безопасная сделка и осмотр на СТО — мои предложения, Kolesa сейчас такого не предлагает. Скриншоты живого приложения сделаны 16 ноября 2026; ID продавца обрезан.",
-"Solution": "Решение"
+"Solution": "Решение",
+  "The live app, five screens I went through": "Живое приложение: пять экранов, которые я прошёл",
+  "Where I stopped": "Где я остановился",
+  "Sign in": "Вход",
+  "Phone number first.": "Сначала номер телефона.",
+  "Listing": "Объявление",
+  "Credit under the price.": "Кредит под ценой.",
+  "Chat": "Чат",
+  "A banner on every chat.": "Баннер в каждом чате.",
+  "Car history": "История авто",
+  "Waits for the seller.": "Ждёт продавца.",
+  "Filters": "Фильтры",
+  "Below-average price is PLUS.": "«Ниже средней цены» — только в PLUS.",
+  "Before and after, screen for screen": "До и после, экран к экрану",
+  "Today": "Сейчас",
+  "My version": "Моя версия",
+  "Credit first, specs below.": "Сначала кредит, характеристики ниже.",
+  "Specs, price history and three questions first.": "Сначала характеристики, история цены и три вопроса.",
+  "A banner nobody reads, then a push to call.": "Баннер, который никто не читает, и подталкивание к звонку.",
+  "Deal progress on top, the warning when WhatsApp comes up.": "Прогресс сделки сверху, предупреждение — когда речь заходит о WhatsApp.",
+  "Under the credit button, waits for the seller.": "Под кнопкой кредита и ждёт продавца.",
+  "A checked history with a price forecast.": "Проверенная история с прогнозом цены.",
+  "All screens": "Все экраны",
+  "In deal order": "В порядке сделки",
+  "The deal, screen by screen": "Сделка, экран за экраном",
+  "From the listing to the seller’s profile. Scroll sideways.": "От объявления до профиля продавца. Листайте вбок.",
+  "Specs, price history, three questions.": "Характеристики, история цены, три вопроса.",
+  "Checked on 25+ points.": "Проверено по 25+ параметрам.",
+  "Deal progress on top.": "Прогресс сделки сверху.",
+  "Call": "Звонок",
+  "Through Kolesa, numbers hidden.": "Через Kolesa, номера скрыты.",
+  "Inspection": "Осмотр",
+  "Day, time, place. No booking fee.": "День, время, место. Без предоплаты за бронь.",
+  "On-site check": "Проверка на месте",
+  "The VIN matches the history.": "VIN совпадает с историей.",
+  "Documents": "Документы",
+  "Checked in the app, not in messengers.": "Проверены в приложении, а не в мессенджерах.",
+  "Payment": "Оплата",
+  "Safe deal, Kaspi installment.": "Безопасная сделка, рассрочка Kaspi.",
+  "Deal review": "Отзыв о сделке",
+  "Only after a finished deal.": "Только после завершённой сделки.",
+  "Seller": "Продавец",
+  "A profile built from real deals.": "Профиль, собранный из реальных сделок.",
+  "All screens of the deal": "Все экраны сделки",
+  "Deal screens, scroll sideways": "Экраны сделки, листайте вбок",
+  "Listing in the live app": "Объявление в живом приложении",
+  "Listing in my version": "Объявление в моей версии",
+  "Chat in the live app": "Чат в живом приложении",
+  "Chat in my version": "Чат в моей версии",
+  "Car history in the live app": "История авто в живом приложении",
+  "Car history in my version": "История авто в моей версии",
+  "Live Kolesa app, sign in screen": "Живое приложение Kolesa, экран: вход",
+  "Live Kolesa app, listing screen": "Живое приложение Kolesa, экран: объявление",
+  "Live Kolesa app, chat screen": "Живое приложение Kolesa, экран: чат",
+  "Live Kolesa app, car history screen": "Живое приложение Kolesa, экран: история авто",
+  "Live Kolesa app, filters screen": "Живое приложение Kolesa, экран: фильтры",
+  "My version, listing screen": "Моя версия, экран: объявление",
+  "My version, car history screen": "Моя версия, экран: история авто",
+  "My version, chat screen": "Моя версия, экран: чат",
+  "My version, call screen": "Моя версия, экран: звонок",
+  "My version, inspection screen": "Моя версия, экран: осмотр",
+  "My version, on-site check screen": "Моя версия, экран: проверка на месте",
+  "My version, documents screen": "Моя версия, экран: документы",
+  "My version, payment screen": "Моя версия, экран: оплата",
+  "My version, deal review screen": "Моя версия, экран: отзыв о сделке",
+  "My version, seller screen": "Моя версия, экран: продавец"
 });
 </script>
 <script>
@@ -4238,11 +5151,11 @@ window.CASE_RU = Object.assign(window.CASE_RU || {}, {
   })();
 
 
-  /* ---------- Healthify case: soft reveals, parallax of the hero phones, the AI ticker typing,
-     the loop cycling Signal → Insight → Action → Check-in, the sleep chart drawing in, chapter bar.
-     One motion per section; timers stop offscreen; all of it off under prefers-reduced-motion. ---------- */
+  /* ---------- Healthify case: soft reveals, headlines that fill grey → ink on scroll, the AI ticker typing (Doto),
+     the orbit loop (Signal → Insight → Action → Check-in) turning while one step lights up, the sleep chart drawing in,
+     parallax of the phones, chapter bar. Loops run only on screen; everything is off under prefers-reduced-motion. ---------- */
   var hf = (function(){
-    var root = document.getElementById('healthify'), started = false, parEls = [], raf = 0;
+    var root = document.getElementById('healthify'), started = false, parEls = [], words = [], raf = 0;
 
     /* sleep chart: 14 nights of demo data, headache days marked (4 of 5 after a night under 6 h) */
     var nights = [7.1,6.9,5.4,7.4,7.0,5.5,6.8,7.2,5.2,7.3,6.3,7.0,6.9,5.8], hd = [3,6,9,11,14];
@@ -4252,45 +5165,57 @@ window.CASE_RU = Object.assign(window.CASE_RU || {}, {
       if (j > -1){ b.className = 'h'; b.style.setProperty('--j', j); } barsEl.appendChild(b); });
     if (chart && !reduce && 'IntersectionObserver' in window) chart.classList.add('wait');
 
+    /* two-tone headlines: the words fill from grey to ink as the headline moves up the screen */
+    root.querySelectorAll('.hf-h, .hf-wall .ttl').forEach(function(h){ var w = document.createElement('span'); w.className = 'hf-w';
+      while (h.firstChild) w.appendChild(h.firstChild); h.appendChild(w); h.classList.add('hfw'); h._w = w; words.push(h);
+      if (reduce) w.style.setProperty('--wp', '100%'); });
+
     /* the ticker types one AI line at a time, like the app; it reads its lines from data-ticker each time, so RU works too */
     function typer(el){
-      var li = 0, k = 0, t = null, live = false;
+      var li = 0, k = 0, t = null, live = false, done = false, once = el.hasAttribute('data-once');
       function lines(){ try { return JSON.parse(el.dataset.ticker); } catch (e) { return [el.textContent]; } }
       function draw(txt){ el.innerHTML = txt.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '<span class="c"></span>'; }
-      function tick(){ t = null; if (!live) return; var L = lines(), txt = L[li % L.length];
-        if (k < txt.length){ k++; draw(txt.slice(0, k)); t = setTimeout(tick, k === txt.length ? 2800 : 34 + Math.random() * 26); }
+      function tick(){ t = null; if (!live || done) return; var L = lines(), txt = L[li % L.length];
+        if (k < txt.length){ k++; draw(txt.slice(0, k)); if (k === txt.length && once && L.length === 1){ done = true; return; }
+          t = setTimeout(tick, k === txt.length ? 2800 : 34 + Math.random() * 26); }
         else { li = (li + 1) % L.length; k = 0; draw(''); t = setTimeout(tick, 320); } }
-      return function(on){ live = on; if (on && !t) t = setTimeout(tick, 420); else if (!on && t){ clearTimeout(t); t = null; } };
+      return function(on){ live = on; if (done) return; if (on && !t){ if (k === 0) draw(''); t = setTimeout(tick, 420); } else if (!on && t){ clearTimeout(t); t = null; } };
     }
 
-    /* the core loop: one step lights up at a time, slowly, only while it is on screen */
-    function cycler(ol){
+    /* the core loop: one step lights up at a time on the orbit and in the list, slowly, only while on screen */
+    function cycler(ol, nodes){
       var items = [].slice.call(ol.children), STEP = 2600, i = -1, t = null;
       ol.style.setProperty('--step', STEP + 'ms');
-      function next(){ i = (i + 1) % items.length; items.forEach(function(li, k){ li.classList.toggle('on', k === i); }); t = setTimeout(next, STEP); }
+      function set(){ items.forEach(function(li, k){ li.classList.toggle('on', k === i); }); nodes.forEach(function(n, k){ n.classList.toggle('on', k === i); }); }
+      function next(){ i = (i + 1) % items.length; set(); t = setTimeout(next, STEP); }
       return function(on){
         if (on && !t){ ol.classList.remove('paused');
-          if (i < 0) t = setTimeout(next, 700);
+          if (i < 0) t = setTimeout(next, 500);
           else { var cur = items[i]; cur.classList.remove('on'); void cur.offsetWidth; cur.classList.add('on'); t = setTimeout(next, STEP); } }
         else if (!on && t){ clearTimeout(t); t = null; ol.classList.add('paused'); } };
     }
-    function ease(o, k, t){ var c = o[k] == null ? t : o[k]; c += (t - c) * .085; if (Math.abs(t - c) < .02) c = t; o[k] = c; return c; }
-    /* scroll-linked parallax: each shot eases toward its target, the loop sleeps when settled or when the view is off */
+    function ease(o, k, t){ var c = o[k] == null ? t : o[k]; c += (t - c) * .085; if (Math.abs(t - c) < .05) c = t; o[k] = c; return c; }
+    /* scroll-linked: parallax of the shots and the headline fill; each eases toward its target, the loop sleeps when settled */
     function frame(){ raf = 0; if (!root.classList.contains('on')) return;
       var vh = innerHeight, wide = innerWidth >= 900, live = false;
-      parEls.forEach(function(el){ var t = 0; if (wide){ var r = el.getBoundingClientRect(), c = r.top + r.height/2 - vh/2; t = Math.max(-40, Math.min(40, c * +el.dataset.par)); }
+      parEls.forEach(function(el){ var r = el.getBoundingClientRect(); if (r.bottom < -vh || r.top > vh * 2) return;
+        var t = 0; if (wide){ var c = r.top + r.height/2 - vh/2; t = Math.max(-40, Math.min(40, c * +el.dataset.par)); }
         var v = ease(el, '_p', t); if (v !== t) live = true; el.style.translate = '0 ' + v.toFixed(2) + 'px'; });
+      words.forEach(function(h){ var r = h.getBoundingClientRect(); if (r.bottom < -vh || r.top > vh * 2) return;
+        var t = Math.max(0, Math.min(100, (vh * .92 - r.top) / (vh * .5) * 100)), v = ease(h, '_c', t); if (v !== t) live = true;
+        h._w.style.setProperty('--wp', v.toFixed(2) + '%'); });
       if (live) raf = requestAnimationFrame(frame); }
     function onScroll(){ if (!raf && !reduce) raf = requestAnimationFrame(frame); }
     function start(){
       if (started){ onScroll(); return; } started = true;
-      var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold:.15, rootMargin:'0px 0px -6% 0px' }) : null;
+      var IO = 'IntersectionObserver' in window;
+      var io = IO ? new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold:.15, rootMargin:'0px 0px -6% 0px' }) : null;
       root.querySelectorAll('[data-rv]').forEach(function(el){ if (io && !reduce) io.observe(el); else el.classList.add('in'); });
 
       /* chapter bar: jump, highlight the chapter in view, progress */
       var toc = root.querySelector('.hf-toc'), bar = toc.querySelector('.bar'), strip = toc.querySelector('.in'), btns = [].slice.call(toc.querySelectorAll('button'));
       btns.forEach(function(b){ b.addEventListener('click', function(){ var t = document.getElementById(b.dataset.go); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }); });
-      if ('IntersectionObserver' in window){
+      if (IO){
         var sio = new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) return;
           btns.forEach(function(b){ b.classList.toggle('on', b.dataset.go === e.target.id); });
           var on = toc.querySelector('button.on'); if (on && strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: on.offsetLeft - strip.clientWidth/2 + on.offsetWidth/2, behavior: reduce ? 'auto' : 'smooth' }); }); }, { rootMargin:'-40% 0px -55% 0px' });
@@ -4306,16 +5231,21 @@ window.CASE_RU = Object.assign(window.CASE_RU || {}, {
       setTimeout(function(){ if (window.HFBody && HFBody.prewarm) HFBody.prewarm(innerWidth < 700 ? 9000 : 13000); }, 900);
 
       /* motion that explains the product: run while on screen, sleep offscreen */
-      var stage = root.querySelector('.hf-stage'), tk = root.querySelector('.hf-tick-float .tick'), loop = document.getElementById('hfLoop');
-      if (!reduce && 'IntersectionObserver' in window){
-        var setTick = tk ? typer(tk) : null, setLoop = loop ? cycler(loop) : null;
-        var lio = new IntersectionObserver(function(es){ es.forEach(function(e){ var on = e.isIntersecting;
-          if (e.target === stage){ stage.classList.toggle('live', on); if (setTick) setTick(on); }
-          else if (e.target === loop && setLoop) setLoop(on); }); }, { threshold:.35 });
-        if (stage) lio.observe(stage); if (loop) lio.observe(loop);
+      var stage = root.querySelector('.hf-stage'), loopOl = document.getElementById('hfLoop'), orbit = root.querySelector('.hf-orbit');
+      if (!reduce && IO){
+        var setLoop = loopOl ? cycler(loopOl, [].slice.call(root.querySelectorAll('#loop .node'))) : null;
+        var tks = [].slice.call(root.querySelectorAll('[data-ticker]')); tks.forEach(function(el){ el._set = typer(el); });
+        var lio = new IntersectionObserver(function(es){ es.forEach(function(e){ var on = e.isIntersecting, el = e.target;
+          if (el === stage) stage.classList.toggle('live', on);
+          else if (el === loopOl && setLoop) setLoop(on);
+          else if (el._set) el._set(on);
+          else el.classList.toggle('run', on); }); }, { threshold:.2 });
+        if (stage) lio.observe(stage); if (loopOl) lio.observe(loopOl);
+        tks.forEach(function(el){ lio.observe(el); });
+        root.querySelectorAll('[data-anim]').forEach(function(el){ lio.observe(el); });
         if (chart){ var cio = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ chart.classList.remove('wait'); cio.disconnect(); } }); }, { threshold:.45 });
           cio.observe(chart); }
-      } else if (stage) stage.classList.add('live');
+      } else { if (stage) stage.classList.add('live'); root.querySelectorAll('[data-anim]').forEach(function(el){ el.classList.add('run'); }); }
 
       if (!reduce){ parEls = [].slice.call(root.querySelectorAll('[data-par]'));
         window.addEventListener('scroll', onScroll, { passive:true }); window.addEventListener('resize', onScroll); onScroll(); }
@@ -4843,21 +5773,54 @@ window.CASE_RU = Object.assign(window.CASE_RU || {}, {
     slides.forEach(function(s, i){ var d = Math.abs(s.offsetLeft - b - x); if (d < bd){ bd = d; best = i; } });
     return best;
   }
+  var cntT = 0;
   function mark(i){
-    cur = i; if (cnt) cnt.textContent = (i < 9 ? '0' : '') + (i + 1);
+    var txt = (i < 9 ? '0' : '') + (i + 1), changed = i !== cur;
+    cur = i;
+    if (cnt && cnt.textContent !== txt){
+      /* the number swaps while faded out, so it never jumps */
+      if (RM || !changed || !home.classList.contains('hm-played')) cnt.textContent = txt;
+      else { clearTimeout(cntT); cnt.classList.add('flip'); cntT = setTimeout(function(){ cnt.textContent = (cur < 9 ? '0' : '') + (cur + 1); cnt.classList.remove('flip'); }, 160); }
+    }
     if (prevB) prevB.disabled = i <= 0; if (nextB) nextB.disabled = i >= slides.length - 1;
+  }
+  /* slide moves are tweened in JS with the page's easing; snapping is off while the tween runs and the tween
+     ends exactly on a snap point, so nothing re-snaps or jumps at the end. Any user input cancels it. */
+  function bez(x1, y1, x2, y2){
+    function a(p1, p2){ return 1 - 3*p2 + 3*p1; } function b(p1, p2){ return 3*p2 - 6*p1; } function c(p1){ return 3*p1; }
+    function at(t, p1, p2){ return ((a(p1,p2)*t + b(p1,p2))*t + c(p1))*t; }
+    function slope(t, p1, p2){ return 3*a(p1,p2)*t*t + 2*b(p1,p2)*t + c(p1); }
+    return function(x){ var t = x; for (var k = 0; k < 6; k++){ var d = slope(t, x1, x2); if (Math.abs(d) < 1e-6) break; t -= (at(t, x1, x2) - x)/d; } return at(clamp(t,0,1), y1, y2); };
+  }
+  var EASE = bez(.2,.7,.2,1), tw = null;
+  function stopTween(){ if (tw){ cancelAnimationFrame(tw.raf); tw = null; track.classList.remove('tw'); } }
+  function tween(to){
+    stopTween();
+    var from = track.scrollLeft, d = to - from; if (Math.abs(d) < 1){ track.scrollLeft = to; return; }
+    var dur = clamp(420 + Math.abs(d)*.12, 480, 700), t0 = 0;
+    track.classList.add('tw');
+    tw = { raf: 0 };
+    (function f(now){
+      if (!tw) return;
+      if (!t0) t0 = now;
+      var p = Math.min(1, (now - t0)/dur);
+      track.scrollLeft = from + d*EASE(p);
+      if (p < 1) tw.raf = requestAnimationFrame(f); else { tw = null; track.classList.remove('tw'); }
+    })(performance.now());
   }
   function goTo(i, instant){
     if (!track || !slides.length) return;
     i = clamp(i, 0, slides.length - 1);
-    track.scrollTo({ left: slides[i].offsetLeft - base(), behavior: instant || RM ? 'auto' : 'smooth' });
+    var x = slides[i].offsetLeft - base();
+    if (instant || RM){ stopTween(); track.scrollLeft = x; } else tween(x);
     mark(i);
   }
   if (track && slides.length){
     track.addEventListener('scroll', function(){
       if (sRaf) return;
-      sRaf = requestAnimationFrame(function(){ sRaf = 0; if (!isGrid() && home.classList.contains('on') && track.offsetWidth) mark(nearest()); });
+      sRaf = requestAnimationFrame(function(){ sRaf = 0; if (!tw && !isGrid() && home.classList.contains('on') && track.offsetWidth) mark(nearest()); });
     }, { passive: true });
+    ['wheel', 'touchstart', 'pointerdown'].forEach(function(ev){ track.addEventListener(ev, stopTween, { passive: true }); });
     if (prevB) prevB.addEventListener('click', function(){ goTo(cur - 1); });
     if (nextB) nextB.addEventListener('click', function(){ goTo(cur + 1); });
     /* ← → move one case while the slider is on screen and focus is not in some other control */
@@ -4907,7 +5870,19 @@ window.CASE_RU = Object.assign(window.CASE_RU || {}, {
     if (save){ try { localStorage.setItem('hmWorkView', v); } catch (e) {} }
     if (!g) goTo(cur, true);
   }
-  segs.forEach(function(b){ b.addEventListener('click', function(){ if (b.getAttribute('aria-pressed') !== 'true') setView(b.dataset.v, true); }); });
+  /* a user switch cross-fades: out (200 ms), change the layout while invisible, back in */
+  var swT = 0;
+  function switchView(v){
+    if (RM || !track){ setView(v, true); return; }
+    segs.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'); });
+    stopTween(); clearTimeout(swT);
+    track.classList.add('hx-out');
+    swT = setTimeout(function(){
+      setView(v, true);
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ track.classList.remove('hx-out'); }); });
+    }, 200);
+  }
+  segs.forEach(function(b){ b.addEventListener('click', function(){ if (b.getAttribute('aria-pressed') !== 'true') switchView(b.dataset.v); }); });
   setView(isGrid() ? 'grid' : 'slider', false);
 
   /* ---------- reveals: each block fades up once ---------- */
@@ -4917,28 +5892,13 @@ window.CASE_RU = Object.assign(window.CASE_RU || {}, {
     rv.forEach(function(el){ io.observe(el); });
   } else rv.forEach(function(el){ el.classList.add('in'); });
 
-  /* ---------- results: bars grow, dots appear and numbers count up once, when a chapter comes into view ---------- */
-  var rzs = $$('.rz-hero, .rz-mini');
-  function rzCount(el){
-    var fin = el.textContent, nums = fin.match(/\d+/g); if (!nums) return;
-    var t0 = 0, dur = 1300;
-    function f(now){
-      if (!t0) t0 = now;
-      var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3), k = 0;
-      el.textContent = p >= 1 ? fin : fin.replace(/\d+/g, function(){ return Math.round(+nums[k++] * e); });
-      if (p < 1) requestAnimationFrame(f);
-    }
-    requestAnimationFrame(f);
-  }
-  function rzGo(ch, anim){
-    if (ch.classList.contains('go')) return;
-    ch.classList.add('go');
-    if (anim) [].forEach.call(ch.querySelectorAll('.rz-n'), rzCount);
-  }
+  /* ---------- results: numbers rise in, bars grow, dots and squares fade in once, when a result comes into view ---------- */
+  var rzs = $$('.rz-hero, .rz-mini'), rzo = null;
+  function rzGo(ch){ ch.classList.add('go'); }
   if ('IntersectionObserver' in window && !RM){
-    var rzo = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ rzGo(e.target, true); rzo.unobserve(e.target); } }); }, { threshold: .35 });
+    rzo = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ rzGo(e.target); rzo.unobserve(e.target); } }); }, { threshold: .35 });
     rzs.forEach(function(ch){ rzo.observe(ch); });
-  } else rzs.forEach(function(ch){ rzGo(ch, false); });
+  } else rzs.forEach(rzGo);
 
   /* ---------- start: called by the router every time home is shown ---------- */
   var played = false, readyT = 0;
@@ -4948,6 +5908,8 @@ window.CASE_RU = Object.assign(window.CASE_RU || {}, {
     if (!intro){
       home.classList.add('hm-instant', 'hm-ready', 'hm-played');
       rv.forEach(function(el){ el.classList.add('in'); if (io) io.unobserve(el); });
+      /* returns and nav links show results in their final state too: nothing replays */
+      rzs.forEach(function(ch){ rzGo(ch); if (rzo) rzo.unobserve(ch); });
       clearTimeout(readyT); readyT = setTimeout(function(){ home.classList.remove('hm-instant'); }, 80);
     } else {
       home.classList.remove('hm-ready');
