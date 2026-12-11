@@ -2227,88 +2227,6 @@ html:not(.hx-scrub) .hx-sl-media{aspect-ratio:16/10!important}
 #cases .csx-media>img{object-position:50% 50%}
 
 
-/* ================= Live covers: one art-directed scene per case, sized in container units ================= */
-.csx-media{container-type:size}
-.lc{position:absolute;inset:0;overflow:hidden;display:block;--e:cubic-bezier(.2,.7,.2,1)}
-.lc img{position:absolute;display:block;max-width:none;-webkit-user-drag:none;user-select:none}
-.lc-t{position:absolute;left:5cqw;top:5cqh;z-index:5;font:600 8cqw/.9 Archivo,"Golos Text",sans-serif;letter-spacing:-.05em;color:#fff}
-@keyframes lc-left{to{transform:translateX(-50%)}}
-@keyframes lc-float{50%{transform:var(--t) translateY(-1.6cqh)}}
-@keyframes lc-blink{50%{opacity:0}}
-/* Healthify: dotted data text behind, two phones turned in space, the AI line typing */
-.lc-hf{background:radial-gradient(60cqw 60cqh at 72% 28%,#6C4BFF 0,transparent 70%),radial-gradient(50cqw 50cqh at 30% 100%,#FF6B3D 0,transparent 70%),#0A0A12}
-.lc-bgtext{position:absolute;inset:-4cqh 0 0;display:flex;flex-direction:column;gap:1cqh;opacity:.13}
-.lc-row{white-space:nowrap;font:900 9cqh/1 Doto,"Martian Mono",monospace;color:#fff;width:max-content;animation:lc-left calc(60s + var(--r)*9s) linear infinite;transform:translateX(calc(var(--r)*-6%))}
-.lc-row:nth-child(2n){animation-direction:reverse}
-.lc-glow{position:absolute;left:50%;top:30%;width:40cqw;height:40cqw;border-radius:50%;background:radial-gradient(#FFB36B,transparent 65%);filter:blur(4cqw);opacity:.55}
-.lc-ph{height:92cqh;border-radius:5cqh;box-shadow:0 4cqh 8cqh #0008}
-.lc-ph.a{right:16cqw;top:9cqh;--t:perspective(1400px) rotateY(-24deg) rotateX(8deg) rotateZ(-3deg);transform:var(--t);animation:lc-float 7s ease-in-out infinite}
-.lc-ph.b{right:3cqw;top:20cqh;height:80cqh;--t:perspective(1400px) rotateY(-30deg) rotateX(8deg) rotateZ(4deg);transform:var(--t);opacity:.85;filter:saturate(.9) brightness(.8);animation:lc-float 9s ease-in-out infinite reverse}
-.lc-ai{position:absolute;left:5cqw;bottom:9cqh;z-index:4;display:flex;align-items:flex-end;gap:.6cqw;padding:2.2cqh 2cqw;border-radius:2cqh;background:#0B0B0F;box-shadow:0 3cqh 6cqh #0007;font:900 3.6cqh/1.15 Doto,monospace;color:#fff}
-.lc-ai i{width:1.4cqw;height:3.6cqh;background:#2E44FF;animation:lc-blink 1s steps(1) infinite}
-.lc-hf .lc-t{font-size:7cqw}
-/* Design production: the kit floating as an exploded stack */
-.lc-pr{background:linear-gradient(135deg,#120A2E 0,#2B1580 46%,#5B2BD6 70%,#FF5A8A 120%)}
-.lc-orb{position:absolute;border-radius:50%;filter:blur(5cqw)}
-.lc-orb.o1{width:50cqw;height:50cqw;right:-8cqw;top:-18cqh;background:#4C7DFF;opacity:.6}
-.lc-orb.o2{width:36cqw;height:36cqw;left:28cqw;bottom:-30cqh;background:#FF5A8A;opacity:.5}
-.lc-stack{position:absolute;left:58%;top:58%;width:52cqw;height:34cqw}
-.lc-ly{left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;border-radius:1.6cqw;background:#fff;box-shadow:-2cqw 3cqw 5cqw #0005;
-  --t:translate(-50%,-50%) rotateX(56deg) rotateZ(-38deg) translateZ(calc((var(--i) - 1.5) * 7cqw));transform:var(--t);animation:lc-spread 6s var(--e) infinite alternate}
-@keyframes lc-spread{from{transform:translate(-50%,-50%) rotateX(56deg) rotateZ(-38deg) translateZ(calc((var(--i) - 1.5) * 2.5cqw))}}
-.lc-pr .lc-t{font-size:7.4cqw}
-.lc-tag{position:absolute;left:5cqw;bottom:6cqh;z-index:5;padding:1.4cqh 1.6cqw;border-radius:99px;background:#fff2;backdrop-filter:blur(8px);font:500 2.6cqh/1 "Golos Text",sans-serif;color:#fff}
-/* AezakmiSO: the brand bolt and the dashboard in perspective */
-.lc-aso{background:#FF4D29}
-.lc-bolt{position:absolute;left:-6cqw;top:-12cqh;height:150cqh;width:auto;fill:#111;opacity:.92;transform:rotate(-8deg)}
-.lc-dash{position:absolute;right:-6cqw;top:16cqh;width:68cqw;aspect-ratio:16/10;border-radius:1.6cqw;overflow:hidden;box-shadow:-3cqw 4cqw 8cqw #0006;
-  --t:perspective(1600px) rotateY(-24deg) rotateX(10deg) rotateZ(2deg);transform:var(--t);animation:lc-float 8s ease-in-out infinite}
-.lc-dash img{inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0}
-.lc-aso .lc-t{top:auto;bottom:5cqh;font:900 9cqw/.85 "ASO RF",Archivo,sans-serif;font-stretch:120%;letter-spacing:-.03em;color:#fff}
-.lc-aso .lc-t span{display:inline-block;transform:skewX(-12deg)}
-/* JKS: the colour tiles turning on an arc around a huge name */
-.lc-jks{background:radial-gradient(70cqw 70cqh at 50% 110%,#1D1D22 0,#0C0C0D 70%)}
-.lc-arc{position:absolute;left:50%;top:104%;width:0;height:0;animation:lc-turn 40s linear infinite}
-@keyframes lc-turn{to{transform:rotate(360deg)}}
-.lc-arc i{position:absolute;left:-6cqw;top:-6cqw;width:12cqw;height:12cqw;border-radius:2.6cqw;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 80%,#fff),var(--c));box-shadow:0 2cqw 4cqw #0007;transform:rotate(var(--a)) translateY(-78cqh) rotate(calc(var(--a) * -1 + 12deg))}
-.lc-jks .lc-t{left:50%;top:50%;transform:translate(-50%,-30%);font:900 26cqw/.8 Archivo,sans-serif;letter-spacing:-.06em}
-.lc-pill{position:absolute;left:50%;bottom:7cqh;transform:translateX(-50%);padding:1.8cqh 2.2cqw;border-radius:99px;background:#E63323;color:#fff;font:600 2.8cqh/1 "Golos Text",sans-serif;white-space:nowrap;transition:background .3s,color .3s}
-/* Indie Dive: pixel night, chunky windows with hard shadows */
-.lc-idv{background:#121112;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:2.5cqw 2.5cqw}
-.lc-px i{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:1cqw;height:1cqw;background:#F3EBD6;animation:lc-blink 2.4s steps(1) infinite;animation-delay:var(--d)}
-.lc-win{position:absolute;right:13cqw;top:14cqh;width:56cqw;aspect-ratio:16/10;border:.5cqw solid #F3EBD6;background:#000;box-shadow:1.4cqw 1.4cqw 0 #FF6B2C;--t:rotate(-3deg);transform:var(--t);animation:lc-float 7s steps(6) infinite}
-.lc-win img{inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0}
-.lc-mob{right:4cqw;top:34cqh;height:66cqh;border:.5cqw solid #F3EBD6;box-shadow:1.2cqw 1.2cqw 0 #6B5BFF;--t:rotate(4deg);transform:var(--t);animation:lc-float 6s steps(5) infinite reverse}
-.lc-idv .lc-t{top:auto;bottom:6cqh;font:700 9cqw/.95 Silkscreen,"Pixelify Sans",monospace;letter-spacing:0;color:#F3EBD6;text-shadow:.45cqw .45cqw 0 #FF6B2C}
-.lc-cur{position:absolute;left:31cqw;bottom:8cqh;width:3cqw;height:8cqh;background:#F3EBD6;animation:lc-blink 1s steps(1) infinite;z-index:5}
-/* Kolesa: the car and the chat that turns into a deal */
-.lc-kl{background:linear-gradient(160deg,#EAF0FA,#D3DEEF)}
-.lc-car{position:absolute;right:-2cqw;bottom:-3cqh;width:66cqw;aspect-ratio:955/665;border-radius:3cqw 0 0 0;overflow:hidden;box-shadow:-3cqw 0 6cqw #0A1F4A33}
-.lc-car img{inset:0;width:100%;height:100%;object-fit:cover}
-.lc-chat{position:absolute;left:5cqw;top:30cqh;z-index:4;display:flex;flex-direction:column;align-items:flex-start;gap:1.6cqh;width:40cqw}
-.lc-msg{padding:1.8cqh 1.8cqw;border-radius:2.4cqh;background:#fff;box-shadow:0 1cqh 3cqh #0A1F4A1F;font:500 2.8cqh/1.25 "Golos Text",sans-serif;color:#0A0B0D}
-.lc-msg.lc-me{align-self:flex-end;background:#2F6BFF;color:#fff}
-.lc-chat{animation:lc-bob 6s ease-in-out infinite}
-@keyframes lc-bob{50%{transform:translateY(-1.2cqh)}}
-.lc-deal i:nth-child(2){animation:lc-blink 1.4s steps(1) infinite}
-.lc-warn{padding:1.6cqh 1.6cqw;border-radius:1.8cqh;background:#FFF4E0;color:#A85A00;box-shadow:inset 0 0 0 1px #F5B04D;font:600 2.5cqh/1.25 "Golos Text",sans-serif}
-.lc-deal{display:flex;flex-direction:column;gap:1.2cqh;padding:1.8cqh 1.8cqw;border-radius:2cqh;background:#0A0B0D;color:#fff}
-.lc-deal em{font:600 2.5cqh/1 "Golos Text",sans-serif;font-style:normal}
-.lc-deal span{display:flex;gap:.5cqw}
-.lc-deal i{width:4.4cqw;height:.7cqh;border-radius:9px;background:#ffffff33}
-.lc-deal i:nth-child(1){background:#2BB673}.lc-deal i:nth-child(2){background:#2F6BFF}
-@keyframes lc-in{0%{opacity:0;transform:translateY(2cqh)}8%,85%{opacity:1;transform:none}95%,100%{opacity:0;transform:none}}
-.lc-kl .lc-t{color:#0A0B0D;font-size:7cqw}
-/* hover: scenes lean in a little */
-@media (hover:hover){
-  .hx-sl:hover .lc-ph.a,.csx-media:hover .lc-ph.a{--t:perspective(1400px) rotateY(-12deg) rotateX(4deg) rotateZ(-2deg)}
-  .hx-sl:hover .lc-dash,.csx-media:hover .lc-dash{--t:perspective(1600px) rotateY(-12deg) rotateX(6deg) rotateZ(1deg)}
-  .hx-sl:hover .lc-pill,.csx-media:hover .lc-pill{background:#fff;color:#0C0C0D}
-  .hx-sl:hover .lc-arc,.csx-media:hover .lc-arc{animation-duration:14s}
-}
-.hx-sl:hover .hx-pv{transform:none}
-@media (prefers-reduced-motion:reduce){ .lc *{animation:none!important} .lc-msg,.lc-warn,.lc-deal{opacity:1;transform:none} }
-
 /* ================= Cases page: every case as a short breakdown (context → problem → goal → solution → result), each opens the full case ================= */
 html.is-cases,html.is-cases body{background:#F6F5F1}
 html.is-cases .contact,html.is-cases .foot{display:none}
@@ -2661,49 +2579,42 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
     </div>
     <div class="hx-track" role="region" aria-labelledby="hx-ct-h" data-rv><div class="hx-belt">
       <a class="hx-sl" href="#healthify" style="--bg:#ECE9F5">
-        <span class="hx-sl-media"><span class="lc lc-hf" aria-hidden="true"><span class="lc-bgtext"><span class="lc-row" style="--r:0">HEADACHE DAYS FOLLOW SHORT NIGHTS · SLEEP 6 H 40 · PULSE 64 · HEADACHE DAYS FOLLOW SHORT NIGHTS · SLEEP 6 H 40 · PULSE 64 · </span><span class="lc-row" style="--r:1">HEADACHE DAYS FOLLOW SHORT NIGHTS · SLEEP 6 H 40 · PULSE 64 · HEADACHE DAYS FOLLOW SHORT NIGHTS · SLEEP 6 H 40 · PULSE 64 · </span><span class="lc-row" style="--r:2">HEADACHE DAYS FOLLOW SHORT NIGHTS · SLEEP 6 H 40 · PULSE 64 · HEADACHE DAYS FOLLOW SHORT NIGHTS · SLEEP 6 H 40 · PULSE 64 · </span><span class="lc-row" style="--r:3">HEADACHE DAYS FOLLOW SHORT NIGHTS · SLEEP 6 H 40 · PULSE 64 · HEADACHE DAYS FOLLOW SHORT NIGHTS · SLEEP 6 H 40 · PULSE 64 · </span><span class="lc-row" style="--r:4">HEADACHE DAYS FOLLOW SHORT NIGHTS · SLEEP 6 H 40 · PULSE 64 · HEADACHE DAYS FOLLOW SHORT NIGHTS · SLEEP 6 H 40 · PULSE 64 · </span></span><span class="lc-glow"></span>
-<img class="lc-ph b" src="img/hf/b2.webp" alt="" loading="lazy" decoding="async" draggable="false"><img class="lc-ph a" src="img/hf/05.webp" alt="" loading="lazy" decoding="async" draggable="false">
-<span class="lc-ai"><span>HEADACHE DAYS<br>FOLLOW SHORT NIGHTS</span><i></i></span><b class="lc-t">Healthify AI</b></span><span class="hx-go" aria-hidden="true"><svg viewBox="0 0 9 7"><use href="#arr"/></svg></span></span>
+        <span class="hx-sl-media"><img class="hx-pv cv" src="img/home/bento/healthify.webp" alt="" loading="lazy" decoding="async" draggable="false"><span class="hx-go" aria-hidden="true"><svg viewBox="0 0 9 7"><use href="#arr"/></svg></span></span>
         <span class="hx-sl-cap">
           <span class="hx-sl-l"><span class="hx-sl-top"><b class="hx-sl-t">Healthify AI</b><span class="hm-mono" data-i="hxC4m">Mobile app · client project · 2026</span></span><span class="hx-sl-d" data-i="hxC4d">A health tracker that turns band data and how you feel into one insight and one thing to try.</span></span>
           <span class="hx-sl-r"><b>5</b><span data-i="hxC4r">safety rules the AI can’t break, like no diagnoses and a source on every answer</span></span>
         </span>
       </a>
       <a class="hx-sl dk" href="#production" style="--bg:#0B0B0D">
-        <span class="hx-sl-media"><span class="lc lc-pr" aria-hidden="true"><span class="lc-orb o1"></span><span class="lc-orb o2"></span><span class="lc-stack"><img class="lc-ly" style="--i:0" src="img/production/k-colors.webp" alt="" loading="lazy" decoding="async" draggable="false"><img class="lc-ly" style="--i:1" src="img/production/k-cards.webp" alt="" loading="lazy" decoding="async" draggable="false"><img class="lc-ly" style="--i:2" src="img/production/k-nav.webp" alt="" loading="lazy" decoding="async" draggable="false"><img class="lc-ly" style="--i:3" src="img/production/templates.webp" alt="" loading="lazy" decoding="async" draggable="false"></span><b class="lc-t">Design<br>production</b><span class="lc-tag">Trend apps kit</span></span><span class="hx-go" aria-hidden="true"><svg viewBox="0 0 9 7"><use href="#arr"/></svg></span></span>
+        <span class="hx-sl-media"><img class="hx-pv cv" src="img/home/bento/production.webp" alt="" loading="lazy" decoding="async" draggable="false"><span class="hx-go" aria-hidden="true"><svg viewBox="0 0 9 7"><use href="#arr"/></svg></span></span>
         <span class="hx-sl-cap">
           <span class="hx-sl-l"><span class="hx-sl-top"><b class="hx-sl-t" data-i="hxC6t">Design production</b><span class="hm-mono" data-i="hxC6m">Design team · Aezakmi Group · 2023–2025</span></span><span class="hx-sl-d" data-i="hxC6d">How 12 designers went from 4–5 to 10–12 apps a month each: a design system, an AI generator and tasks scored in points.</span></span>
           <span class="hx-sl-r"><b>10–12</b><span data-i="hxC6r">apps a month per designer, up from 4–5</span></span>
         </span>
       </a>
       <a class="hx-sl" href="#aezakmiso" style="--bg:#FF4D29">
-        <span class="hx-sl-media"><span class="lc lc-aso" aria-hidden="true"><svg class="lc-bolt" viewBox="150 40 490 730"><path d="M153.594 762L500.87 50L429.013 337.83L632.594 140.894L321.241 762L393.089 443.872L153.594 762Z"/></svg>
-<span class="lc-dash"><img src="img/aso/s-overview.webp" alt="" loading="lazy" decoding="async" draggable="false"></span><b class="lc-t">AEZAKMI<span>SO</span></b></span><span class="hx-go" aria-hidden="true"><svg viewBox="0 0 9 7"><use href="#arr"/></svg></span></span>
+        <span class="hx-sl-media"><img class="hx-pv cv" src="img/home/bento/aezakmiso.webp" alt="" loading="lazy" decoding="async" draggable="false"><span class="hx-go" aria-hidden="true"><svg viewBox="0 0 9 7"><use href="#arr"/></svg></span></span>
         <span class="hx-sl-cap">
           <span class="hx-sl-l"><span class="hx-sl-top"><b class="hx-sl-t">AezakmiSO</b><span class="hm-mono" data-i="hxC1m">Internal tool · live · 2026</span></span><span class="hx-sl-d" data-i="hxC1d">ASO analytics for Google Play and the App Store. I designed and built it on my own initiative.</span></span>
           <span class="hx-sl-r"><b>30+</b><span data-i="hxC1r">people use it every day. It replaced paid ASO services.</span></span>
         </span>
       </a>
       <a class="hx-sl dk" href="#jks" style="--bg:#0C0C0D">
-        <span class="hx-sl-media"><span class="lc lc-jks" aria-hidden="true"><span class="lc-arc"><i style="--a:-90.0deg;--c:#3B5BFF"></i><i style="--a:-73.6deg;--c:#2C46D6"></i><i style="--a:-57.2deg;--c:#7B4DFF"></i><i style="--a:-40.8deg;--c:#C24DFF"></i><i style="--a:-24.4deg;--c:#FF5AA8"></i><i style="--a:-8.0deg;--c:#FF7A45"></i><i style="--a:8.4deg;--c:#F6B13C"></i><i style="--a:24.8deg;--c:#F5D13D"></i><i style="--a:41.2deg;--c:#4CC38A"></i><i style="--a:57.6deg;--c:#2BB0A8"></i><i style="--a:74.0deg;--c:#4AA3FF"></i><i style="--a:90.4deg;--c:#E63323"></i></span><b class="lc-t">JKS</b><span class="lc-pill">Media agency · Kazakhstan</span></span><span class="hx-go" aria-hidden="true"><svg viewBox="0 0 9 7"><use href="#arr"/></svg></span></span>
+        <span class="hx-sl-media"><img class="hx-pv cv" src="img/home/bento/jks.webp" alt="" loading="lazy" decoding="async" draggable="false"><span class="hx-go" aria-hidden="true"><svg viewBox="0 0 9 7"><use href="#arr"/></svg></span></span>
         <span class="hx-sl-cap">
           <span class="hx-sl-l"><span class="hx-sl-top"><b class="hx-sl-t">JKS</b><span class="hm-mono" data-i="hxC2m">Website · Elefanto · 2022</span></span><span class="hx-sl-d" data-i="hxC2d">Website of a large media agency, redesigned through 20+ iterations on user data and A/B tests.</span></span>
           <span class="hx-sl-r"><b>+30%</b><span data-i="hxC2r">lead conversion after the redesign</span></span>
         </span>
       </a>
       <a class="hx-sl" href="#indiedive" style="--bg:#E9E3D6">
-        <span class="hx-sl-media"><span class="lc lc-idv" aria-hidden="true"><span class="lc-px"><i style="--x:6;--y:12;--d:0s"></i><i style="--x:18;--y:70;--d:0.6s"></i><i style="--x:44;--y:8;--d:1.2s"></i><i style="--x:61;--y:84;--d:0.3s"></i><i style="--x:88;--y:14;--d:0.9s"></i><i style="--x:93;--y:58;--d:1.5s"></i><i style="--x:30;--y:46;--d:1.8s"></i><i style="--x:75;--y:40;--d:0.4s"></i></span>
-<span class="lc-win"><img src="img/id/home-top.webp" alt="" loading="lazy" decoding="async" draggable="false"></span><img class="lc-mob" src="img/id/m1.webp" alt="" loading="lazy" decoding="async" draggable="false">
-<b class="lc-t">INDIE<br>DIVE</b><span class="lc-cur"></span></span><span class="hx-go" aria-hidden="true"><svg viewBox="0 0 9 7"><use href="#arr"/></svg></span></span>
+        <span class="hx-sl-media"><img class="hx-pv cv" src="img/home/bento/indiedive.webp" alt="" loading="lazy" decoding="async" draggable="false"><span class="hx-go" aria-hidden="true"><svg viewBox="0 0 9 7"><use href="#arr"/></svg></span></span>
         <span class="hx-sl-cap">
           <span class="hx-sl-l"><span class="hx-sl-top"><b class="hx-sl-t">Indie Dive</b><span class="hm-mono" data-i="hxC3m">Website · freelance client · 2025</span></span><span class="hx-sl-d" data-i="hxC3d">News and community for indie games: identity, UI and a full mobile version.</span></span>
           <span class="hx-sl-r"><b>3</b><span data-i="hxC3r">page types plus mobile, designed solo from logo to components</span></span>
         </span>
       </a>
       <a class="hx-sl" href="#kolesa" style="--bg:#E3E8F1">
-        <span class="hx-sl-media"><span class="lc lc-kl" aria-hidden="true"><span class="lc-car"><img src="img/home/live/car.webp" alt="" loading="lazy" decoding="async" draggable="false"></span>
-<span class="lc-chat"><span class="lc-msg lc-me">Здравствуйте! Машина ещё в продаже?</span><span class="lc-msg">Да. Пишите в WhatsApp, там быстрее</span><span class="lc-warn">Продавец зовёт в WhatsApp · останьтесь в Kolesa</span>
-<span class="lc-deal"><em>Шаг 2 из 5 · Осмотр</em><span><i></i><i></i><i></i><i></i><i></i></span></span></span><b class="lc-t">Kolesa.kz</b></span><span class="hx-go" aria-hidden="true"><svg viewBox="0 0 9 7"><use href="#arr"/></svg></span></span>
+        <span class="hx-sl-media"><img class="hx-pv cv" src="img/home/bento/kolesa.webp" alt="" loading="lazy" decoding="async" draggable="false"><span class="hx-go" aria-hidden="true"><svg viewBox="0 0 9 7"><use href="#arr"/></svg></span></span>
         <span class="hx-sl-cap">
           <span class="hx-sl-l"><span class="hx-sl-top"><b class="hx-sl-t">Kolesa.kz</b><span class="hm-mono" data-i="hxC5m">Mobile app · UX case · 2026</span></span><span class="hx-sl-d" data-i="hxC5d">Buyer trust on a car marketplace: the chat becomes the deal itself, from first message to review.</span></span>
           <span class="hx-sl-r"><b>4</b><span data-i="hxC5r">steps of a typical car scam, each one answered inside the app</span></span>
@@ -2819,9 +2730,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
     </header>
     <article class="csx-case" id="csx-healthify" style="--bg:#ECE9F5" data-csx-rv>
       <header class="csx-top"><h2>Healthify AI</h2><span class="csx-mono" data-i="csx_hf_m">Mobile app · client project · 2026</span></header>
-      <a class="csx-media" href="#healthify" tabindex="-1" aria-hidden="true"><span class="lc lc-hf" aria-hidden="true"><span class="lc-bgtext"><span class="lc-row" style="--r:0">HEADACHE DAYS FOLLOW SHORT NIGHTS · SLEEP 6 H 40 · PULSE 64 · HEADACHE DAYS FOLLOW SHORT NIGHTS · SLEEP 6 H 40 · PULSE 64 · </span><span class="lc-row" style="--r:1">HEADACHE DAYS FOLLOW SHORT NIGHTS · SLEEP 6 H 40 · PULSE 64 · HEADACHE DAYS FOLLOW SHORT NIGHTS · SLEEP 6 H 40 · PULSE 64 · </span><span class="lc-row" style="--r:2">HEADACHE DAYS FOLLOW SHORT NIGHTS · SLEEP 6 H 40 · PULSE 64 · HEADACHE DAYS FOLLOW SHORT NIGHTS · SLEEP 6 H 40 · PULSE 64 · </span><span class="lc-row" style="--r:3">HEADACHE DAYS FOLLOW SHORT NIGHTS · SLEEP 6 H 40 · PULSE 64 · HEADACHE DAYS FOLLOW SHORT NIGHTS · SLEEP 6 H 40 · PULSE 64 · </span><span class="lc-row" style="--r:4">HEADACHE DAYS FOLLOW SHORT NIGHTS · SLEEP 6 H 40 · PULSE 64 · HEADACHE DAYS FOLLOW SHORT NIGHTS · SLEEP 6 H 40 · PULSE 64 · </span></span><span class="lc-glow"></span>
-<img class="lc-ph b" src="img/hf/b2.webp" alt="" loading="lazy" decoding="async" draggable="false"><img class="lc-ph a" src="img/hf/05.webp" alt="" loading="lazy" decoding="async" draggable="false">
-<span class="lc-ai"><span>HEADACHE DAYS<br>FOLLOW SHORT NIGHTS</span><i></i></span><b class="lc-t">Healthify AI</b></span></a>
+      <a class="csx-media" href="#healthify" tabindex="-1" aria-hidden="true"><img src="img/home/bento/healthify.webp" alt="" loading="lazy" decoding="async" draggable="false"></a>
       <div class="csx-body">
         <dl class="csx-dl"><div class="csx-row"><dt class="csx-mono" data-i="csxL_ctx">Context</dt><dd data-i="csx_hf_ctx">A health tracker for a client. Its first version showed band data as numbers and nothing else. I designed the new one solo: product logic, rules for the AI, UI and the design system.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_prob">Problem</dt><dd data-i="csx_hf_prob">The numbers never answered the main question: what is my body telling me, and what should I do? Every number looked equally important, the same sleep tip sat in four categories, and some values were simply wrong.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_goal">Goal</dt><dd data-i="csx_hf_goal">Turn a dashboard into an answer: what changed, why, and one thing to try. If a signal is dangerous, stop and point to a person.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_sol">Solution</dt><dd data-i="csx_hf_sol">Every insight shows why the app thinks so. A chat answers from your own data and names its source. A 10-second check-in with a body map, notifications only when there is a reason, one line and one button on the watch. Five safety rules: no diagnoses, the source is always visible.</dd></div><div class="csx-row csx-res"><dt class="csx-mono" data-i="csxL_res">Result</dt><dd data-i="csx_hf_res">Phone, AI chat, lock screen and watch, all on one design system. The app is in design, before launch, so the success metrics are planned, not measured yet.</dd></div></dl>
         <a class="csx-btn" href="#healthify"><span data-i="csxOpen">Read the full case</span><span class="csx-sr"> — Healthify AI</span> <svg viewBox="0 0 9 7" aria-hidden="true"><use href="#arr"/></svg></a>
@@ -2829,7 +2738,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
     </article>
     <article class="csx-case" id="csx-production" style="--bg:#0B0B0D" data-csx-rv>
       <header class="csx-top"><h2 data-i="hxC6t">Design production</h2><span class="csx-mono" data-i="csx_pr_m">Design team · Aezakmi Group · 2023–2025</span></header>
-      <a class="csx-media dk" href="#production" tabindex="-1" aria-hidden="true"><span class="lc lc-pr" aria-hidden="true"><span class="lc-orb o1"></span><span class="lc-orb o2"></span><span class="lc-stack"><img class="lc-ly" style="--i:0" src="img/production/k-colors.webp" alt="" loading="lazy" decoding="async" draggable="false"><img class="lc-ly" style="--i:1" src="img/production/k-cards.webp" alt="" loading="lazy" decoding="async" draggable="false"><img class="lc-ly" style="--i:2" src="img/production/k-nav.webp" alt="" loading="lazy" decoding="async" draggable="false"><img class="lc-ly" style="--i:3" src="img/production/templates.webp" alt="" loading="lazy" decoding="async" draggable="false"></span><b class="lc-t">Design<br>production</b><span class="lc-tag">Trend apps kit</span></span></a>
+      <a class="csx-media dk" href="#production" tabindex="-1" aria-hidden="true"><img src="img/home/bento/production.webp" alt="" loading="lazy" decoding="async" draggable="false"></a>
       <div class="csx-body">
         <dl class="csx-dl"><div class="csx-row"><dt class="csx-mono" data-i="csxL_ctx">Context</dt><dd data-i="csx_pr_ctx">Aezakmi Group ships many small trend apps on one shared system. The number of approved apps is one of the company’s key numbers. I led the design team that drew them.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_prob">Problem</dt><dd data-i="csx_pr_prob">Design was the step every release waited for: a designer drew 4–5 apps a month by hand, while development and the store team were ready earlier.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_goal">Goal</dt><dd data-i="csx_pr_goal">Design stops holding releases back, without losing quality.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_sol">Solution</dt><dd data-i="csx_pr_sol">I built one design system for every trend app and a dataset with a design system for an AI generator. As a lead I scored every task in points, split work by load, hired and mentored the team.</dd></div><div class="csx-row csx-res"><dt class="csx-mono" data-i="csxL_res">Result</dt><dd data-i="csx_pr_res">4–5 → 10–12 apps a month per designer, ≈120 a month from the team, −50% UI delivery time, +27% install conversion after store A/B tests. Two designers I grew now lead teams.</dd></div></dl>
         <a class="csx-btn" href="#production"><span data-i="csxOpen">Read the full case</span><span class="csx-sr"> — Design production</span> <svg viewBox="0 0 9 7" aria-hidden="true"><use href="#arr"/></svg></a>
@@ -2837,8 +2746,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
     </article>
     <article class="csx-case" id="csx-aezakmiso" style="--bg:#FF4D29" data-csx-rv>
       <header class="csx-top"><h2>AezakmiSO</h2><span class="csx-mono" data-i="csx_aso_m">Internal tool · live · 2026</span></header>
-      <a class="csx-media" href="#aezakmiso" tabindex="-1" aria-hidden="true"><span class="lc lc-aso" aria-hidden="true"><svg class="lc-bolt" viewBox="150 40 490 730"><path d="M153.594 762L500.87 50L429.013 337.83L632.594 140.894L321.241 762L393.089 443.872L153.594 762Z"/></svg>
-<span class="lc-dash"><img src="img/aso/s-overview.webp" alt="" loading="lazy" decoding="async" draggable="false"></span><b class="lc-t">AEZAKMI<span>SO</span></b></span></a>
+      <a class="csx-media" href="#aezakmiso" tabindex="-1" aria-hidden="true"><img src="img/home/bento/aezakmiso.webp" alt="" loading="lazy" decoding="async" draggable="false"></a>
       <div class="csx-body">
         <dl class="csx-dl"><div class="csx-row"><dt class="csx-mono" data-i="csxL_ctx">Context</dt><dd data-i="csx_aso_ctx">Aezakmi Group publishes a large portfolio of apps on Google Play and the App Store, in many countries. Where an app ranks for its keywords decides whether it pays off.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_prob">Problem</dt><dd data-i="csx_aso_prob">“Where is our app for each keyword, in each country?” People answered it by hand every day: 30–60 minutes per person, with no history. Paid ASO services cost money and showed weaker data for our markets.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_goal">Goal</dt><dd data-i="csx_aso_goal">See in one glance which of our apps need action, without manual checks and without paid tools.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_sol">Solution</dt><dd data-i="csx_aso_sol">Nobody asked for it: I designed and built the tool on my own initiative. Store checks run on a schedule, our apps come first, colour marks only what needs action, and any app opens the same card with its full history. 12 screens.</dd></div><div class="csx-row csx-res"><dt class="csx-mono" data-i="csxL_res">Result</dt><dd data-i="csx_aso_res">30+ people use it every day, across my department and the neighbouring iOS and Android ones. 30–60 minutes a day saved per person, and everyday checks no longer go through paid ASO services.</dd></div></dl>
         <a class="csx-btn" href="#aezakmiso"><span data-i="csxOpen">Read the full case</span><span class="csx-sr"> — AezakmiSO</span> <svg viewBox="0 0 9 7" aria-hidden="true"><use href="#arr"/></svg></a>
@@ -2846,7 +2754,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
     </article>
     <article class="csx-case" id="csx-jks" style="--bg:#0C0C0D" data-csx-rv>
       <header class="csx-top"><h2>JKS</h2><span class="csx-mono" data-i="csx_jks_m">Website · Elefanto · 2022</span></header>
-      <a class="csx-media dk" href="#jks" tabindex="-1" aria-hidden="true"><span class="lc lc-jks" aria-hidden="true"><span class="lc-arc"><i style="--a:-90.0deg;--c:#3B5BFF"></i><i style="--a:-73.6deg;--c:#2C46D6"></i><i style="--a:-57.2deg;--c:#7B4DFF"></i><i style="--a:-40.8deg;--c:#C24DFF"></i><i style="--a:-24.4deg;--c:#FF5AA8"></i><i style="--a:-8.0deg;--c:#FF7A45"></i><i style="--a:8.4deg;--c:#F6B13C"></i><i style="--a:24.8deg;--c:#F5D13D"></i><i style="--a:41.2deg;--c:#4CC38A"></i><i style="--a:57.6deg;--c:#2BB0A8"></i><i style="--a:74.0deg;--c:#4AA3FF"></i><i style="--a:90.4deg;--c:#E63323"></i></span><b class="lc-t">JKS</b><span class="lc-pill">Media agency · Kazakhstan</span></span></a>
+      <a class="csx-media dk" href="#jks" tabindex="-1" aria-hidden="true"><img src="img/home/bento/jks.webp" alt="" loading="lazy" decoding="async" draggable="false"></a>
       <div class="csx-body">
         <dl class="csx-dl"><div class="csx-row"><dt class="csx-mono" data-i="csxL_ctx">Context</dt><dd data-i="csx_jks_ctx">One of Kazakhstan’s largest media agencies. Brands come to jks.kz to order a campaign, so the site’s job is to get a request. I was the Middle UX/UI designer on the redesign at Elefanto.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_prob">Problem</dt><dd data-i="csx_jks_prob">The site had to turn more visits into requests. Four years later the work was hidden again: 13 blocks from one template, and 28 cases as a list of brand names.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_goal">Goal</dt><dd data-i="csx_jks_goal">Turn more visits into requests. In 2026: show the work first and keep requests growing.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_sol">Solution</dt><dd data-i="csx_jks_sol">20+ iterations, each one from user data and A/B tests, with the Elefanto team. In 2026 I made my own redesign: three directions, 28 cases as pictures, services that open in place.</dd></div><div class="csx-row csx-res"><dt class="csx-mono" data-i="csxL_res">Result</dt><dd data-i="csx_jks_res">+30% lead conversion after the 2022 redesign. The 2026 version is not measured yet.</dd></div></dl>
         <a class="csx-btn" href="#jks"><span data-i="csxOpen">Read the full case</span><span class="csx-sr"> — JKS</span> <svg viewBox="0 0 9 7" aria-hidden="true"><use href="#arr"/></svg></a>
@@ -2854,9 +2762,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
     </article>
     <article class="csx-case" id="csx-indiedive" style="--bg:#E9E3D6" data-csx-rv>
       <header class="csx-top"><h2>Indie Dive</h2><span class="csx-mono" data-i="csx_idv_m">Website · freelance client · 2025</span></header>
-      <a class="csx-media" href="#indiedive" tabindex="-1" aria-hidden="true"><span class="lc lc-idv" aria-hidden="true"><span class="lc-px"><i style="--x:6;--y:12;--d:0s"></i><i style="--x:18;--y:70;--d:0.6s"></i><i style="--x:44;--y:8;--d:1.2s"></i><i style="--x:61;--y:84;--d:0.3s"></i><i style="--x:88;--y:14;--d:0.9s"></i><i style="--x:93;--y:58;--d:1.5s"></i><i style="--x:30;--y:46;--d:1.8s"></i><i style="--x:75;--y:40;--d:0.4s"></i></span>
-<span class="lc-win"><img src="img/id/home-top.webp" alt="" loading="lazy" decoding="async" draggable="false"></span><img class="lc-mob" src="img/id/m1.webp" alt="" loading="lazy" decoding="async" draggable="false">
-<b class="lc-t">INDIE<br>DIVE</b><span class="lc-cur"></span></span></a>
+      <a class="csx-media" href="#indiedive" tabindex="-1" aria-hidden="true"><img src="img/home/bento/indiedive.webp" alt="" loading="lazy" decoding="async" draggable="false"></a>
       <div class="csx-body">
         <dl class="csx-dl"><div class="csx-row"><dt class="csx-mono" data-i="csxL_ctx">Context</dt><dd data-i="csx_idv_ctx">A freelance client wanted a news site about indie games, with its own community. I designed it alone: the identity, every page and the mobile version.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_prob">Problem</dt><dd data-i="csx_idv_prob">Indie players read news on portals built for blockbusters: banner grids, ads, nothing that feels like the scene.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_goal">Goal</dt><dd data-i="csx_idv_goal">Readers stay for more than one article, come back, and start posting themselves.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_sol">Solution</dt><dd data-i="csx_idv_sol">A pixel identity where the logo wears the reader’s own avatar. Collections that keep everything about one game together. Reader posts right next to the news. A small kit with strict rules, and a tab bar on the phone.</dd></div><div class="csx-row csx-res"><dt class="csx-mono" data-i="csxL_res">Result</dt><dd data-i="csx_idv_res">Home, article and community pages plus a full mobile version, designed solo from the logo to the components. Success is set as articles per session, return visits and sign-ups: goals, not results yet.</dd></div></dl>
         <a class="csx-btn" href="#indiedive"><span data-i="csxOpen">Read the full case</span><span class="csx-sr"> — Indie Dive</span> <svg viewBox="0 0 9 7" aria-hidden="true"><use href="#arr"/></svg></a>
@@ -2864,9 +2770,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
     </article>
     <article class="csx-case" id="csx-kolesa" style="--bg:#E3E8F1" data-csx-rv>
       <header class="csx-top"><h2>Kolesa.kz</h2><span class="csx-mono" data-i="csx_kl_m">Mobile app · UX case · 2026</span></header>
-      <a class="csx-media" href="#kolesa" tabindex="-1" aria-hidden="true"><span class="lc lc-kl" aria-hidden="true"><span class="lc-car"><img src="img/home/live/car.webp" alt="" loading="lazy" decoding="async" draggable="false"></span>
-<span class="lc-chat"><span class="lc-msg lc-me">Здравствуйте! Машина ещё в продаже?</span><span class="lc-msg">Да. Пишите в WhatsApp, там быстрее</span><span class="lc-warn">Продавец зовёт в WhatsApp · останьтесь в Kolesa</span>
-<span class="lc-deal"><em>Шаг 2 из 5 · Осмотр</em><span><i></i><i></i><i></i><i></i><i></i></span></span></span><b class="lc-t">Kolesa.kz</b></span></a>
+      <a class="csx-media" href="#kolesa" tabindex="-1" aria-hidden="true"><img src="img/home/bento/kolesa.webp" alt="" loading="lazy" decoding="async" draggable="false"></a>
       <div class="csx-body">
         <dl class="csx-dl"><div class="csx-row"><dt class="csx-mono" data-i="csxL_ctx">Context</dt><dd data-i="csx_kl_ctx">Kazakhstan’s car marketplace. Lots of people talk to sellers in its chat, and the usual scam runs through that same chat. I went through the app as a buyer.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_prob">Problem</dt><dd data-i="csx_kl_prob">Four places stopped me: a credit offer louder than the specs, a warning on every chat that nobody reads, a history check hidden below the credit button, and a paid “below average price” filter.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_goal">Goal</dt><dd data-i="csx_kl_goal">Keep the whole deal in the Kolesa chat, and bring each check at the moment it matters, not as one banner for everything.</dd></div><div class="csx-row"><dt class="csx-mono" data-i="csxL_sol">Solution</dt><dd data-i="csx_kl_sol">The chat becomes a deal in five steps, with progress at the top. Each step brings its own check, no money moves before the inspection, and only a finished deal can leave a review. 11 screens.</dd></div><div class="csx-row csx-res"><dt class="csx-mono" data-i="csxL_res">Result</dt><dd data-i="csx_kl_res">Each of the 4 steps of a typical car scam is answered inside the app. Not tested yet: the metrics and how I would test them are a plan, not results.</dd></div></dl>
         <a class="csx-btn" href="#kolesa"><span data-i="csxOpen">Read the full case</span><span class="csx-sr"> — Kolesa.kz</span> <svg viewBox="0 0 9 7" aria-hidden="true"><use href="#arr"/></svg></a>
