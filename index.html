@@ -3584,10 +3584,10 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
         <a class="kl-back mono" href="#cases"><svg class="arr l" aria-hidden="true"><use href="#arr"/></svg>All work</a>
         <span class="kl-tag mono"><i></i>UX case · 2026</span>
       </div>
-      <p class="mono kl-k">Self-initiated UX case · Mobile app · 2026</p>
+      <p class="mono kl-k">Mobile app · Buyer flow · 2026</p>
       <h1 class="kl-h1" data-rv>Kolesa.kz</h1>
       <div class="kl-sub">
-        <p class="kl-lede" data-rv style="--d:.1s">A UX case I did on my own. I went through the Kolesa app as a buyer, marked the places where I’d stop trusting the deal, and redesigned the path from listing to payment around them. None of it is tested yet.</p>
+        <p class="kl-lede" data-rv style="--d:.1s">I opened Kolesa as a buyer: I wrote to a seller, looked for the car’s history and tried the filters. Wherever I stopped trusting the deal, I redesigned the path from the listing to payment. None of it is tested yet.</p>
         <dl class="kl-facts" data-rv style="--d:.16s">
           <div><dt class="mono">I did</dt><dd>Audit of the live app, desk research, the deal flow, 11 screens</dd></div>
           <div><dt class="mono">Role</dt><dd>Solo, no team</dd></div>
@@ -3705,7 +3705,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
   <section class="kl-sec kl-nb" id="kl-s5">
     <div class="wrap">
       <div class="kl-meta mono"><span>05 · Decisions</span><span>Hypotheses, not results</span></div>
-      <h2 class="kl-h2" data-rv>Five decisions, and how I’d check each one</h2>
+      <h2 class="kl-h2" data-rv>Five decisions: the buyer, my guess, how I’d check it</h2>
 
       <div class="kl-decs">
         <article class="kl-dec" data-rv>
@@ -3715,6 +3715,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
             <h3>Three checks under the price</h3>
             <p>Key specs, price history and the three questions come first. Credit becomes one link.</p>
             <dl class="kl-hy">
+              <div><dt class="mono">Buyer</dt><dd>Wants to know if the car is clean before writing. Today the first thing under the price is a credit offer.</dd></div>
               <div><dt class="mono">Hypothesis</dt><dd>If the listing shows the three checks right under the price, more buyers will request the history before they write, because Kolesa’s own research says buying starts with checking the history.</dd></div>
               <div><dt class="mono">Metric</dt><dd><b>History requests per listing view <em>↑</em></b><span>Guardrail: credit leads per listing view stay flat</span></dd></div>
               <div><dt class="mono">How I’d test</dt><dd>Usability test with 5 people: “Find out if this car has been in an accident.” Then an A/B test on listings.</dd></div>
@@ -3729,6 +3730,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
             <h3>The warning shows up when it’s needed</h3>
             <p>The always-on banner goes. The warning appears when the seller suggests WhatsApp, with a “Stay here” button.</p>
             <dl class="kl-hy">
+              <div><dt class="mono">Buyer</dt><dd>Stopped reading the warning: it sits on top of every chat. When the seller says “let’s move to WhatsApp”, nothing stops them.</dd></div>
               <div><dt class="mono">Hypothesis</dt><dd>If the warning appears at the moment it’s relevant, more buyers will keep talking in Kolesa, because a banner that is always there stops being read.</dd></div>
               <div><dt class="mono">Metric</dt><dd><b>Chats that continue in Kolesa after a WhatsApp mention <em>↑</em></b></dd></div>
               <div><dt class="mono">How I’d test</dt><dd>A/B test on chats where the stop-word filter fires. The cheapest test here: the filter already exists.</dd></div>
@@ -3743,6 +3745,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
             <h3>Calls go through Kolesa</h3>
             <p>Numbers are hidden on both sides, and the call is noted in the chat.</p>
             <dl class="kl-hy">
+              <div><dt class="mono">Buyer</dt><dd>Gets a “call the seller” suggestion from the app itself, and a call leaves no record of what was agreed.</dd></div>
               <div><dt class="mono">Hypothesis</dt><dd>If the default call goes through Kolesa, more first contacts stay on record, because today the app itself sends buyers to a call that leaves no trace.</dd></div>
               <div><dt class="mono">Metric</dt><dd><b>First contacts that stay in the chat or a Kolesa call <em>↑</em></b><span>Guardrail: contacts per listing view stay flat</span></dd></div>
               <div><dt class="mono">How I’d test</dt><dd>A/B test on the “seller rarely replies” card.</dd></div>
@@ -3757,6 +3760,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
             <h3>Inspection before any money</h3>
             <p>After the chat, the next step is an inspection: day, time, place. No booking fee, and the screen says why.</p>
             <dl class="kl-hy">
+              <div><dt class="mono">Buyer</dt><dd>Is asked to pay “for booking” before seeing the car. That is the last step of the usual scam.</dd></div>
               <div><dt class="mono">Hypothesis</dt><dd>If booking an inspection is the obvious next step and costs nothing, fewer buyers will pay “for booking”, because that prepayment is the last step of the scam.</dd></div>
               <div><dt class="mono">Metric</dt><dd><b>Inspections booked in Kolesa per chat <em>↑</em></b><b>Prepayment fraud reports per 1,000 chats <em>↓</em></b></dd></div>
               <div><dt class="mono">How I’d test</dt><dd>Prototype test with 5–8 people who bought a used car in the last year. Then a pilot in one city.</dd></div>
@@ -3771,6 +3775,7 @@ html.ft-on :is(.hf-toc,.kl-toc,.idv-toc,.aso-toc,.jk-toc){opacity:0;translate:0 
             <h3>Reviews only after a real deal</h3>
             <p>Only a buyer who finished a deal in Kolesa can leave a review. Reviews build the seller profile and lift it in search.</p>
             <dl class="kl-hy">
+              <div><dt class="mono">Buyer</dt><dd>Their question: is the seller real?</dd></div>
               <div><dt class="mono">Hypothesis</dt><dd>If reviews come only from real deals and help in search, sellers will want to keep deals in Kolesa, because today nothing rewards them for it.</dd></div>
               <div><dt class="mono">Metric</dt><dd><b>Sellers with reviews from real deals <em>↑</em></b><b>Deals finished in Kolesa <em>↑</em></b></dd></div>
               <div><dt class="mono">How I’d test</dt><dd>Compare sellers with and without deal reviews over a few months. A ranking change is hard to A/B quickly.</dd></div>
@@ -4632,7 +4637,7 @@ window.CASE_RU = Object.assign(window.CASE_RU || {}, {
 window.CASE_RU = Object.assign(window.CASE_RU || {}, {
 "UX case · 2026": "UX-кейс · 2026",
 "Self-initiated UX case · Mobile app · 2026": "UX-кейс по своей инициативе · Мобильное приложение · 2026",
-"A UX case I did on my own. I went through the Kolesa app as a buyer, marked the places where I’d stop trusting the deal, and redesigned the path from listing to payment around them. None of it is tested yet.": "UX-кейс, который я сделал сам. Я прошёл приложение Kolesa как покупатель, отметил места, где перестал бы доверять сделке, и перепроектировал путь от объявления до оплаты вокруг них. Ничего из этого пока не проверено.",
+"I opened Kolesa as a buyer: I wrote to a seller, looked for the car’s history and tried the filters. Wherever I stopped trusting the deal, I redesigned the path from the listing to payment. None of it is tested yet.": "Я открыл Kolesa как покупатель: написал продавцу, искал историю машины, пробовал фильтры. Там, где я переставал доверять сделке, я переделал путь от объявления до оплаты. Ничего из этого пока не тестировалось.",
 "I did": "Что я сделал",
 "Audit of the live app, desk research, the deal flow, 11 screens": "Аудит живого приложения, кабинетное исследование, флоу сделки, 11 экранов",
 "Solo, no team": "Один, без команды",
@@ -4708,12 +4713,19 @@ window.CASE_RU = Object.assign(window.CASE_RU || {}, {
 "Seller review": "Отзыв о продавце",
 "05 · Decisions": "05 · Решения",
 "Hypotheses, not results": "Гипотезы, а не результаты",
-"Five decisions, and how I’d check each one": "Пять решений и как я бы проверил каждое",
+"Five decisions: the buyer, my guess, how I’d check it": "Пять решений: покупатель, моя гипотеза, как проверю",
 "Decision 01 · Listing": "Решение 01 · Объявление",
 "Finding 01, 03": "Находка 01, 03",
 "Three checks under the price": "Три проверки под ценой",
 "Key specs, price history and the three questions come first. Credit becomes one link.": "Сначала главные характеристики, история цены и три вопроса. Кредит становится одной ссылкой.",
 "Hypothesis": "Гипотеза",
+"Buyer": "Покупатель",
+"Mobile app · Buyer flow · 2026": "Мобильное приложение · Путь покупателя · 2026",
+"Wants to know if the car is clean before writing. Today the first thing under the price is a credit offer.": "Хочет понять, чистая ли машина, ещё до того, как написать. Сейчас первое под ценой — предложение кредита.",
+"Stopped reading the warning: it sits on top of every chat. When the seller says “let’s move to WhatsApp”, nothing stops them.": "Перестал читать предупреждение: оно висит в каждом чате. Когда продавец пишет «давай в WhatsApp», ничего не останавливает.",
+"Gets a “call the seller” suggestion from the app itself, and a call leaves no record of what was agreed.": "Получает от самого приложения совет позвонить, а после звонка не остаётся записи о том, о чём договорились.",
+"Is asked to pay “for booking” before seeing the car. That is the last step of the usual scam.": "Его просят заплатить «за бронь» до того, как он увидел машину. Это последний шаг обычной схемы.",
+"Their question: is the seller real?": "Их вопрос: продавец настоящий?",
 "How I’d test": "Как проверю",
 "Metric": "Метрика",
 "If the listing shows the three checks right under the price, more buyers will request the history before they write, because Kolesa’s own research says buying starts with checking the history.": "Если показать три проверки сразу под ценой, больше покупателей запросят историю до того, как напишут, потому что, по исследованию самой Kolesa, покупка начинается с проверки истории.",
