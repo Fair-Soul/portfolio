@@ -2619,6 +2619,7 @@ html[lang=ru] .hx-h1 .hx-l-ru{display:inline}
 .hx-wave:hover i,.hx-wave.is-on i{transform:translateY(-.14em) rotate(-4deg)}
 .hx-wave:hover i:nth-child(even),.hx-wave.is-on i:nth-child(even){transform:translateY(-.07em) rotate(3deg)}
 .ht-word{cursor:crosshair}
+.rz-n.ht-word{display:inline-block}
 @media (prefers-reduced-motion:reduce){.hx-wave i{transition:none}}
 /* results headings: one italic word that waves on hover; chapter titles get a lime pixel marker on hover */
 .rz-h2 .hx-l-ru,html[lang=ru] .rz-h2 .hx-l-en{display:none}
@@ -2722,7 +2723,7 @@ html[lang=ru] .rz-h2 .hx-l-ru{display:inline}
         <div class="rz-side"><span class="hm-mono">01</span><h3 data-i="rz1H">Team</h3><p data-i="rz1P">Hiring, team leads, mentoring. Aezakmi Group, 2023–2026</p></div>
         <div class="rz-body">
           <div class="rz-hero">
-            <div class="rz-fig"><span class="rz-tag" data-i="rzLed">Led</span><div class="rz-num big"><b class="rz-n">12</b></div><p class="rz-lab" data-i="rz1L">people in each team I led: 12 designers, then the Android department I built from zero</p></div>
+            <div class="rz-fig"><span class="rz-tag" data-i="rzLed">Led</span><div class="rz-num big"><b class="rz-n ht-word">12</b></div><p class="rz-lab" data-i="rz1L">people in each team I led: 12 designers, then the Android department I built from zero</p></div>
             <div class="rz-vis" aria-hidden="true">
               <div class="rz-row"><span class="rz-rl" data-i="rz1R1">Design team, 2023–25</span><span class="rz-dots" style="--c:12"></span></div>
               <div class="rz-row"><span class="rz-rl" data-i="rz1R2">Android department, 2026</span><span class="rz-dots" style="--c:12"><span class="rz-dots tl" style="--c:4"></span></span></div>
@@ -2740,7 +2741,7 @@ html[lang=ru] .rz-h2 .hx-l-ru{display:inline}
         <div class="rz-side"><span class="hm-mono">02</span><h3 data-i="rz2H">Design production</h3><p data-i="rz2P">How many apps the same people ship. Aezakmi Group, 2023–2025</p></div>
         <div class="rz-body">
           <div class="rz-hero">
-            <div class="rz-fig"><span class="rz-tag" data-i="rzLed">Led</span><div class="rz-num big"><span class="rz-from">4–5</span><span class="rz-arr">→</span><b class="rz-n">10–12</b></div><p class="rz-lab" data-i="rz2L">apps a month per designer after I rebuilt design production</p></div>
+            <div class="rz-fig"><span class="rz-tag" data-i="rzLed">Led</span><div class="rz-num big"><span class="rz-from">4–5</span><span class="rz-arr">→</span><b class="rz-n ht-word">10–12</b></div><p class="rz-lab" data-i="rz2L">apps a month per designer after I rebuilt design production</p></div>
             <div class="rz-vis" aria-hidden="true">
               <div class="rz-row"><span class="rz-rl" data-i="rzBefore">Before</span><span class="rz-sq" style="--c:5"><i></i><i></i><i></i><i></i><i class="g"></i></span></div>
               <div class="rz-row"><span class="rz-rl" data-i="rzAfter">After</span><span class="rz-sq" style="--c:12"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="g"></i><i class="g"></i></span></div>
@@ -2758,7 +2759,7 @@ html[lang=ru] .rz-h2 .hx-l-ru{display:inline}
         <div class="rz-side"><span class="hm-mono">03</span><h3 data-i="rz3H">Store and products</h3><p data-i="rz3P">Google Play, store pages, websites and tools. 2022–2026</p></div>
         <div class="rz-body">
           <div class="rz-hero">
-            <div class="rz-fig"><span class="rz-tag" data-i="rzLed">Led</span><div class="rz-num big"><span class="rz-from">20</span><span class="rz-arr">→</span><b class="rz-n">300</b></div><p class="rz-lab" data-i="rz3L">Google Play releases a month, reached in 8 months</p></div>
+            <div class="rz-fig"><span class="rz-tag" data-i="rzLed">Led</span><div class="rz-num big"><span class="rz-from">20</span><span class="rz-arr">→</span><b class="rz-n ht-word">300</b></div><p class="rz-lab" data-i="rz3L">Google Play releases a month, reached in 8 months</p></div>
             <div class="rz-vis" aria-hidden="true"><div class="rz-bars lg"><div class="rz-bar pre"><span class="rz-rl" data-i="rz3Start">Start</span><span class="rz-track"><span class="rz-fill" style="--w:0.0667"></span></span><span class="rz-v">20</span></div><div class="rz-bar"><span class="rz-rl" data-i="rz3M8">Month 8</span><span class="rz-track"><span class="rz-fill" style="--w:1"></span></span><span class="rz-v">300</span></div></div></div>
           </div>
           <div class="rz-minis">
@@ -6475,7 +6476,7 @@ window.CASE_RU = Object.assign(window.CASE_RU || {}, {
   function intro(){
     var seen; try{ seen=sessionStorage.getItem('hxIntro'); }catch(e){}
     var home=document.getElementById('home'); if(seen||!home||!home.classList.contains('on')) return;
-    var o=null; words.forEach(function(q){ if(q.el.offsetWidth&&home.contains(q.el)) o=q; }); if(!o) return;
+    var o=null; words.forEach(function(q){ if(q.el.offsetWidth&&q.el.closest('#home h1')) o=q; }); if(!o) return;
     try{ sessionStorage.setItem('hxIntro','1'); }catch(e){}
     var t1=performance.now(), dur=1000;
     (function step(now){ if(o.el._user) return; var p=Math.min(1,(now-t1)/dur), e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
